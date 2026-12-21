@@ -545,6 +545,10 @@ def calc_lengths_higuchi(signal):
     """Computes the lengths for different subdivisions, using the Higuchi's
     method.
 
+    For each delay ``k``, the absolute increments ``|x[j + k] - x[j]|`` are
+    computed once and summed per starting offset ``m`` (the increments with
+    ``j % k == m - 1``), which avoids looping over every sample in Python.
+
     Parameters
     ----------
     signal : np.ndarray
@@ -552,21 +556,27 @@ def calc_lengths_higuchi(signal):
 
     Returns
     -------
+    k_values : nd-array
+        Subdivisions (delays) used
     lk : nd-array
         Length of curve for different subdivisions
     """
+    signal = np.asarray(signal, dtype=float)
     n = len(signal)
     k_values = np.arange(1, n // 10)
-    lk = []
+    lk = np.empty(len(k_values))
 
-    for k in k_values:
-        lmk = 0
-        for m in np.arange(1, k + 1):
-            sum_length = 0
-            for i in np.arange(1, (n - m) // k + 1):
-                sum_length += abs(signal[m + i * k - 1] - signal[m + (i - 1) * k - 1])
-            lmk += (sum_length * (n - 1)) / (((n - m) // k) * k**2)
-        lk.append(lmk / k)
+    for idx, k in enumerate(k_values):
+        increments = np.abs(signal[k:] - signal[:-k])
+        # Pad to a multiple of k, so that column m - 1 holds the increments of offset m
+        n_rows = -(-len(increments) // k)
+        padded = np.zeros(n_rows * k)
+        padded[: len(increments)] = increments
+        sum_length = padded.reshape(n_rows, k).sum(axis=0)
+
+        m = np.arange(1, k + 1)
+        lmk = sum_length * (n - 1) / (((n - m) // k) * k**2)
+        lk[idx] = np.sum(lmk) / k
 
     return k_values, lk
 
