@@ -479,6 +479,9 @@ def sample_entropy(signal, m, tolerance):
 def calc_rms(signal, window):
     """Windowed Root Mean Square (RMS) with linear detrending.
 
+    All windows are detrended at once with the closed-form least-squares line,
+    which matches fitting each window with ``np.polyfit(..., 1)``.
+
     Parameters
     ----------
     signal: nd-array
@@ -492,18 +495,15 @@ def calc_rms(signal, window):
         RMS data in each window with length len(signal)//window
     """
     num_windows = len(signal) // window
-    rms = np.zeros(num_windows)
+    windowed_signal = np.reshape(np.asarray(signal, dtype=float)[: num_windows * window], (num_windows, window))
 
-    for idx in np.arange(num_windows):
-        start_idx = idx * window
-        end_idx = start_idx + window
-        windowed_signal = signal[start_idx:end_idx]
+    t = np.arange(window) - (window - 1) / 2
+    centered = windowed_signal - np.mean(windowed_signal, axis=1, keepdims=True)
+    t_norm = np.dot(t, t)
+    slope = centered @ t / t_norm if t_norm > 0 else np.zeros(num_windows)
+    detrended = centered - slope[:, None] * t
 
-        coeff = np.polyfit(np.arange(window), windowed_signal, 1)
-        detrended_window = windowed_signal - np.polyval(coeff, np.arange(window))
-        rms[idx] = np.sqrt(np.mean(detrended_window**2))
-
-    return rms
+    return np.sqrt(np.mean(detrended**2, axis=1))
 
 
 def compute_rs(signal, lag):
