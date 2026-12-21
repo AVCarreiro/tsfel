@@ -131,6 +131,38 @@ def filterbank(signal, fs, pre_emphasis=0.97, nfft=512, nfilt=40):
 
     pow_frames = (1.0 / nfft) * (mag_frames**2)  # Power Spectrum
 
+    filter_banks = np.dot(pow_frames, _mel_filters(fs, nfft, nfilt).T)
+    filter_banks = np.where(
+        filter_banks == 0,
+        np.finfo(float).eps,
+        filter_banks,
+    )  # Numerical Stability
+    filter_banks = 20 * np.log10(filter_banks)  # dB
+
+    return filter_banks
+
+
+@lru_cache(maxsize=32)
+def _mel_filters(fs, nfft, nfilt):
+    """Triangular MEL-spaced filters used by :func:`filterbank`.
+
+    They depend only on the parameters, not on the signal, so they are built
+    once per set of parameters. The returned array is read-only.
+
+    Parameters
+    ----------
+    fs : float
+        Sampling frequency
+    nfft : int
+        Number of points of fft
+    nfilt : int
+        Number of filters
+
+    Returns
+    -------
+    nd-array
+        Area-normalized filters, with shape (nfilt, nfft // 2 + 1)
+    """
     low_freq_mel = 0
     high_freq_mel = 2595 * np.log10(1 + (fs / 2) / 700)  # Convert Hz to Mel
     mel_points = np.linspace(
@@ -156,16 +188,9 @@ def filterbank(signal, fs, pre_emphasis=0.97, nfft=512, nfilt=40):
     # If we don't normalize the noise will increase with frequency because of the filter width.
     enorm = 2.0 / (hz_points[2 : nfilt + 2] - hz_points[:nfilt])
     fbank *= enorm[:, np.newaxis]
+    fbank.flags.writeable = False
 
-    filter_banks = np.dot(pow_frames, fbank.T)
-    filter_banks = np.where(
-        filter_banks == 0,
-        np.finfo(float).eps,
-        filter_banks,
-    )  # Numerical Stability
-    filter_banks = 20 * np.log10(filter_banks)  # dB
-
-    return filter_banks
+    return fbank
 
 
 def autocorr_norm(signal):
