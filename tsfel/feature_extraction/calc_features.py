@@ -319,8 +319,6 @@ def time_series_features_extractor(
             "Empty signal windows. Please check window size input parameter.",
         )
 
-    features_final = pd.DataFrame()
-
     if isinstance(timeseries, list) and isinstance(timeseries[0], numbers.Real):
         timeseries = np.array(timeseries)
 
@@ -332,6 +330,11 @@ def time_series_features_extractor(
         if isinstance(n_jobs, int):
             # Determine number of processes
             cpu_count = mp.cpu_count() if n_jobs == -1 else n_jobs
+            # Starting a process is expensive, so never start more than there are windows
+            cpu_count = max(1, min(cpu_count, len(timeseries)))
+            # Sending windows in batches cuts the per-window inter-process overhead,
+            # while about four batches per process keep the progress bar and the load balanced
+            chunksize = max(1, len(timeseries) // (4 * cpu_count))
 
             ctx = mp.get_context("spawn")
             pool = ctx.Pool(cpu_count)
@@ -345,31 +348,31 @@ def time_series_features_extractor(
                     header_names=names,
                 ),
                 timeseries,
+                chunksize=chunksize,
             )
 
-            for feat in tqdm(
-                features, total=len(timeseries), desc="Extracting features", unit="window", disable=verbose != 1
-            ):
-                features_final = pd.concat([features_final, feat], axis=0)
+            # Concatenating once at the end, instead of after every window, keeps this linear in the number of windows
+            features_windows = list(
+                tqdm(features, total=len(timeseries), desc="Extracting features", unit="window", disable=verbose != 1)
+            )
 
             pool.close()
             pool.join()
 
+            features_final = pd.concat(features_windows, axis=0)
+
         elif n_jobs is None:
-            for feat in tqdm(timeseries, desc="Extracting features", unit="window", disable=verbose != 1):
-                features_final = pd.concat(
-                    [
-                        features_final,
-                        calc_window_features(
-                            config,
-                            feat,
-                            fs,
-                            features_path=features_path,
-                            header_names=names,
-                        ),
-                    ],
-                    axis=0,
+            features_windows = [
+                calc_window_features(
+                    config,
+                    feat,
+                    fs,
+                    features_path=features_path,
+                    header_names=names,
                 )
+                for feat in tqdm(timeseries, desc="Extracting features", unit="window", disable=verbose != 1)
+            ]
+            features_final = pd.concat(features_windows, axis=0)
         else:
             raise SystemExit(
                 "n_jobs value is not valid. Choose an integer value or None for no multiprocessing.",
@@ -442,8 +445,6 @@ def calc_window_features(
         if (len(header_names) != window.shape[-1] and not single_axis) or (len(header_names) != 1 and single_axis):
             raise Exception("header_names dimension does not match input columns.")
 
-    # Execute imports
-    exec("from tsfel import *")
     domain = config.keys()
 
     # Load all available functions
