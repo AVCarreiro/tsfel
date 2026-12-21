@@ -311,7 +311,9 @@ def time_series_features_extractor(
         elif isinstance(timeseries[0], pd.DataFrame):
             names = timeseries[0].columns.values
 
+    unsplit = None
     if window_size is not None:
+        unsplit = timeseries
         timeseries = signal_window_splitter(timeseries, window_size, overlap)
 
     if len(timeseries) == 0:
@@ -325,8 +327,25 @@ def time_series_features_extractor(
     if not isinstance(timeseries, list) and len(np.shape(timeseries)) > 2:
         timeseries = list(timeseries)
 
+    batched = None
+    if isinstance(timeseries, list) and features_path is None and (n_jobs is None or isinstance(n_jobs, int)):
+        # Windows of equal length: compute each feature for all windows at once
+        batched = _extract_windows_batched(
+            config,
+            timeseries,
+            fs,
+            header_names=names,
+            verbose=verbose,
+            data=_stack_windows(unsplit, len(timeseries), window_size, overlap),
+            # Features without a batched version are computed window by window; with
+            # n_jobs, the per-window path runs them in parallel instead
+            allow_unbatched=n_jobs is None,
+        )
+
+    if batched is not None:
+        features_final = batched
     # more than one window
-    if isinstance(timeseries, list):
+    elif isinstance(timeseries, list):
         if isinstance(n_jobs, int):
             # Determine number of processes
             cpu_count = mp.cpu_count() if n_jobs == -1 else n_jobs
@@ -392,6 +411,201 @@ def time_series_features_extractor(
     # Assuring the same feature extraction order
     features_final = features_final.reindex(sorted(features_final.columns), axis=1)
     return features_final.reset_index(drop=True)
+
+
+def _is_integer_result(value):
+    if isinstance(value, dict):
+        value = value["values"]
+    if isinstance(value, (tuple, list, np.ndarray)):
+        return all(_is_integer_result(v) for v in value)
+    return isinstance(value, (int, np.integer)) and not isinstance(value, (bool, np.bool_))
+
+
+def _stack_windows(signal, n_windows, window_size, overlap):
+    """The windows signal_window_splitter makes from a NumPy or pandas signal, as one array.
+
+    Slicing the array directly is much faster than converting each window
+    (often a DataFrame) separately. Returns None for other inputs.
+    """
+    if not isinstance(signal, (np.ndarray, pd.DataFrame, pd.Series)):
+        return None
+    try:
+        array = np.asarray(signal).astype(float)
+    except (TypeError, ValueError):
+        return None
+    step = int(round(window_size)) if overlap == 0 else int(round(window_size * (1 - overlap)))
+    starts = np.arange(n_windows) * step
+    if array.ndim not in (1, 2) or n_windows == 0 or starts[-1] + window_size > len(array):
+        return None
+    return np.stack([array[i : i + window_size] for i in starts])
+
+
+def _extract_windows_batched(config, windows, fs, header_names=None, verbose=1, data=None, allow_unbatched=False):
+    """Extract features from equal-length windows, one feature at a time for all windows.
+
+    Gives the same table as running :func:`calc_window_features` on every window
+    and concatenating the results, for the built-in features that have a batched
+    implementation in ``_batch.py``. Returns None when this path does not apply
+    (windows of different shapes, non-finite values, a feature without a batched
+    implementation, or results that the per-window path would store as integers),
+    so that the caller uses the per-window path.
+
+    Parameters
+    ----------
+    config : dict
+        A dictionary containing the settings for feature extraction.
+    windows : list
+        The signal windows.
+    fs : float or None
+        Sampling frequency of the input signal.
+    header_names : list or None
+        Names of each column window.
+    verbose : int
+        The verbosity mode. 1 shows a progress bar over the windows.
+    data : np.ndarray or None
+        The windows already stacked in one float array, if available.
+    allow_unbatched : bool
+        Whether to compute features without a batched version window by window
+        (otherwise None is returned when there is such a feature).
+
+    Returns
+    -------
+    pd.DataFrame or None
+        The features of every window (one row per window), or None.
+    """
+    from tsfel.feature_extraction._batch import BATCHED_FEATURES, _BatchContext, _NotBatched
+
+    def unbatched(*args, **kwargs):
+        raise _NotBatched
+
+    if len(windows) < 2:
+        return None
+    shape = np.shape(windows[0])
+    if len(shape) not in (1, 2) or shape[0] < 2 or any(np.shape(w) != shape for w in windows):
+        return None
+    if data is None or data.shape[1:] != shape:
+        try:
+            data = np.array([np.asarray(w) for w in windows]).astype(float)
+        except (TypeError, ValueError):
+            return None
+    if not np.isfinite(data).all():
+        return None
+
+    single_axis = data.ndim == 2
+    n_axes = 1 if single_axis else data.shape[2]
+    if header_names is None:
+        header_names = np.array([0]) if single_axis else np.arange(n_axes)
+    elif (len(header_names) != n_axes and not single_axis) or (len(header_names) != 1 and single_axis):
+        return None  # the per-window path raises the error
+
+    # The features to compute, in the order calc_window_features computes them
+    plan = []
+    for _type in config.keys():
+        for feat, settings in config[_type].items():
+            if settings["use"] != "yes":
+                continue
+            func_name = settings["function"]
+            if func_name.find("tsfel.") == 0:
+                func_name = func_name.replace("tsfel.", "")
+            func = getattr(tsfel_features, func_name, None)
+            batched = BATCHED_FEATURES.get(func_name)
+            if func is None or (batched is None and not allow_unbatched):
+                return None
+            batched = batched or unbatched
+            parameters = {}
+            if settings["parameters"] != "":
+                parameters = dict(settings["parameters"])
+                if "fs" in parameters:
+                    if fs is None:
+                        if not (type(parameters["fs"]) is int or type(parameters["fs"]) is float):
+                            raise Exception("No sampling frequency assigned.")
+                    else:
+                        parameters["fs"] = fs
+            plan.append((feat, func, batched, parameters))
+
+    n_windows = data.shape[0]
+    columns = {}  # (feature index, axis) -> (names, values)
+    special_windows = np.zeros(n_windows, dtype=bool)
+    all_integer = True
+
+    # Progress over the windows, as in the per-window path: all windows advance together
+    progress = tqdm(total=n_windows, desc="Extracting features", unit="window", disable=verbose != 1)
+    n_steps = max(len(plan) * n_axes, 1)
+    done = 0
+    for ax in range(n_axes):
+        X = np.ascontiguousarray(data if single_axis else data[:, :, ax])
+        ctx = _BatchContext(X)
+        for idx, (feat, func, batched, parameters) in enumerate(plan):
+            first = func(X[0], **parameters)
+            all_integer = all_integer and _is_integer_result(first)
+            if first is None:
+                special_windows[0] = True
+
+            if isinstance(first, tuple):
+                kind, n_values = "tuple", len(first)
+                names = [f"{header_names[ax]}_{feat}_{rr}" for rr in range(n_values)]
+            elif isinstance(first, dict):
+                kind, n_values = "dict", len(first["values"])
+                names = [f"{header_names[ax]}_{feat}_{name}" for name in first["names"]]
+            else:
+                kind, n_values = "scalar", 1
+                names = [str(header_names[ax]) + "_" + feat]
+
+            try:
+                values, fallback = batched(X, ctx, **parameters)
+                values = np.asarray(values, dtype=float).reshape(n_windows, -1)
+                if values.shape[1] != n_values:
+                    raise _NotBatched
+            except _NotBatched:
+                values = np.full((n_windows, n_values), np.nan)
+                fallback = np.ones(n_windows, dtype=bool)
+            if fallback is None:
+                fallback = np.zeros(n_windows, dtype=bool)
+            fallback[0] = True
+
+            for i in np.flatnonzero(fallback):
+                result = first if i == 0 else func(X[i], **parameters)
+                if result is None:
+                    special_windows[i] = True
+                    continue
+                if kind == "dict":
+                    result = result["values"]
+                values[i] = np.asarray(result, dtype=float).reshape(-1)
+
+            if kind == "tuple":
+                values[np.isnan(values[:, 0])] = 0
+            columns[(idx, ax)] = (names, values)
+            done += 1
+            progress.update(n_windows * done // n_steps - progress.n)
+    progress.close()
+
+    if all_integer:
+        return None
+
+    names = []
+    blocks = []
+    for idx in range(len(plan)):
+        for ax in range(n_axes):
+            block_names, block_values = columns[(idx, ax)]
+            names += block_names
+            blocks.append(block_values)
+    table = pd.DataFrame(np.concatenate(blocks, axis=1) if blocks else np.empty((n_windows, 0)), columns=names)
+
+    if not special_windows.any():
+        return table
+
+    # Windows with a value the per-window path stores as an object (such as None) are
+    # extracted window by window, so that the table has the same values and types
+    pieces = []
+    start = 0
+    for i in np.flatnonzero(special_windows):
+        if i > start:
+            pieces.append(table.iloc[start:i])
+        pieces.append(calc_window_features(config, windows[i], fs, header_names=header_names))
+        start = i + 1
+    if start < n_windows:
+        pieces.append(table.iloc[start:])
+    return pd.concat(pieces, axis=0)
 
 
 def calc_window_features(

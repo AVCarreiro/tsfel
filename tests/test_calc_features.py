@@ -268,6 +268,31 @@ class TestCalcFeatures(unittest.TestCase):
                     else:
                         self.assertNotIn("Extracting features", stderr.getvalue())
 
+    def test_batched_extraction_matches_per_window(self):
+        # Equal-length windows are extracted one feature at a time for all windows; the result
+        # must be the table the per-window path gives
+        from tsfel.feature_extraction import calc_features
+
+        rng = np.random.default_rng(0)
+        n = 30 * 120
+        signals = {
+            "random walk": pd.DataFrame({"a": np.cumsum(rng.standard_normal(n)), "b": rng.standard_normal(n)}),
+            "flat parts": np.where(np.arange(n) % 400 < 200, 1.0, rng.standard_normal(n)),
+            "pure tone": np.sin(2 * np.pi * 5 * np.arange(n) / 100),
+        }
+        for name, signal in signals.items():
+            for config in (get_features_by_domain(), get_features_by_domain("all")):
+                with self.subTest(signal=name, domains=list(config)):
+                    kwargs = {"fs": 100, "window_size": 120, "verbose": 0, "n_jobs": None}
+                    batched = time_series_features_extractor(config, signal, **kwargs)
+                    with mock.patch.object(calc_features, "_extract_windows_batched", return_value=None):
+                        per_window = time_series_features_extractor(config, signal, **kwargs)
+                    self.assertEqual(list(batched.columns), list(per_window.columns))
+                    self.assertEqual(list(batched.dtypes), list(per_window.dtypes))
+                    np.testing.assert_allclose(
+                        batched.to_numpy(dtype=float), per_window.to_numpy(dtype=float), rtol=1e-9, atol=1e-12
+                    )
+
 
 if __name__ == "__main__":
     unittest.main()
