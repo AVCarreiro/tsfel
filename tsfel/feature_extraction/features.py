@@ -344,11 +344,15 @@ def neighbourhood_peaks(signal, n=10):
     """
     signal = np.array(signal)
     subsequence = signal[n:-n]
-    # initial iteration
-    peaks = (subsequence > np.roll(signal, 1)[n:-n]) & (subsequence > np.roll(signal, -1)[n:-n])
-    for i in np.arange(2, n + 1):
-        peaks &= subsequence > np.roll(signal, i)[n:-n]
-        peaks &= subsequence > np.roll(signal, -i)[n:-n]
+    size = len(subsequence)
+    if size == 0:
+        return np.sum(subsequence > 0)
+    # A sample is a peak when it is larger than each of its n neighbours on both sides.
+    # Slicing gives the neighbours without the copies np.roll makes.
+    peaks = np.ones(size, dtype=bool)
+    for i in range(1, n + 1):
+        peaks &= subsequence > signal[n - i : n - i + size]
+        peaks &= subsequence > signal[n + i : n + i + size]
     return np.sum(peaks)
 
 
