@@ -10,12 +10,14 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import requests
 
 CACHE_ROOT_DIR = os.path.join(os.path.expanduser("~"), ".tsfel")
 
 
 def _download_dataset(url, cache_dir, filename):
+    # Imported here, as only downloads need it and it is slow to import
+    import requests
+
     warnings.warn("Cache folder is empty. Downloading the dataset...", UserWarning)
     Path(os.path.join(cache_dir)).mkdir(
         parents=True,

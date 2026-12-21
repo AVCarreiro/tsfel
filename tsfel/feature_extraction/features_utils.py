@@ -1,7 +1,6 @@
 import numpy as np
 import pywt
 import scipy
-from sklearn.neighbors import KDTree
 
 
 def set_domain(key, value):
@@ -456,6 +455,9 @@ def sample_entropy(signal, m, tolerance):
     float
         Sample Entropy of a signal.
     """
+    # Imported here, as scikit-learn takes about 0.5 s to import and is only needed for this
+    from sklearn.neighbors import KDTree
+
     templates_B = get_templates(signal, m)
     templates_B = templates_B[:-1]
     kdtree_B = KDTree(templates_B, metric="chebyshev")
