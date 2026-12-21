@@ -1,3 +1,5 @@
+from functools import lru_cache
+
 import numpy as np
 import pywt
 import scipy
@@ -353,8 +355,28 @@ def gaussian(features):
     return np.array(pdf_gauss / np.sum(pdf_gauss))
 
 
+# The wavelet features all compute the same CWT of each window. The last few CWTs of
+# signals up to this many samples are kept (about 1.3 MB each), so the CWT runs once per window.
+_CWT_CACHE_MAX_SIZE = 2**14
+_CWT_CACHE_ENTRIES = 16
+
+
+@lru_cache(maxsize=_CWT_CACHE_ENTRIES)
+def _cached_cwt(signal_bytes, dtype, fs, wavelet, widths):
+    signal = np.frombuffer(signal_bytes, dtype=dtype)
+    coefficients, frequencies = pywt.cwt(signal, np.array(widths), wavelet, sampling_period=1 / fs)
+    # Shared by every caller, so they must not be changed in place
+    coefficients.flags.writeable = False
+    frequencies.flags.writeable = False
+    return coefficients, frequencies
+
+
 def continuous_wavelet_transform(signal, fs, wavelet="mexh", widths=np.arange(1, 10)):
     """Computes CWT (continuous wavelet transform) of the signal.
+
+    Results for short 1D signals are cached, because the wavelet features
+    request the same transform one after the other. The cached arrays are
+    read-only.
 
     Parameters
     ----------
@@ -372,6 +394,24 @@ def continuous_wavelet_transform(signal, fs, wavelet="mexh", widths=np.arange(1,
         The result of the CWT along the time axis
         matrix with size (len(widths),len(signal))
     """
+    signal = np.asarray(signal)
+    widths = np.asarray(widths)
+
+    if (
+        signal.ndim == 1
+        and signal.size <= _CWT_CACHE_MAX_SIZE
+        and signal.dtype.kind in "biuf"
+        and isinstance(wavelet, str)
+        and np.ndim(fs) == 0
+        and widths.ndim == 1
+    ):
+        return _cached_cwt(
+            np.ascontiguousarray(signal).tobytes(),
+            signal.dtype.str,
+            float(fs),
+            wavelet,
+            tuple(widths.tolist()),
+        )
 
     coefficients, frequencies = pywt.cwt(signal, widths, wavelet, sampling_period=1 / fs)
 
