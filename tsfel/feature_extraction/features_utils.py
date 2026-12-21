@@ -3,7 +3,6 @@ from functools import lru_cache
 import numpy as np
 import pywt
 import scipy
-from sklearn.neighbors import KDTree
 
 
 def set_domain(key, value):
@@ -684,6 +683,9 @@ def sample_entropy(signal, m, tolerance):
     """
     if len(signal) <= _SAMPLE_ENTROPY_BRUTE_FORCE_MAX_SIZE:
         return _sample_entropy_brute_force(signal, m, tolerance)
+
+    # Imported here, as scikit-learn takes about 0.5 s to import and is only needed for this
+    from sklearn.neighbors import KDTree
 
     templates_B = get_templates(signal, m)
     templates_B = templates_B[:-1]
