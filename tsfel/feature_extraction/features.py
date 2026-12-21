@@ -539,7 +539,7 @@ def kurtosis(signal):
     float
         Kurtosis result
     """
-    return scipy.stats.kurtosis(signal)
+    return calc_standardized_moment(signal, 4) - 3
 
 
 @set_domain("domain", "statistical")
@@ -558,7 +558,7 @@ def skewness(signal):
     int
         Skewness result
     """
-    return scipy.stats.skew(signal)
+    return calc_standardized_moment(signal, 3)
 
 
 @set_domain("domain", "statistical")
@@ -673,7 +673,8 @@ def median_abs_deviation(signal):
     float
         Mean absolute deviation result
     """
-    return scipy.stats.median_abs_deviation(signal, scale=1)
+    signal = np.asarray(signal, dtype=float)
+    return np.median(np.abs(signal - np.median(signal)))
 
 
 @set_domain("domain", "statistical")
