@@ -667,6 +667,17 @@ class TestFeatures(unittest.TestCase):
         np.testing.assert_almost_equal(autocorr(offsetWave), 40)
         np.testing.assert_almost_equal(autocorr(noiseWave), 39)
 
+    def test_adjusted_acf(self):
+        rng = np.random.default_rng(0)
+        for n in (2, 20, 449, 1000):
+            signal = np.cumsum(rng.standard_normal(n))
+            nlags = n // 3
+            zero_mean = signal - signal.mean()
+            expected = [zero_mean[k:] @ zero_mean[: n - k] / (n - k) for k in range(nlags + 1)]
+            expected = np.array(expected) / expected[0]
+            np.testing.assert_allclose(calc_adjusted_acf(signal, nlags), expected, atol=1e-12)
+            np.testing.assert_allclose(calc_adjusted_acf(signal, nlags, fft=True), expected, atol=1e-12)
+
     def test_auc(self):
         np.testing.assert_almost_equal(auc(const0, Fs), 0.0)
         np.testing.assert_almost_equal(auc(const1, Fs), 0.019)

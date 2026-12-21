@@ -1,7 +1,6 @@
 import warnings
 
 import scipy
-from statsmodels.tsa.stattools import acf
 
 from tsfel.constants import FEATURES_MIN_SIZE
 from tsfel.feature_extraction.features_utils import *
@@ -19,7 +18,7 @@ warning_msg = (
 @set_domain("domain", "temporal")
 def autocorr(signal):
     """Calculates the first 1/e crossing of the autocorrelation function (ACF).
-    The adjusted ACF is calculated using the `statsmodels.tsa.stattools.acf`.
+    The adjusted ACF is calculated as in `statsmodels.tsa.stattools.acf`.
     Following the recommendations for long time series (size > 450), we use the
     FFT convolution. This feature measures the first time lag at which the
     autocorrelation function drops below 1/e (= 0.3679).
@@ -44,7 +43,7 @@ def autocorr(signal):
     if np.all(signal == signal[0]):
         return 1
 
-    a = acf(signal, adjusted=True, fft=n > 450, nlags=(int(n / 3)))[1:]
+    a = calc_adjusted_acf(signal, nlags=int(n / 3), fft=n > 450)[1:]
     indices = np.where(a < threshold)[0]
     first1e_acf = indices[0] + 1 if indices.size > 0 else None
 
