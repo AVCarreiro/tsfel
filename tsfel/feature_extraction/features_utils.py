@@ -436,7 +436,39 @@ def get_templates(signal, m=3):
     np.ndarray
         Array of template vectors.
     """
-    return np.array([signal[i : i + m] for i in np.arange(len(signal) - m + 1)])
+    return np.lib.stride_tricks.sliding_window_view(np.asarray(signal), m).copy()
+
+
+# Below this many samples, comparing all pairs of templates directly is faster than building KD-trees
+_SAMPLE_ENTROPY_BRUTE_FORCE_MAX_SIZE = 600
+
+
+def _sample_entropy_brute_force(signal, m, tolerance):
+    """Sample entropy computed by comparing all pairs of templates at once.
+
+    Gives the same counts as the KD-tree version: two templates match when
+    their Chebyshev distance is at most ``tolerance``. Uses O(len(signal)**2)
+    memory, so it is only used for short signals.
+    """
+    signal = np.asarray(signal, dtype=float)
+    n_templates = len(signal) - m
+    if n_templates < 2:
+        return np.nan
+
+    close = np.abs(signal[:, None] - signal[None, :]) <= tolerance
+    # Templates i and j of length m match when samples i + k and j + k are close for every k < m
+    matches_b = close[:n_templates, :n_templates].copy()
+    for k in range(1, m):
+        matches_b &= close[k : n_templates + k, k : n_templates + k]
+    matches_a = matches_b & close[m : n_templates + m, m : n_templates + m]
+
+    # Matching pairs of distinct templates; the diagonal (each template with itself) always matches
+    count_b = np.count_nonzero(matches_b) - n_templates
+    count_a = np.count_nonzero(matches_a) - n_templates
+
+    if count_b > 0 and count_a > 0:
+        return -np.log(count_a / count_b)
+    return np.nan
 
 
 def sample_entropy(signal, m, tolerance):
@@ -456,6 +488,9 @@ def sample_entropy(signal, m, tolerance):
     float
         Sample Entropy of a signal.
     """
+    if len(signal) <= _SAMPLE_ENTROPY_BRUTE_FORCE_MAX_SIZE:
+        return _sample_entropy_brute_force(signal, m, tolerance)
+
     templates_B = get_templates(signal, m)
     templates_B = templates_B[:-1]
     kdtree_B = KDTree(templates_B, metric="chebyshev")
