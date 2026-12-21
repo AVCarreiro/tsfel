@@ -450,6 +450,47 @@ def continuous_wavelet_transform(signal, fs, wavelet="mexh", widths=np.arange(1,
     return coefficients, frequencies
 
 
+def calc_standardized_moment(signal, order):
+    """Computes the biased standardized moment of order 3 (skewness) or 4 (kurtosis).
+
+    Gives the same result as ``scipy.stats.skew`` and ``scipy.stats.kurtosis``
+    (with ``fisher=False``) with their default arguments, using the same
+    operations, but without their per-call overhead, which dominates for the
+    short windows TSFEL usually works on. As in SciPy, the result is NaN when
+    the signal is (numerically) constant.
+
+    Parameters
+    ----------
+    signal : nd-array
+        Input signal
+    order : int
+        3 for skewness or 4 for kurtosis
+
+    Returns
+    -------
+    float
+        Standardized moment
+    """
+    signal = np.asarray(signal, dtype=float)
+    mean = np.mean(signal)
+    zero_mean = signal - mean
+    squared = zero_mean**2
+    m2 = np.mean(squared)
+    if order == 3:
+        m_order = np.mean(squared * zero_mean)
+    elif order == 4:
+        m_order = np.mean(squared**2)
+    else:
+        raise ValueError("order must be 3 or 4.")
+
+    # Same threshold as SciPy for a signal that is constant up to rounding errors
+    eps = np.finfo(m2.dtype).resolution * 10
+    if m2 <= (eps * mean) ** 2:
+        return np.float64(np.nan)
+
+    return m_order / m2 ** (order / 2)
+
+
 def calc_ecdf(signal):
     """Computes the ECDF of the signal.
 
