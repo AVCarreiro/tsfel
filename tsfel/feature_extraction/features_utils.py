@@ -195,6 +195,62 @@ def autocorr_norm(signal):
     return acf
 
 
+def _next_regular(target):
+    """Smallest 5-smooth number (2**a * 3**b * 5**c) greater than or equal to ``target``."""
+    if target <= 6:
+        return target
+
+    best = 2 ** (target - 1).bit_length()
+    p5 = 1
+    while p5 < target:
+        p35 = p5
+        while p35 < target:
+            # Smallest power of 2 that brings p35 to at least target
+            quotient = -(-target // p35)
+            best = min(best, 2 ** (quotient - 1).bit_length() * p35)
+            p35 *= 3
+        best = min(best, p35)
+        p5 *= 5
+    return min(best, p5)
+
+
+def calc_adjusted_acf(signal, nlags, fft=False):
+    """Computes the adjusted autocorrelation function (ACF) of the signal.
+
+    Matches ``statsmodels.tsa.stattools.acf(signal, adjusted=True, fft=fft, nlags=nlags)``:
+    the autocovariance at lag k is divided by ``n - k``, and the ACF is the
+    autocovariance divided by the variance. With ``fft``, the autocovariance is
+    computed with an FFT of 5-smooth length, as in statsmodels.
+
+    Parameters
+    ----------
+    signal : nd-array
+        Input signal
+    nlags : int
+        Number of lags to return
+    fft : bool
+        Whether to compute the autocovariance with an FFT (faster for long signals)
+
+    Returns
+    -------
+    nd-array
+        ACF for lags 0 to ``nlags``
+    """
+    signal = np.asarray(signal, dtype=float)
+    n = len(signal)
+    zero_mean = signal - signal.mean()
+    divisor = n - np.arange(n)
+
+    if fft:
+        nfft = _next_regular(2 * n + 1)
+        spectrum = np.fft.fft(zero_mean, n=nfft)
+        acov = (np.fft.ifft(spectrum * np.conjugate(spectrum))[:n] / divisor).real
+    else:
+        acov = np.correlate(zero_mean, zero_mean, "full")[n - 1 :] / divisor
+
+    return acov[: nlags + 1] / acov[0]
+
+
 def create_symmetric_matrix(acf, order=11):
     """Computes a symmetric matrix.
 
