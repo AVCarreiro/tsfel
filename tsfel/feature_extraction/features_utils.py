@@ -361,10 +361,39 @@ _CWT_CACHE_MAX_SIZE = 2**14
 _CWT_CACHE_ENTRIES = 16
 
 
+class _SampledContinuousWavelet(pywt.ContinuousWavelet):
+    """A ``pywt.ContinuousWavelet`` that samples its wavelet function only once.
+
+    ``pywt.cwt`` samples the wavelet function twice per call (to integrate it
+    and to find its central frequency), which costs more than the transform
+    itself on short signals. The samples depend only on the wavelet and the
+    precision, so they are kept and reused. They are read-only.
+    """
+
+    def wavefun(self, level=8, length=None):
+        samples = self.__dict__.setdefault("_samples", {})
+        if (level, length) not in samples:
+            arrays = super().wavefun(level=level, length=length)
+            for array in arrays:
+                array.flags.writeable = False
+            samples[(level, length)] = arrays
+        return samples[(level, length)]
+
+
+@lru_cache(maxsize=64)
+def _continuous_wavelet(name):
+    """The continuous wavelet with this name, or the name itself if it is not one,
+    so that ``pywt.cwt`` reports the error as usual."""
+    try:
+        return _SampledContinuousWavelet(name)
+    except ValueError:
+        return name
+
+
 @lru_cache(maxsize=_CWT_CACHE_ENTRIES)
 def _cached_cwt(signal_bytes, dtype, fs, wavelet, widths):
     signal = np.frombuffer(signal_bytes, dtype=dtype)
-    coefficients, frequencies = pywt.cwt(signal, np.array(widths), wavelet, sampling_period=1 / fs)
+    coefficients, frequencies = pywt.cwt(signal, np.array(widths), _continuous_wavelet(wavelet), sampling_period=1 / fs)
     # Shared by every caller, so they must not be changed in place
     coefficients.flags.writeable = False
     frequencies.flags.writeable = False
@@ -376,7 +405,7 @@ def continuous_wavelet_transform(signal, fs, wavelet="mexh", widths=np.arange(1,
 
     Results for short 1D signals are cached, because the wavelet features
     request the same transform one after the other. The cached arrays are
-    read-only.
+    read-only. Continuous wavelets given by name are sampled only once.
 
     Parameters
     ----------
@@ -412,6 +441,9 @@ def continuous_wavelet_transform(signal, fs, wavelet="mexh", widths=np.arange(1,
             wavelet,
             tuple(widths.tolist()),
         )
+
+    if isinstance(wavelet, str):
+        wavelet = _continuous_wavelet(wavelet)
 
     coefficients, frequencies = pywt.cwt(signal, widths, wavelet, sampling_period=1 / fs)
 
