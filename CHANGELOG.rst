@@ -9,6 +9,7 @@ Version 0.3.1 (unreleased)
     - ``DropCorrelated`` and ``SelectRelevant`` select features in scikit-learn pipelines. ``DropCorrelated`` replaces the class announced for ``correlated_features``, and ``SelectRelevant`` keeps the features related to the target
     - ``feature_catalog`` describes each feature: its unit, whether it ignores the scale and the offset of the signal, and the shortest window it needs
     - ``table_features_extractor`` extracts features from a table that holds many time series, wide or long, and returns one row per series
+    - ``StreamingExtractor`` extracts features from a signal that arrives in pieces, with the same results as for the whole signal
     - The extractors and ``TSFELTransformer`` accept Polars and Arrow tables and columns
     - ``time_series_features_extractor`` accepts ``representations=("raw", "diff")`` to also extract the features of the signal's differences
     - ``time_series_features_extractor`` and ``signal_window_splitter`` accept ``step``, the number of samples between windows, as an alternative to ``overlap`` (`#171 <https://github.com/fraunhoferportugal/tsfel/issues/171>`_)

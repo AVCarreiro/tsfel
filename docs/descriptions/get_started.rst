@@ -176,6 +176,38 @@ The features to drop are learned from the training data only, so cross-validatio
 
 If you need a smaller set of features, for example to interpret a model, add ``tsfel.SelectRelevant()`` before the model. It keeps the features that are related to ``y``.
 
+Tables with many series
+-----------------------
+
+``table_features_extractor`` reads one table that holds many series, and returns one row per series. The table can come from pandas, Polars or Arrow. For a table with the values of all channels in one column, also pass ``column_kind`` and ``column_value``.
+
+.. code:: python
+
+    import numpy as np
+    import pandas as pd
+    import tsfel
+
+    table = pd.DataFrame({
+        "patient": np.repeat(["p1", "p2"], 300),
+        "time": np.tile(np.arange(300) / 100, 2),
+        "ecg": np.random.default_rng(0).standard_normal(600),
+    })
+    cfg = tsfel.get_features_by_domain()
+    X = tsfel.table_features_extractor(cfg, table, column_id="patient", column_sort="time", fs=100)
+
+Signals that arrive in pieces
+-----------------------------
+
+``StreamingExtractor`` keeps the samples that the next windows need, and returns the features of each window once it is complete. The features are the same as for the whole signal.
+
+.. code:: python
+
+    stream = tsfel.StreamingExtractor(cfg, window_size=200, step=100, fs=100)
+    for piece in np.array_split(table["ecg"].to_numpy(), 10):  # for example, packets from a sensor
+        features = stream.update(piece)
+        for start, row in features.iterrows():
+            print(f"Window from sample {start}: mean {row['0_Mean']:.3f}")
+
 Missing values and short windows
 --------------------------------
 

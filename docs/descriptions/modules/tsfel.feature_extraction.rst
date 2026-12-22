@@ -37,3 +37,11 @@ feature_utils
     :members:
     :undoc-members:
     :show-inheritance:
+
+streaming
+---------
+
+.. automodule:: tsfel.feature_extraction.streaming
+    :members:
+    :undoc-members:
+    :show-inheritance:
