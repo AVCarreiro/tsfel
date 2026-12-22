@@ -5,6 +5,7 @@ include pyproject.toml
 include README.md
 
 recursive-exclude .github *
+recursive-exclude benchmarks *
 recursive-exclude docs *
 recursive-exclude notebooks *
 exclude .gitattributes

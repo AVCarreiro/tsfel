@@ -111,7 +111,7 @@ dev = [
 include = ["tsfel*"]
 
 [tool.setuptools.package-data]
-tsfel = ["feature_extraction/features.json"]
+tsfel = ["feature_extraction/features.json", "feature_extraction/feature_properties.json"]
 
 # --- Testing ----------------------------------------------------------------
 
@@ -165,6 +165,7 @@ ignore = [
 "tsfel/feature_extraction/features.py" = ["F403", "F405"]
 "tests/test_features.py" = ["F403", "F405"]
 "notebooks/*" = ["E402"]  # imports placed where they are first explained
+"benchmarks/*" = ["E402"]  # the number of threads must be set before NumPy is imported
 
 [tool.ruff.lint.isort]
 known-first-party = ["tsfel"]
