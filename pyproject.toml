@@ -96,6 +96,8 @@ Paper = "https://doi.org/10.1016/j.softx.2020.100456"
 test = [
     "pytest>=8",
     "colorednoise>=2.2",
+    "polars>=1.0",  # tables that the extractors accept, but do not need
+    "pyarrow>=17",
 ]
 dev = [
     { include-group = "test" },

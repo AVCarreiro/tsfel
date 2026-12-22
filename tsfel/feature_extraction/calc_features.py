@@ -19,7 +19,7 @@ from tqdm.auto import tqdm
 
 from tsfel.constants import FEATURES_MIN_SIZE
 from tsfel.feature_extraction import features as tsfel_features
-from tsfel.utils.signal_processing import merge_time_series, signal_window_splitter, window_step
+from tsfel.utils.signal_processing import _as_pandas, merge_time_series, signal_window_splitter, window_step
 
 
 def _in_notebook():
@@ -370,7 +370,8 @@ def time_series_features_extractor(
     config : dict
         A dictionary containing the settings for feature extraction.
     timeseries : list, np.ndarray, pd.DataFrame, pd.Series
-        The input signal from which features will be extracted.
+        The input signal from which features will be extracted. Polars and Arrow tables and columns
+        are also accepted, on their own or as the windows of a list.
     fs : float, default=None
         Sampling frequency of the input signal.
     window_size : int or None, optional, default=None
@@ -442,6 +443,8 @@ def time_series_features_extractor(
             stacklevel=2,
         )
 
+    timeseries = [_as_pandas(w) for w in timeseries] if isinstance(timeseries, list) else _as_pandas(timeseries)
+
     if names is not None:
         names = list(names)
     else:
@@ -505,6 +508,119 @@ def time_series_features_extractor(
     # Assuring the same feature extraction order
     features_final = features_final.reindex(sorted(features_final.columns), axis=1)
     return features_final.reset_index(drop=True)
+
+
+def table_features_extractor(
+    config,
+    table,
+    column_id,
+    column_sort=None,
+    column_kind=None,
+    column_value=None,
+    *,
+    fs=None,
+    window_size=None,
+    overlap=0,
+    step=None,
+    **kwargs,
+):
+    """Extract features from a table that holds many time series.
+
+    Parameters
+    ----------
+    config : dict
+        A dictionary containing the settings for feature extraction.
+    table : pd.DataFrame, polars.DataFrame or pyarrow.Table
+        The time series, below each other. The table can be
+
+        - wide, with one column per channel, or
+        - long, with the values of all channels in ``column_value`` and their names in ``column_kind``.
+    column_id : str
+        The column that tells which series a row belongs to.
+    column_sort : str or None, default=None
+        The column that orders the samples of a series, such as the time. None keeps the order of the rows.
+    column_kind : str or None, default=None
+        The column with the name of the channel, for long tables.
+    column_value : str, list of str or None, default=None
+        The columns with the samples. None means all other columns, for wide tables.
+    fs : float or None, default=None
+        Sampling frequency of the time series.
+    window_size : int or None, default=None
+        The number of samples per window. None means one window per series.
+    overlap : float, default=0
+        A value between 0 and 1 that defines the percentage of overlap between consecutive windows.
+    step : int or None, default=None
+        The number of samples between the starts of consecutive windows, as an alternative to ``overlap``.
+    **kwargs :
+        Other arguments of :func:`time_series_features_extractor`, such as ``n_jobs``, ``verbose`` and
+        ``representations``.
+
+    Returns
+    -------
+    pd.DataFrame
+        One row per series, with ``column_id`` as the index, in ascending order. With ``window_size``, one row
+        per window, and the index also has the position of the window in the series. Series that are shorter
+        than ``window_size`` are left out.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> import pandas as pd
+    >>> import tsfel
+    >>> table = pd.DataFrame({"device": ["a"] * 100 + ["b"] * 100, "acc": np.arange(200.0)})
+    >>> config = tsfel.get_features_by_domain("statistical")
+    >>> X = tsfel.table_features_extractor(config, table, "device", fs=100, verbose=0)
+    >>> X["acc_Mean"].to_dict()
+    {'a': 49.5, 'b': 149.5}
+    """
+    if "header_names" in kwargs:
+        raise TypeError("header_names is not supported. The names of the channels come from the table.")
+    table = _as_pandas(table)
+    values = [column_value] if isinstance(column_value, str) else column_value
+    if column_kind is not None and (values is None or len(values) != 1):
+        raise ValueError("A long table, with column_kind, needs the name of one column in column_value.")
+    if values is None:
+        values = [column for column in table.columns if column not in (column_id, column_sort)]
+    used = [column_id, column_sort, column_kind, *values]
+    missing = [column for column in used if column is not None and column not in table.columns]
+    if missing:
+        raise ValueError(f"The table has no columns {missing}.")
+    if len(table) == 0 or not values:
+        raise ValueError("The table has no samples.")
+    keys = [column for column in (column_id, column_kind) if column is not None]
+    if table[keys].isna().any(axis=None):
+        raise ValueError(f"The columns {keys} have missing values.")
+
+    order = [column for column in (column_id, column_sort) if column is not None]
+    table = table.sort_values(order, kind="stable")
+    if column_kind is None:
+        parts = [(values, table)]
+    else:
+        parts = [([kind], part) for kind, part in table.groupby(column_kind, observed=True)]
+
+    # Channels of a long table may have different numbers of samples, so each one is extracted on its own
+    features = []
+    for names, part in parts:
+        samples = part[values].to_numpy(dtype=float)
+        ids = part[column_id].to_numpy()
+        starts = np.flatnonzero(np.r_[True, ids[1:] != ids[:-1]])
+        windows, index = [], []
+        for start, end in zip(starts, np.r_[starts[1:], len(ids)], strict=True):
+            series = samples[start:end]
+            split = [series] if window_size is None else signal_window_splitter(series, window_size, overlap, step)
+            windows += split
+            index += [(ids[start], i) for i in range(len(split))]
+        if not windows:
+            continue
+        extracted = time_series_features_extractor(config, windows, fs=fs, header_names=names, **kwargs)
+        extracted.index = pd.MultiIndex.from_tuples(index, names=[column_id, "window"])
+        features.append(extracted)
+    if not features:
+        raise ValueError(f"No series has {window_size} samples, the size of a window.")
+
+    features = pd.concat(features, axis=1).sort_index()
+    features = features.reindex(sorted(features.columns), axis=1)
+    return features.droplevel("window") if window_size is None else features
 
 
 class _Naming(NamedTuple):

@@ -3,6 +3,26 @@ import pandas as pd
 from scipy.interpolate import interp1d
 
 
+def _as_pandas(data):
+    """Convert a Polars or Arrow table to a DataFrame, and a Polars or Arrow column to an array.
+
+    Neither library needs to be installed. Any other input, including lists, is returned as it is.
+    """
+    library = type(data).__module__.split(".")[0]
+    if library == "polars":
+        if hasattr(data, "collect"):
+            raise TypeError("Call collect() on the Polars LazyFrame before extracting features.")
+        columns = data.columns if hasattr(data, "columns") else None
+        if columns is None:
+            return data.to_numpy()
+        return pd.DataFrame({name: data[name].to_numpy() for name in columns})
+    if library == "pyarrow":
+        if not hasattr(data, "schema"):
+            return np.asarray(data)
+        return pd.DataFrame({name: np.asarray(data.column(i)) for i, name in enumerate(data.schema.names)})
+    return data
+
+
 def window_step(window_size, overlap=0, step=None):
     """The number of samples between the starts of consecutive windows.
 

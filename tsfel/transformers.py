@@ -10,6 +10,7 @@ from sklearn.utils.validation import check_array, check_is_fitted
 
 from tsfel.feature_extraction.calc_features import time_series_features_extractor
 from tsfel.feature_extraction.features_settings import get_features_by_domain
+from tsfel.utils.signal_processing import _as_pandas
 
 try:
     from sklearn.utils.validation import validate_data
@@ -78,6 +79,8 @@ class TSFELTransformer(_AllowsMissingValues, TransformerMixin, BaseEstimator):
     - a 3D array of shape (windows, samples, channels), or
     - a list of windows, each an array or DataFrame of shape (samples,) or (samples, channels).
       The windows of a list may have different lengths.
+
+    Polars and Arrow tables are accepted wherever DataFrames are.
 
     Examples
     --------
@@ -174,6 +177,7 @@ class TSFELTransformer(_AllowsMissingValues, TransformerMixin, BaseEstimator):
 
     def _windows(self, X, reset):
         """Convert the input to a list of windows, and learn or check the channels."""
+        X = [_as_pandas(window) for window in X] if isinstance(X, (list, tuple)) else _as_pandas(X)
         is_list = isinstance(X, (list, tuple)) and len(X) > 0 and np.ndim(X[0]) > 0
         if is_list and (hasattr(X[0], "shape") or np.ndim(X[0]) > 1 or len({len(window) for window in X}) > 1):
             channels = [tuple(window.columns) if isinstance(window, pd.DataFrame) else None for window in X]
