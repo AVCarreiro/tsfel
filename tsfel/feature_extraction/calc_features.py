@@ -385,9 +385,10 @@ def time_series_features_extractor(
     n_jobs : int, optional
         The number of jobs to run in parallel. Windows of equal length use threads. Other windows, and
         personal features, use worker processes.
-            - ``None`` means 1.
-            - ``-1`` means using all available processors.
-            - default: ``None`` on Windows, ``-1`` for other systems
+
+        - ``None`` means 1.
+        - ``-1`` means using all available processors.
+        - default: ``None`` on Windows, ``-1`` for other systems
     verbose : int, default=1
         The verbosity mode. 0 means silent, and 1 means showing a progress bar.
     step : int or None, optional, default=None
@@ -395,10 +396,11 @@ def time_series_features_extractor(
         A step larger than ``window_size`` leaves samples out.
     representations : str or sequence of str, optional, default=("raw",)
         The versions of the signal from which features are extracted:
-            - ``"raw"``: The signal itself.
-            - ``"diff"``: The differences between consecutive samples. The names of these features have ``diff``
-              after the channel name, such as ``0_diff_Mean``. Differences often improve classification, and they
-              do not depend on the offset of the signal.
+
+        - ``"raw"``: The signal itself.
+        - ``"diff"``: The differences between consecutive samples. The names of these features have ``diff``
+          after the channel name, such as ``0_diff_Mean``. Differences often improve classification, and they
+          do not depend on the offset of the signal.
     stable_names : bool, optional, default=False
         Whether to name the spectrogram and wavelet features by position, such as ``0_Wavelet energy_3``, instead of
         by frequency, such as ``0_Wavelet energy_6.25Hz``. Names by position do not depend on ``fs``. The same
