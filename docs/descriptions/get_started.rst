@@ -145,6 +145,41 @@ The output is always provided as a ``DataFrame`` object, with the results from d
 
 Note: If the input is stored in a ``Series`` or ``DataFrame`` objects with column names, the prefixes 0_* and 1_* are replaced by the variable names (e.g., AccX_feature_1, AccY_feature_1).
 
+Use TSFEL in a scikit-learn pipeline
+------------------------------------
+
+``TSFELTransformer`` puts the feature extraction in a scikit-learn pipeline, together with the steps that select features and the model. Each row of the input is one window, given as an array of shape (windows, samples) or (windows, samples, channels), or as a list of windows.
+
+.. code:: python
+
+    import numpy as np
+    from sklearn.ensemble import RandomForestClassifier
+    from sklearn.model_selection import cross_val_score
+    from sklearn.pipeline import make_pipeline
+    import tsfel
+
+    # 40 windows of 2 s at 100 Hz: slow and fast oscillations with noise
+    rng = np.random.default_rng(0)
+    t = np.arange(200) / 100
+    y = np.repeat(["slow", "fast"], 20)
+    frequency = np.where(y == "slow", 2, 4) + rng.random(40)
+    X = np.sin(2 * np.pi * frequency[:, None] * t) + rng.standard_normal((40, 200))
+
+    model = make_pipeline(
+        tsfel.TSFELTransformer(fs=100, representations=("raw", "diff")),
+        tsfel.DropCorrelated(threshold=0.95),    # drops features that repeat another one
+        tsfel.SelectRelevant(fdr=0.05),          # keeps features related to y
+        RandomForestClassifier(random_state=0),
+    )
+    cross_val_score(model, X, y).mean()
+
+The three steps learn from the training data only, so cross-validation does not leak the test data. ``representations=("raw", "diff")`` also extracts the features of the differences between consecutive samples, which often improves classification.
+
+Missing values and short windows
+--------------------------------
+
+A window with missing or infinite values gives ``NaN`` for all the features of the affected channel. A window that is too short for a feature gives ``NaN`` for that feature. A warning tells when this happens. Interpolate the signal first if only a few samples are missing, or use a model that accepts missing values, such as ``HistGradientBoostingClassifier``.
+
 Feature sets
 ------------
 

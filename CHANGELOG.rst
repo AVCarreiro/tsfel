@@ -4,6 +4,13 @@ Changelog
 
 Version 0.3.1 (unreleased)
 ==========================
+- New features
+    - ``TSFELTransformer`` extracts features in scikit-learn pipelines. Every transform returns the features learned by ``fit``
+    - ``DropCorrelated`` and ``SelectRelevant`` select features in scikit-learn pipelines. ``DropCorrelated`` replaces the class announced for ``correlated_features``, and ``SelectRelevant`` keeps the features related to the target
+    - ``time_series_features_extractor`` accepts ``representations=("raw", "diff")`` to also extract the features of the signal's differences
+    - ``time_series_features_extractor`` and ``signal_window_splitter`` accept ``step``, the number of samples between windows, as an alternative to ``overlap`` (`#171 <https://github.com/fraunhoferportugal/tsfel/issues/171>`_)
+    - ``time_series_features_extractor`` accepts ``stable_names=True`` to name spectrogram and wavelet features by position, so that names do not depend on ``fs``
+
 - Changes
     - Feature extraction is about twice as fast for single-axis input, which computed every feature twice. Thanks to Madson Dias (`#189 <https://github.com/fraunhoferportugal/tsfel/pull/189>`_)
 
