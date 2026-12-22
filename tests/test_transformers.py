@@ -23,8 +23,7 @@ def rng():
     return np.random.default_rng(0)
 
 
-# fdr=1 because the checks use random targets, for which SelectRelevant would keep no feature
-@parametrize_with_checks([TSFELTransformer("statistical"), DropCorrelated(), SelectRelevant(fdr=1.0)])
+@parametrize_with_checks([TSFELTransformer("statistical"), DropCorrelated(), SelectRelevant()])
 @pytest.mark.filterwarnings("ignore")
 def test_sklearn_checks(estimator, check):
     if sklearn.__version__.startswith("1.3.") and getattr(check, "keywords", {}).get("readonly_memmap"):
@@ -123,6 +122,15 @@ def test_select_relevant_limits_false_discoveries(rng):
         shares.append(support[20:].sum() / support.sum())
     # Benjamini-Hochberg gives fdr times the share of irrelevant features: 0.1 * 80 / 100
     assert np.mean(shares) == pytest.approx(0.08, abs=0.02)
+
+
+def test_select_relevant_keeps_a_minimum(rng):
+    X, y = rng.standard_normal((12, 50)), np.arange(12) % 2
+    selector = SelectRelevant(fdr=1e-9).fit(X, y)
+    np.testing.assert_array_equal(
+        np.sort(np.argsort(selector.pvalues_, kind="stable")[:10]), selector.get_support(indices=True)
+    )
+    assert SelectRelevant(fdr=1e-9, min_features=0).fit(X, y).get_support().sum() == 0
 
 
 def test_importing_tsfel_does_not_import_sklearn():

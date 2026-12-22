@@ -277,6 +277,9 @@ class SelectRelevant(_AllowsMissingValues, SelectorMixin, BaseEstimator):
     task : {"auto", "classification", "regression"}, default="auto"
         What ``y`` is. ``"auto"`` means regression if ``y`` holds numbers with decimals, and
         classification otherwise.
+    min_features : int, default=10
+        The number of features with the lowest p-values that are kept in any case. With little
+        training data, no feature may pass the test, and the next step of a pipeline would fail.
 
     Attributes
     ----------
@@ -288,9 +291,10 @@ class SelectRelevant(_AllowsMissingValues, SelectorMixin, BaseEstimator):
         The number of features seen by ``fit``.
     """
 
-    def __init__(self, fdr=0.05, *, task="auto"):
+    def __init__(self, fdr=0.05, *, task="auto", min_features=10):
         self.fdr = fdr
         self.task = task
+        self.min_features = min_features
 
     def fit(self, X, y):
         """Learn which features to keep.
@@ -329,11 +333,11 @@ class SelectRelevant(_AllowsMissingValues, SelectorMixin, BaseEstimator):
             self.pvalues_[column] = test(X[rows][:, [column]], y[rows])[0]
 
         # Benjamini-Hochberg: keep the features up to the last one below the rising limit
-        order = np.argsort(self.pvalues_)
+        order = np.argsort(self.pvalues_, kind="stable")
         below = np.flatnonzero(self.pvalues_[order] <= self.fdr * np.arange(1, len(order) + 1) / len(order))
+        n_selected = max(below[-1] + 1 if below.size else 0, self.min_features)
         self.support_ = np.zeros(len(order), dtype=bool)
-        if below.size:
-            self.support_[order[: below[-1] + 1]] = True
+        self.support_[order[:n_selected]] = True
         return self
 
     def _get_support_mask(self):

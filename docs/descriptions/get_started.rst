@@ -168,12 +168,13 @@ Use TSFEL in a scikit-learn pipeline
     model = make_pipeline(
         tsfel.TSFELTransformer(fs=100, representations=("raw", "diff")),
         tsfel.DropCorrelated(threshold=0.95),    # drops features that repeat another one
-        tsfel.SelectRelevant(fdr=0.05),          # keeps features related to y
         RandomForestClassifier(random_state=0),
     )
     cross_val_score(model, X, y).mean()
 
-The three steps learn from the training data only, so cross-validation does not leak the test data. ``representations=("raw", "diff")`` also extracts the features of the differences between consecutive samples, which often improves classification.
+The features to drop are learned from the training data only, so cross-validation does not leak the test data. ``representations=("raw", "diff")`` also extracts the features of the differences between consecutive samples, which often improves classification.
+
+If you need a smaller set of features, for example to interpret a model, add ``tsfel.SelectRelevant()`` before the model. It keeps the features that are related to ``y``.
 
 Missing values and short windows
 --------------------------------
