@@ -8,8 +8,11 @@ import pandas as pd
 from scipy.stats import rankdata, wilcoxon
 
 
-def read(folder):
-    return pd.concat([pd.read_csv(path) for path in sorted(Path(folder).glob("*__*.csv"))], ignore_index=True)
+def read(path):
+    """The results in the folder that ucr.py writes, or in the file that --output of this script writes."""
+    if path.is_file():
+        return pd.read_csv(path)
+    return pd.concat([pd.read_csv(path) for path in sorted(path.glob("*__*.csv"))], ignore_index=True)
 
 
 def accuracy_table(results, model, reference=True):
@@ -46,9 +49,14 @@ def compare(table, pairs):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--results", type=Path, default=Path(__file__).parent / "results")
+    parser.add_argument("--results", type=Path, default=Path(__file__).parent / "ucr_results.csv")
+    parser.add_argument("--output", help="CSV file for the mean accuracy per dataset, feature set and model")
     arguments = parser.parse_args()
     results = read(arguments.results)
+    if arguments.output:
+        keys = ["dataset", "features", "model", "windows", "length", "n_features", "ms_per_window"]
+        means = results.groupby(keys, dropna=False).accuracy.mean().reset_index()
+        means.round({"accuracy": 6, "ms_per_window": 4}).to_csv(arguments.output, index=False)
     pairs = [
         ("TSFEL raw+diff", "TSFEL"),
         ("TSFEL", "tsfresh"),
@@ -63,6 +71,11 @@ def main():
         present = [pair for pair in pairs if set(pair) <= set(table.columns)]
         print(f"\n{model}, {len(table)} datasets\n{summary(table).round(4).to_string()}\n")
         print(compare(table, present).round(4).to_string(index=False))
+
+    print("\nBest of each: TSFEL raw+diff after DropCorrelated against tsfresh with all features")
+    dropped, plain = accuracy_table(results, "trees, DropCorrelated"), accuracy_table(results, "trees")
+    best = pd.DataFrame({"TSFEL": dropped["TSFEL raw+diff"], "tsfresh": plain["tsfresh"]})
+    print(compare(best, [("TSFEL", "tsfresh")]).round(4).to_string(index=False))
 
     cost = results.drop_duplicates(["dataset", "features"])
     cost = cost[cost.dataset.isin(accuracy_table(results, "trees").index)]

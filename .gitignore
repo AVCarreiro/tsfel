@@ -126,3 +126,4 @@ tests/datasets/cached_datasets/
 
 # Files downloaded from raw GitHub pages
 raw.githubusercontent.com/
+benchmarks/results/

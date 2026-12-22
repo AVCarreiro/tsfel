@@ -45,14 +45,14 @@ def catch24(X):
     )
 
 
-def tsfresh_efficient(X):
+def tsfresh_table(X):
     from tsfresh import extract_features
     from tsfresh.feature_extraction import EfficientFCParameters
 
     n, n_channels, length = X.shape
     table = pd.DataFrame(X.transpose(0, 2, 1).reshape(-1, n_channels), columns=[f"c{i}" for i in range(n_channels)])
     table["id"], table["time"] = np.repeat(np.arange(n), length), np.tile(np.arange(length), n)
-    features = extract_features(
+    return extract_features(
         table,
         column_id="id",
         column_sort="time",
@@ -60,7 +60,10 @@ def tsfresh_efficient(X):
         n_jobs=0,
         disable_progressbar=True,
     )
-    return features.to_numpy(dtype=float)
+
+
+def tsfresh_efficient(X):
+    return tsfresh_table(X).to_numpy(dtype=float)
 
 
 # Name: (function, package it needs, whether to drop correlated features before the classifier)
@@ -133,6 +136,7 @@ def speed(sets, lengths=(100, 500, 2000), n_windows=200):
         for length in lengths:
             n = 30 if slow else n_windows
             X = np.random.default_rng(0).standard_normal((n, 1, length)).cumsum(axis=-1)
+            extract(X[:2])  # imports and compilation do not count
             times = []
             for _ in range(1 if slow else 3):
                 start = time.perf_counter()
