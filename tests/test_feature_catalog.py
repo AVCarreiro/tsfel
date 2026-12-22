@@ -72,7 +72,7 @@ def test_number_of_values():
 
 
 def test_table():
-    assert len(CATALOG) == 67
+    assert len(CATALOG) == 74
     assert CATALOG.index.is_unique
     assert CATALOG.loc["Spectral centroid", "unit"] == "Hz"
     assert CATALOG.loc["Area under the curve", "unit"] == "signal * s"

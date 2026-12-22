@@ -34,7 +34,9 @@ def get_features_by_domain(domain=None, json_path=None):
     ----------
     domain : str, list of str, or None, default=None
         Specifies which feature domains to include in the dictionary.
-            - 'statistical', 'temporal', 'spectral', 'fractal': Includes the corresponding feature domain.
+            - 'statistical', 'temporal', 'spectral', 'fractal', 'shape': Includes the corresponding feature domain.
+              The features of 'shape' tell when things happen in a window. Use them for windows that are cut around
+              an event, such as a heartbeat, and not for windows of a continuous signal.
             - 'all': Includes all available feature domains.
             - list of str: A combination of the above strings, e.g., ['statistical', 'temporal'].
             - None: By default, includes the 'statistical', 'temporal', and 'spectral' domains.
@@ -47,18 +49,18 @@ def get_features_by_domain(domain=None, json_path=None):
         Dictionary with the features settings
     """
 
-    valid_domains = ["statistical", "temporal", "spectral", "fractal", "all"]
+    valid_domains = ["statistical", "temporal", "spectral", "fractal", "shape", "all"]
 
     if json_path is None:
         json_path = tsfel.__path__[0] + "/feature_extraction/features.json"
 
         if isinstance(domain, str) and domain not in valid_domains:
             raise ValueError(
-                f"Domain {domain} is invalid. Please choose from `statistical`, `temporal`, `spectral`, `fractal` or `all`.",
+                f"Domain {domain} is invalid. Please choose from `statistical`, `temporal`, `spectral`, `fractal`, `shape` or `all`.",
             )
         elif isinstance(domain, list) and not np.all([d in valid_domains for d in domain]):
             raise ValueError(
-                "At least one invalid domain was provided. Please choose from `statistical`, `temporal`, `spectral`, `fractal` or `all`.",
+                "At least one invalid domain was provided. Please choose from `statistical`, `temporal`, `spectral`, `fractal`, `shape` or `all`.",
             )
         elif not isinstance(domain, (str, list)) and domain is not None:
             raise TypeError(
@@ -70,14 +72,14 @@ def get_features_by_domain(domain=None, json_path=None):
         return dict_features
     else:
         if domain == "all":
-            domain = ["statistical", "temporal", "spectral", "fractal"]
+            domain = ["statistical", "temporal", "spectral", "fractal", "shape"]
 
         if isinstance(domain, str):
             domain = [domain]
 
         d_feat = {}
         for d in domain:
-            if d == "fractal":
+            if d in ("fractal", "shape"):
                 for k in dict_features[d]:
                     dict_features[d][k]["use"] = "yes"
             d_feat.update({d: dict_features[d]})

@@ -6,6 +6,7 @@ Version 0.3.1 (unreleased)
 ==========================
 - New features
     - ``TSFELTransformer`` extracts features in scikit-learn pipelines. Every transform returns the features learned by ``fit``
+    - The new ``shape`` domain has seven features that tell when things happen in a window, for windows that are cut around an event. It is not part of the default set. Use ``get_features_by_domain(["statistical", "temporal", "spectral", "shape"])``
     - ``DropCorrelated`` and ``SelectRelevant`` select features in scikit-learn pipelines. ``DropCorrelated`` replaces the class announced for ``correlated_features``, and ``SelectRelevant`` keeps the features related to the target
     - ``feature_catalog`` describes each feature: its unit, whether it ignores the scale and the offset of the signal, and the shortest window it needs
     - ``table_features_extractor`` extracts features from a table that holds many time series, wide or long, and returns one row per series

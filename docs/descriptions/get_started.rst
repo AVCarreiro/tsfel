@@ -216,7 +216,7 @@ A window with missing or infinite values gives ``NaN`` for all the features of t
 Feature sets
 ------------
 
-Our feature sets are divided according to the *temporal*, *statistical, spectral*, and *fractal* domains.
+Our feature sets are divided according to the *temporal*, *statistical*, *spectral*, *fractal*, and *shape* domains.
 
 .. figure:: ../imgs/tsfel_feature_sets_squared.png
     :align: center
@@ -232,6 +232,12 @@ Our feature sets are divided according to the *temporal*, *statistical, spectral
 **Spectral** features focus on the frequency domain of the data. By transforming data using techniques like Fourier or wavelet transforms, they reveal underlying periodicities, harmonics, and frequency components, which are crucial for identifying cyclical patterns and oscillations.
 
 **Fractal** features describe the complexity and self-similarity of data across different scales. They are derived from fractal theory and include measures like fractal dimension, capturing the intricate patterns and irregularities that are often present in natural and complex systems.
+
+**Shape** features describe when things happen in a window, such as the position of the maximum or the mean of each tenth of the signal. They suit windows that are cut around an event, such as a heartbeat or a gesture. In windows of a continuous signal, which start at any moment, the position has no meaning. These features are not part of the default set:
+
+.. code:: python
+
+  cfg = tsfel.get_features_by_domain(["statistical", "temporal", "spectral", "shape"])
 
 The description of each feature is available :ref:`here <feature-list>`.
 
@@ -254,6 +260,7 @@ We provide convenient methods to easily set up JSON configuration files to extra
   cgf_file = tsfel.get_features_by_domain("temporal")     # All temporal domain features will be extracted
   cgf_file = tsfel.get_features_by_domain("spectral")     # All spectral domain features will be extracted
   cgf_file = tsfel.get_features_by_domain("fractal")      # All fractal domain features will be extracted
+  cgf_file = tsfel.get_features_by_domain("shape")        # All shape domain features will be extracted
 
 To create a customized set of features, you need to edit the JSON feature configuration file accordingly by setting the value of the ``use`` key to ``yes`` or ``no`` as appropriate. Some feature extractors also have a ``parameter`` key to configure individual settings. An example file is available `here <https://github.com/fraunhoferportugal/tsfel/blob/development/tsfel/feature_extraction/features.json/>`_.
 

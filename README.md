@@ -18,7 +18,7 @@
 ## Intuitive time series feature extraction
 
 `TSFEL` is an open-source Python library for time series analysis. It centralizes a large and powerful feature set of
-several feature extraction methods from statistical, temporal, spectral, and fractal domains.
+several feature extraction methods from statistical, temporal, spectral, fractal, and shape domains.
 
 The documentation is available [here](https://tsfel.readthedocs.io/en/latest/descriptions/get_started.html).
 
@@ -75,7 +75,7 @@ The main calls, input formats and all 67 features on one double-sided A4 page.
 
 ## Available features
 
-`TSFEL` automatically extracts more than 65 distinct features across statistical, temporal, spectral, and fractal
+`TSFEL` automatically extracts more than 65 distinct features across statistical, temporal, spectral, fractal, and shape
 domains.
 
 #### Statistical domain
@@ -172,6 +172,21 @@ usually
 unnecessary to previously divide the signal into shorter windows. Therefore, this domain is disabled in the default
 feature
 configuration files._
+
+#### Shape domain
+
+| Features                    | Computational Cost |
+|-----------------------------|:------------------:|
+| Energy position             |         1          |
+| Fourier shape               |         1          |
+| Position of maximum         |         1          |
+| Position of minimum         |         1          |
+| Position of steepest change |         1          |
+| Segment deviation           |         1          |
+| Segment mean                |         1          |
+
+_Shape domain features tell when things happen in a window. They suit windows that are cut around an event, such as a
+heartbeat or a gesture, and are disabled in the default feature configuration files._
 
 ## Support & General discussion
 

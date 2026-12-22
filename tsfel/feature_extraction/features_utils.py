@@ -900,3 +900,50 @@ def frequency_labels(frequencies, decimals=2):
         if len(set(rounded.tolist())) == rounded.size:
             return rounded.astype(str)
     return frequencies.astype(str)  # only reached if a frequency repeats
+
+
+def _standardise(X):
+    """Subtract the mean of each window and divide by its standard deviation. A constant window becomes zeros."""
+    Z = X - np.mean(X, axis=-1, keepdims=True)
+    Z[np.max(X, axis=-1) == np.min(X, axis=-1)] = 0
+    deviation = np.std(Z, axis=-1, keepdims=True)
+    return np.divide(Z, deviation, out=np.zeros_like(Z), where=deviation > 0)
+
+
+# The features of the shape domain, for standardised windows in the rows of Z. The single-window functions
+# and the batched ones both use these.
+
+
+def _segments(Z, n_segments):
+    """Split windows into segments whose lengths differ by one sample at most."""
+    n = Z.shape[-1]
+    if not isinstance(n_segments, (int, np.integer)) or n_segments < 1:
+        raise TypeError(f"n_segments must be a positive integer. Got {n_segments!r}.")
+    if n < n_segments:
+        raise ValueError(f"{n_segments} segments need at least {n_segments} samples.")
+    edges = np.round(np.linspace(0, n, n_segments + 1)).astype(int)
+    return [Z[..., start:end] for start, end in zip(edges[:-1], edges[1:], strict=True)]
+
+
+def _segment_mean(Z, n_segments):
+    return np.stack([segment.mean(axis=-1) for segment in _segments(Z, n_segments)], axis=-1)
+
+
+def _segment_deviation(Z, n_segments):
+    return np.stack([segment.std(axis=-1) for segment in _segments(Z, n_segments)], axis=-1)
+
+
+def _fourier_shape(Z, n_harmonics):
+    n = Z.shape[-1]
+    if not isinstance(n_harmonics, (int, np.integer)) or n_harmonics < 1:
+        raise TypeError(f"n_harmonics must be a positive integer. Got {n_harmonics!r}.")
+    if n < 2 * n_harmonics:
+        raise ValueError(f"{n_harmonics} harmonics need at least {2 * n_harmonics} samples.")
+    harmonics = np.fft.rfft(Z, axis=-1)[..., 1 : n_harmonics + 1] * 2 / n
+    return np.concatenate([harmonics.real, -harmonics.imag], axis=-1)
+
+
+def _energy_position(Z, percentile):
+    energy = np.cumsum(Z**2, axis=-1)
+    total = energy[..., -1:]
+    return np.stack([np.argmax(energy >= p * total, axis=-1) for p in percentile], axis=-1) / Z.shape[-1]

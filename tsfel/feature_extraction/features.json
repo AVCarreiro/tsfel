@@ -665,5 +665,71 @@
       "n_features": 1,
       "use": "no"
     }
+  },
+  "shape": {
+    "Energy position": {
+      "complexity": "constant",
+      "description": "Computes when the standardised signal has reached given shares of its energy, relative to the length of the signal.",
+      "function": "tsfel.energy_position",
+      "parameters": {
+        "percentile": "[0.1, 0.25, 0.5, 0.75, 0.9]"
+      },
+      "n_features": "percentile",
+      "use": "no"
+    },
+    "Fourier shape": {
+      "complexity": "constant",
+      "description": "Computes the first harmonics of the standardised signal, with their phase.",
+      "function": "tsfel.fourier_shape",
+      "parameters": {
+        "n_harmonics": 10
+      },
+      "n_features": 20,
+      "use": "no"
+    },
+    "Position of maximum": {
+      "complexity": "constant",
+      "description": "Computes the position of the maximum, relative to the length of the signal.",
+      "function": "tsfel.position_max",
+      "parameters": "",
+      "n_features": 1,
+      "use": "no"
+    },
+    "Position of minimum": {
+      "complexity": "constant",
+      "description": "Computes the position of the minimum, relative to the length of the signal.",
+      "function": "tsfel.position_min",
+      "parameters": "",
+      "n_features": 1,
+      "use": "no"
+    },
+    "Position of steepest change": {
+      "complexity": "constant",
+      "description": "Computes the position of the largest change between consecutive samples, relative to the length of the signal.",
+      "function": "tsfel.position_steepest",
+      "parameters": "",
+      "n_features": 1,
+      "use": "no"
+    },
+    "Segment deviation": {
+      "complexity": "constant",
+      "description": "Computes the standard deviation of consecutive segments of the standardised signal.",
+      "function": "tsfel.segment_deviation",
+      "parameters": {
+        "n_segments": 10
+      },
+      "n_features": "n_segments",
+      "use": "no"
+    },
+    "Segment mean": {
+      "complexity": "constant",
+      "description": "Computes the mean of consecutive segments of the standardised signal.",
+      "function": "tsfel.segment_mean",
+      "parameters": {
+        "n_segments": 10
+      },
+      "n_features": "n_segments",
+      "use": "no"
+    }
   }
 }

@@ -21,8 +21,13 @@ import pywt
 import scipy
 
 from tsfel.feature_extraction.features_utils import (
+    _energy_position,
+    _fourier_shape,
     _mel_filters,
     _next_regular,
+    _segment_deviation,
+    _segment_mean,
+    _standardise,
     safe_eval_string,
 )
 
@@ -65,6 +70,9 @@ class _BatchContext:
 
     def std(self):
         return self.get(("std",), lambda: np.std(self.X, axis=1))
+
+    def standardised(self):
+        return self.get(("standardised",), lambda: _standardise(self.X))
 
     def welch(self, fs):
         """Batched ``scipy.signal.welch`` of each window divided by its standard deviation."""
@@ -689,6 +697,39 @@ def _wavelet_energy(X, ctx, fs, wavelet="mexh", max_width=10):
     return np.sqrt(np.sum(coeffs**2, axis=2) / coeffs.shape[2]).T, None
 
 
+# ############################################## SHAPE ############################################################# #
+
+
+def _shape_feature(compute, **defaults):
+    """Batch a feature of the standardised windows, which has the same code for one window."""
+
+    def batched(X, ctx, **parameters):
+        try:
+            return compute(ctx.standardised(), **{**defaults, **parameters}), None
+        except ValueError:  # too short, which the single-window function handles
+            raise _NotBatched from None
+
+    return batched
+
+
+def _position_max(X, ctx):
+    return np.argmax(X, axis=1) / X.shape[1], None
+
+
+def _position_min(X, ctx):
+    return np.argmin(X, axis=1) / X.shape[1], None
+
+
+def _position_steepest(X, ctx):
+    return np.argmax(np.abs(ctx.diff()), axis=1) / X.shape[1], None
+
+
+def _batched_energy_position(X, ctx, percentile=(0.1, 0.25, 0.5, 0.75, 0.9)):
+    if isinstance(percentile, str):
+        percentile = safe_eval_string(percentile)
+    return _energy_position(ctx.standardised(), percentile), None
+
+
 BATCHED_FEATURES = {
     "abs_energy": _abs_energy,
     "average_power": _average_power,
@@ -750,4 +791,11 @@ BATCHED_FEATURES = {
     "wavelet_std": _wavelet_std,
     "wavelet_var": _wavelet_var,
     "wavelet_energy": _wavelet_energy,
+    "segment_mean": _shape_feature(_segment_mean, n_segments=10),
+    "segment_deviation": _shape_feature(_segment_deviation, n_segments=10),
+    "fourier_shape": _shape_feature(_fourier_shape, n_harmonics=10),
+    "position_max": _position_max,
+    "position_min": _position_min,
+    "position_steepest": _position_steepest,
+    "energy_position": _batched_energy_position,
 }

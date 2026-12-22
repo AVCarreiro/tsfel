@@ -4,6 +4,13 @@ import scipy
 
 from tsfel.constants import FEATURES_MIN_SIZE
 from tsfel.feature_extraction.features_utils import *
+from tsfel.feature_extraction.features_utils import (
+    _energy_position,
+    _fourier_shape,
+    _segment_deviation,
+    _segment_mean,
+    _standardise,
+)
 
 warning_flag = False
 warning_msg = (
@@ -2028,3 +2035,161 @@ def mse(signal, m=3, maxscale=None, tolerance=None):
     mse_area = scipy.integrate.trapezoid(mse_values_finite) / len(mse_values_finite)
 
     return mse_area
+
+
+# ############################################## SHAPE DOMAIN ##################################################### #
+# These features describe when things happen in a window, relative to its start. They suit windows that are cut around
+# an event, such as a heartbeat or a gesture, and not windows that start at any moment of a continuous signal.
+
+
+@set_domain("domain", "shape")
+def segment_mean(signal, n_segments=10):
+    """Computes the mean of consecutive segments of the standardised signal.
+
+    Together, the values are a coarse outline of the signal. They do not depend on its scale and offset.
+
+    Feature computational cost: 1
+
+    Parameters
+    ----------
+    signal : nd-array
+        Input signal
+    n_segments : int
+        Number of segments. Their lengths differ by one sample at most.
+
+    Returns
+    -------
+    tuple
+        Mean of each segment, in standard deviations of the signal from its mean
+    """
+    return tuple(_segment_mean(_standardise(np.asarray(signal, dtype=float)), n_segments))
+
+
+@set_domain("domain", "shape")
+def segment_deviation(signal, n_segments=10):
+    """Computes the standard deviation of consecutive segments of the standardised signal.
+
+    The values tell in which parts of the signal most of the variation takes place.
+
+    Feature computational cost: 1
+
+    Parameters
+    ----------
+    signal : nd-array
+        Input signal
+    n_segments : int
+        Number of segments. Their lengths differ by one sample at most.
+
+    Returns
+    -------
+    tuple
+        Standard deviation of each segment, relative to the one of the signal
+    """
+    return tuple(_segment_deviation(_standardise(np.asarray(signal, dtype=float)), n_segments))
+
+
+@set_domain("domain", "shape")
+def fourier_shape(signal, n_harmonics=10):
+    """Computes the first harmonics of the standardised signal, with their phase.
+
+    The standardised signal is approximately the sum of ``cos k`` times the cosine and ``sin k`` times the sine
+    that complete ``k`` cycles in the window. The other spectral features use magnitudes only, which are the same
+    for a signal and for its reverse.
+
+    Feature computational cost: 1
+
+    Parameters
+    ----------
+    signal : nd-array
+        Input signal
+    n_harmonics : int
+        Number of harmonics
+
+    Returns
+    -------
+    dict
+        The amplitudes ``cos 1`` to ``cos n`` and ``sin 1`` to ``sin n``, in standard deviations of the signal
+    """
+    values = _fourier_shape(_standardise(np.asarray(signal, dtype=float)), n_harmonics)
+    names = [f"{function} {k}" for function in ("cos", "sin") for k in range(1, n_harmonics + 1)]
+    return {"names": names, "values": values}
+
+
+@set_domain("domain", "shape")
+def position_max(signal):
+    """Computes the position of the maximum of the signal.
+
+    Feature computational cost: 1
+
+    Parameters
+    ----------
+    signal : nd-array
+        Input signal
+
+    Returns
+    -------
+    float
+        Position of the first maximum, from 0 at the start of the signal to 1 at its end
+    """
+    return np.argmax(signal) / len(signal)
+
+
+@set_domain("domain", "shape")
+def position_min(signal):
+    """Computes the position of the minimum of the signal.
+
+    Feature computational cost: 1
+
+    Parameters
+    ----------
+    signal : nd-array
+        Input signal
+
+    Returns
+    -------
+    float
+        Position of the first minimum, from 0 at the start of the signal to 1 at its end
+    """
+    return np.argmin(signal) / len(signal)
+
+
+@set_domain("domain", "shape")
+def position_steepest(signal):
+    """Computes the position of the largest change between consecutive samples.
+
+    Feature computational cost: 1
+
+    Parameters
+    ----------
+    signal : nd-array
+        Input signal
+
+    Returns
+    -------
+    float
+        Position of the sample before the change, from 0 at the start of the signal to 1 at its end
+    """
+    return np.argmax(np.abs(np.diff(signal))) / len(signal)
+
+
+@set_domain("domain", "shape")
+def energy_position(signal, percentile=(0.1, 0.25, 0.5, 0.75, 0.9)):
+    """Computes when the standardised signal has reached given shares of its energy.
+
+    Feature computational cost: 1
+
+    Parameters
+    ----------
+    signal : nd-array
+        Input signal
+    percentile : sequence of float or str
+        Shares of the energy, between 0 and 1
+
+    Returns
+    -------
+    tuple
+        Position at which each share is reached, from 0 at the start of the signal to 1 at its end
+    """
+    if isinstance(percentile, str):
+        percentile = safe_eval_string(percentile)
+    return tuple(_energy_position(_standardise(np.asarray(signal, dtype=float)), percentile))
