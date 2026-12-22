@@ -54,9 +54,10 @@ def main():
     arguments = parser.parse_args()
     results = read(arguments.results)
     if arguments.output:
-        keys = ["dataset", "features", "model", "windows", "length", "n_features", "ms_per_window"]
-        means = results.groupby(keys, dropna=False).accuracy.mean().reset_index()
-        means.round({"accuracy": 6, "ms_per_window": 4}).to_csv(arguments.output, index=False)
+        keys = ["dataset", "features", "model", "windows", "channels", "length", "n_features", "ms_per_window"]
+        keys, scores = [key for key in keys if key in results], [s for s in ("accuracy", "macro_f1") if s in results]
+        means = results.groupby(keys, dropna=False)[scores].mean().reset_index()
+        means.round({"accuracy": 6, "macro_f1": 6, "ms_per_window": 4}).to_csv(arguments.output, index=False)
     pairs = [
         ("TSFEL raw+diff", "TSFEL"),
         ("TSFEL", "tsfresh"),

@@ -1,0 +1,484 @@
+dataset,features,model,windows,channels,length,n_features,ms_per_window,accuracy,macro_f1
+ArticularyWordRecognition,MiniRocket,ridge,575,9,144,9996,,0.992667,0.992647
+ArticularyWordRecognition,TSFEL,ridge,575,9,144,1404,2.3683,0.981667,0.98152
+ArticularyWordRecognition,TSFEL,trees,575,9,144,1404,2.3683,0.976333,0.976183
+ArticularyWordRecognition,TSFEL,"trees, DropCorrelated",575,9,144,1404,2.3683,0.984333,0.98428
+ArticularyWordRecognition,TSFEL,"trees, no tie features",575,9,144,1404,2.3683,0.977667,0.977528
+ArticularyWordRecognition,TSFEL raw+diff,ridge,575,9,144,2808,4.8804,0.980667,0.980503
+ArticularyWordRecognition,TSFEL raw+diff,trees,575,9,144,2808,4.8804,0.978667,0.978632
+ArticularyWordRecognition,TSFEL raw+diff,"trees, DropCorrelated",575,9,144,2808,4.8804,0.984667,0.984574
+ArticularyWordRecognition,TSFEL raw+diff,"trees, no tie features",575,9,144,2808,4.8804,0.977667,0.977538
+ArticularyWordRecognition,catch22,ridge,575,9,144,216,2.7866,0.981667,0.981604
+ArticularyWordRecognition,catch22,trees,575,9,144,216,2.7866,0.984667,0.984633
+ArticularyWordRecognition,catch22,"trees, DropCorrelated",575,9,144,216,2.7866,0.987,0.987002
+ArticularyWordRecognition,catch22,"trees, no tie features",575,9,144,216,2.7866,0.984667,0.984633
+ArticularyWordRecognition,catch22 raw+diff,ridge,575,9,144,432,5.6364,0.984,0.983972
+ArticularyWordRecognition,catch22 raw+diff,trees,575,9,144,432,5.6364,0.985333,0.985259
+ArticularyWordRecognition,catch22 raw+diff,"trees, DropCorrelated",575,9,144,432,5.6364,0.984667,0.984554
+ArticularyWordRecognition,catch22 raw+diff,"trees, no tie features",575,9,144,432,5.6364,0.985333,0.985259
+ArticularyWordRecognition,tsfresh,ridge,575,9,144,7011,582.2387,0.976333,0.976318
+ArticularyWordRecognition,tsfresh,trees,575,9,144,7011,582.2387,0.983667,0.983613
+ArticularyWordRecognition,tsfresh,"trees, DropCorrelated",575,9,144,7011,582.2387,0.983333,0.983256
+ArticularyWordRecognition,tsfresh,"trees, no tie features",575,9,144,7011,582.2387,0.982,0.981907
+AtrialFibrillation,MiniRocket,ridge,30,2,640,9996,,0.24,0.233645
+AtrialFibrillation,TSFEL,ridge,30,2,640,312,1.7099,0.226667,0.211739
+AtrialFibrillation,TSFEL,trees,30,2,640,312,1.7099,0.213333,0.219385
+AtrialFibrillation,TSFEL,"trees, DropCorrelated",30,2,640,312,1.7099,0.233333,0.237694
+AtrialFibrillation,TSFEL,"trees, no tie features",30,2,640,312,1.7099,0.186667,0.197564
+AtrialFibrillation,TSFEL raw+diff,ridge,30,2,640,624,3.4308,0.22,0.211123
+AtrialFibrillation,TSFEL raw+diff,trees,30,2,640,624,3.4308,0.193333,0.192642
+AtrialFibrillation,TSFEL raw+diff,"trees, DropCorrelated",30,2,640,624,3.4308,0.22,0.228785
+AtrialFibrillation,TSFEL raw+diff,"trees, no tie features",30,2,640,624,3.4308,0.193333,0.193723
+AtrialFibrillation,catch22,ridge,30,2,640,48,2.6171,0.186667,0.17899
+AtrialFibrillation,catch22,trees,30,2,640,48,2.6171,0.18,0.185625
+AtrialFibrillation,catch22,"trees, DropCorrelated",30,2,640,48,2.6171,0.206667,0.218163
+AtrialFibrillation,catch22,"trees, no tie features",30,2,640,48,2.6171,0.18,0.185625
+AtrialFibrillation,catch22 raw+diff,ridge,30,2,640,96,5.3622,0.2,0.183758
+AtrialFibrillation,catch22 raw+diff,trees,30,2,640,96,5.3622,0.18,0.177491
+AtrialFibrillation,catch22 raw+diff,"trees, DropCorrelated",30,2,640,96,5.3622,0.193333,0.18699
+AtrialFibrillation,catch22 raw+diff,"trees, no tie features",30,2,640,96,5.3622,0.18,0.177491
+AtrialFibrillation,tsfresh,ridge,30,2,640,1558,173.4646,0.326667,0.300468
+AtrialFibrillation,tsfresh,trees,30,2,640,1558,173.4646,0.22,0.206498
+AtrialFibrillation,tsfresh,"trees, DropCorrelated",30,2,640,1558,173.4646,0.24,0.219082
+AtrialFibrillation,tsfresh,"trees, no tie features",30,2,640,1558,173.4646,0.246667,0.237952
+BasicMotions,MiniRocket,ridge,80,6,100,9996,,0.9825,0.9821
+BasicMotions,TSFEL,ridge,80,6,100,936,1.1115,0.9875,0.987469
+BasicMotions,TSFEL,trees,80,6,100,936,1.1115,1.0,1.0
+BasicMotions,TSFEL,"trees, DropCorrelated",80,6,100,936,1.1115,1.0,1.0
+BasicMotions,TSFEL,"trees, no tie features",80,6,100,936,1.1115,1.0,1.0
+BasicMotions,TSFEL raw+diff,ridge,80,6,100,1872,2.215,0.9875,0.987469
+BasicMotions,TSFEL raw+diff,trees,80,6,100,1872,2.215,1.0,1.0
+BasicMotions,TSFEL raw+diff,"trees, DropCorrelated",80,6,100,1872,2.215,1.0,1.0
+BasicMotions,TSFEL raw+diff,"trees, no tie features",80,6,100,1872,2.215,1.0,1.0
+BasicMotions,catch22,ridge,80,6,100,144,1.2873,0.9775,0.97733
+BasicMotions,catch22,trees,80,6,100,144,1.2873,0.9875,0.987469
+BasicMotions,catch22,"trees, DropCorrelated",80,6,100,144,1.2873,0.9875,0.987469
+BasicMotions,catch22,"trees, no tie features",80,6,100,144,1.2873,0.9875,0.987469
+BasicMotions,catch22 raw+diff,ridge,80,6,100,288,2.426,0.985,0.984924
+BasicMotions,catch22 raw+diff,trees,80,6,100,288,2.426,0.9925,0.992481
+BasicMotions,catch22 raw+diff,"trees, DropCorrelated",80,6,100,288,2.426,0.985,0.984962
+BasicMotions,catch22 raw+diff,"trees, no tie features",80,6,100,288,2.426,0.9925,0.992481
+BasicMotions,tsfresh,ridge,80,6,100,4674,383.478,0.9925,0.992481
+BasicMotions,tsfresh,trees,80,6,100,4674,383.478,1.0,1.0
+BasicMotions,tsfresh,"trees, DropCorrelated",80,6,100,4674,383.478,1.0,1.0
+BasicMotions,tsfresh,"trees, no tie features",80,6,100,4674,383.478,1.0,1.0
+Cricket,MiniRocket,ridge,180,6,1197,9996,,0.995833,0.995804
+Cricket,TSFEL,ridge,180,6,1197,936,6.3021,0.9875,0.987353
+Cricket,TSFEL,trees,180,6,1197,936,6.3021,0.991667,0.991608
+Cricket,TSFEL,"trees, DropCorrelated",180,6,1197,936,6.3021,0.995833,0.995804
+Cricket,TSFEL,"trees, no tie features",180,6,1197,936,6.3021,0.991667,0.991608
+Cricket,TSFEL raw+diff,ridge,180,6,1197,1872,12.3117,0.977778,0.977204
+Cricket,TSFEL raw+diff,trees,180,6,1197,1872,12.3117,0.990278,0.990058
+Cricket,TSFEL raw+diff,"trees, DropCorrelated",180,6,1197,1872,12.3117,0.994444,0.994406
+Cricket,TSFEL raw+diff,"trees, no tie features",180,6,1197,1872,12.3117,0.9875,0.987261
+Cricket,catch22,ridge,180,6,1197,144,16.2559,0.980556,0.980117
+Cricket,catch22,trees,180,6,1197,144,16.2559,0.990278,0.99022
+Cricket,catch22,"trees, DropCorrelated",180,6,1197,144,16.2559,0.991667,0.991618
+Cricket,catch22,"trees, no tie features",180,6,1197,144,16.2559,0.990278,0.99022
+Cricket,catch22 raw+diff,ridge,180,6,1197,288,32.1224,0.991667,0.991608
+Cricket,catch22 raw+diff,trees,180,6,1197,288,32.1224,0.993056,0.993017
+Cricket,catch22 raw+diff,"trees, DropCorrelated",180,6,1197,288,32.1224,0.994444,0.994406
+Cricket,catch22 raw+diff,"trees, no tie features",180,6,1197,288,32.1224,0.993056,0.993017
+Cricket,tsfresh,ridge,180,6,1197,4674,670.7801,0.972222,0.971694
+Cricket,tsfresh,trees,180,6,1197,4674,670.7801,0.990278,0.99021
+Cricket,tsfresh,"trees, DropCorrelated",180,6,1197,4674,670.7801,0.993056,0.993007
+Cricket,tsfresh,"trees, no tie features",180,6,1197,4674,670.7801,0.990278,0.99021
+ERing,MiniRocket,ridge,300,4,65,9996,,0.978889,0.978863
+ERing,TSFEL,ridge,300,4,65,624,0.6118,0.882963,0.882104
+ERing,TSFEL,trees,300,4,65,624,0.6118,0.903333,0.902488
+ERing,TSFEL,"trees, DropCorrelated",300,4,65,624,0.6118,0.910741,0.910036
+ERing,TSFEL,"trees, no tie features",300,4,65,624,0.6118,0.897037,0.896178
+ERing,TSFEL raw+diff,ridge,300,4,65,1248,1.2454,0.887037,0.88634
+ERing,TSFEL raw+diff,trees,300,4,65,1248,1.2454,0.89037,0.889268
+ERing,TSFEL raw+diff,"trees, DropCorrelated",300,4,65,1248,1.2454,0.923704,0.923499
+ERing,TSFEL raw+diff,"trees, no tie features",300,4,65,1248,1.2454,0.895926,0.895132
+ERing,catch22,ridge,300,4,65,96,0.5925,0.83,0.828505
+ERing,catch22,trees,300,4,65,96,0.5925,0.921852,0.922037
+ERing,catch22,"trees, DropCorrelated",300,4,65,96,0.5925,0.921481,0.921526
+ERing,catch22,"trees, no tie features",300,4,65,96,0.5925,0.921852,0.922037
+ERing,catch22 raw+diff,ridge,300,4,65,192,1.031,0.934444,0.934054
+ERing,catch22 raw+diff,trees,300,4,65,192,1.031,0.955556,0.955556
+ERing,catch22 raw+diff,"trees, DropCorrelated",300,4,65,192,1.031,0.964815,0.964918
+ERing,catch22 raw+diff,"trees, no tie features",300,4,65,192,1.031,0.955556,0.955556
+ERing,tsfresh,ridge,300,4,65,3116,233.7345,0.957407,0.957516
+ERing,tsfresh,trees,300,4,65,3116,233.7345,0.973333,0.973443
+ERing,tsfresh,"trees, DropCorrelated",300,4,65,3116,233.7345,0.975556,0.975542
+ERing,tsfresh,"trees, no tie features",300,4,65,3116,233.7345,0.97,0.970077
+EigenWorms,MiniRocket,ridge,259,6,17984,9996,,0.91374,0.890645
+EigenWorms,TSFEL,ridge,259,6,17984,936,82.049,0.903053,0.879057
+EigenWorms,TSFEL,trees,259,6,17984,936,82.049,0.906107,0.88946
+EigenWorms,TSFEL,"trees, DropCorrelated",259,6,17984,936,82.049,0.922137,0.911054
+EigenWorms,TSFEL,"trees, no tie features",259,6,17984,936,82.049,0.898473,0.881711
+EigenWorms,TSFEL raw+diff,ridge,259,6,17984,1872,180.875,0.90687,0.891674
+EigenWorms,TSFEL raw+diff,trees,259,6,17984,1872,180.875,0.90916,0.895797
+EigenWorms,TSFEL raw+diff,"trees, DropCorrelated",259,6,17984,1872,180.875,0.921374,0.907897
+EigenWorms,TSFEL raw+diff,"trees, no tie features",259,6,17984,1872,180.875,0.91374,0.902356
+EigenWorms,catch22,ridge,259,6,17984,144,318.6364,0.79542,0.748185
+EigenWorms,catch22,trees,259,6,17984,144,318.6364,0.89542,0.883764
+EigenWorms,catch22,"trees, DropCorrelated",259,6,17984,144,318.6364,0.883206,0.874731
+EigenWorms,catch22,"trees, no tie features",259,6,17984,144,318.6364,0.89542,0.883764
+EigenWorms,catch22 raw+diff,ridge,259,6,17984,288,641.9917,0.857252,0.83938
+EigenWorms,catch22 raw+diff,trees,259,6,17984,288,641.9917,0.892366,0.879406
+EigenWorms,catch22 raw+diff,"trees, DropCorrelated",259,6,17984,288,641.9917,0.882443,0.866791
+EigenWorms,catch22 raw+diff,"trees, no tie features",259,6,17984,288,641.9917,0.892366,0.879406
+EigenWorms,tsfresh,ridge,259,6,17984,4674,11885.2752,0.854962,0.826696
+EigenWorms,tsfresh,trees,259,6,17984,4674,11885.2752,0.89542,0.880486
+EigenWorms,tsfresh,"trees, DropCorrelated",259,6,17984,4674,11885.2752,0.872519,0.836427
+EigenWorms,tsfresh,"trees, no tie features",259,6,17984,4674,11885.2752,0.89771,0.884681
+Epilepsy,MiniRocket,ridge,275,3,206,9996,,0.984783,0.983676
+Epilepsy,TSFEL,ridge,275,3,206,468,0.7203,0.992754,0.99277
+Epilepsy,TSFEL,trees,275,3,206,468,0.7203,0.996377,0.99638
+Epilepsy,TSFEL,"trees, DropCorrelated",275,3,206,468,0.7203,0.997101,0.997132
+Epilepsy,TSFEL,"trees, no tie features",275,3,206,468,0.7203,0.998551,0.998536
+Epilepsy,TSFEL raw+diff,ridge,275,3,206,936,1.5261,0.994203,0.994184
+Epilepsy,TSFEL raw+diff,trees,275,3,206,936,1.5261,0.996377,0.996297
+Epilepsy,TSFEL raw+diff,"trees, DropCorrelated",275,3,206,936,1.5261,0.997101,0.997132
+Epilepsy,TSFEL raw+diff,"trees, no tie features",275,3,206,936,1.5261,0.995652,0.995616
+Epilepsy,catch22,ridge,275,3,206,72,1.4433,0.971014,0.971339
+Epilepsy,catch22,trees,275,3,206,72,1.4433,0.981884,0.981933
+Epilepsy,catch22,"trees, DropCorrelated",275,3,206,72,1.4433,0.981884,0.981933
+Epilepsy,catch22,"trees, no tie features",275,3,206,72,1.4433,0.981884,0.981933
+Epilepsy,catch22 raw+diff,ridge,275,3,206,144,2.3396,0.982609,0.98277
+Epilepsy,catch22 raw+diff,trees,275,3,206,144,2.3396,0.994203,0.994214
+Epilepsy,catch22 raw+diff,"trees, DropCorrelated",275,3,206,144,2.3396,0.995652,0.995652
+Epilepsy,catch22 raw+diff,"trees, no tie features",275,3,206,144,2.3396,0.994203,0.994214
+Epilepsy,tsfresh,ridge,275,3,206,2337,196.4955,0.98913,0.988825
+Epilepsy,tsfresh,trees,275,3,206,2337,196.4955,0.997826,0.99783
+Epilepsy,tsfresh,"trees, DropCorrelated",275,3,206,2337,196.4955,0.998551,0.998536
+Epilepsy,tsfresh,"trees, no tie features",275,3,206,2337,196.4955,0.997826,0.99783
+EthanolConcentration,MiniRocket,ridge,524,3,1751,9996,,0.522814,0.508263
+EthanolConcentration,TSFEL,ridge,524,3,1751,468,4.6633,0.38251,0.382662
+EthanolConcentration,TSFEL,trees,524,3,1751,468,4.6633,0.38289,0.384092
+EthanolConcentration,TSFEL,"trees, DropCorrelated",524,3,1751,468,4.6633,0.373004,0.374609
+EthanolConcentration,TSFEL,"trees, no tie features",524,3,1751,468,4.6633,0.377186,0.378363
+EthanolConcentration,TSFEL raw+diff,ridge,524,3,1751,936,9.2863,0.389734,0.390507
+EthanolConcentration,TSFEL raw+diff,trees,524,3,1751,936,9.2863,0.392776,0.394682
+EthanolConcentration,TSFEL raw+diff,"trees, DropCorrelated",524,3,1751,936,9.2863,0.396578,0.398935
+EthanolConcentration,TSFEL raw+diff,"trees, no tie features",524,3,1751,936,9.2863,0.386692,0.388876
+EthanolConcentration,catch22,ridge,524,3,1751,72,10.0094,0.325095,0.323541
+EthanolConcentration,catch22,trees,524,3,1751,72,10.0094,0.308365,0.307851
+EthanolConcentration,catch22,"trees, DropCorrelated",524,3,1751,72,10.0094,0.297719,0.297395
+EthanolConcentration,catch22,"trees, no tie features",524,3,1751,72,10.0094,0.308365,0.307851
+EthanolConcentration,catch22 raw+diff,ridge,524,3,1751,144,19.411,0.334221,0.332579
+EthanolConcentration,catch22 raw+diff,trees,524,3,1751,144,19.411,0.296198,0.296469
+EthanolConcentration,catch22 raw+diff,"trees, DropCorrelated",524,3,1751,144,19.411,0.301141,0.300957
+EthanolConcentration,catch22 raw+diff,"trees, no tie features",524,3,1751,144,19.411,0.296198,0.296469
+EthanolConcentration,tsfresh,ridge,524,3,1751,2337,456.4926,0.436122,0.43645
+EthanolConcentration,tsfresh,trees,524,3,1751,2337,456.4926,0.452852,0.455114
+EthanolConcentration,tsfresh,"trees, DropCorrelated",524,3,1751,2337,456.4926,0.377947,0.379461
+EthanolConcentration,tsfresh,"trees, no tie features",524,3,1751,2337,456.4926,0.447529,0.450212
+FingerMovements,MiniRocket,ridge,416,28,50,9996,,0.567,0.565554
+FingerMovements,TSFEL,ridge,416,28,50,4200,18.832,0.568,0.567429
+FingerMovements,TSFEL,trees,416,28,50,4200,18.832,0.511,0.509612
+FingerMovements,TSFEL,"trees, DropCorrelated",416,28,50,4200,18.832,0.503,0.50128
+FingerMovements,TSFEL,"trees, no tie features",416,28,50,4200,18.832,0.523,0.52129
+FingerMovements,TSFEL raw+diff,ridge,416,28,50,8372,41.0674,0.582,0.581316
+FingerMovements,TSFEL raw+diff,trees,416,28,50,8372,41.0674,0.539,0.538399
+FingerMovements,TSFEL raw+diff,"trees, DropCorrelated",416,28,50,8372,41.0674,0.526,0.524813
+FingerMovements,TSFEL raw+diff,"trees, no tie features",416,28,50,8372,41.0674,0.517,0.515804
+FingerMovements,catch22,ridge,416,28,50,672,3.2747,0.522,0.520745
+FingerMovements,catch22,trees,416,28,50,672,3.2747,0.509,0.507755
+FingerMovements,catch22,"trees, DropCorrelated",416,28,50,672,3.2747,0.517,0.515574
+FingerMovements,catch22,"trees, no tie features",416,28,50,672,3.2747,0.509,0.507755
+FingerMovements,catch22 raw+diff,ridge,416,28,50,1344,6.013,0.54,0.539237
+FingerMovements,catch22 raw+diff,trees,416,28,50,1344,6.013,0.502,0.500457
+FingerMovements,catch22 raw+diff,"trees, DropCorrelated",416,28,50,1344,6.013,0.512,0.510806
+FingerMovements,catch22 raw+diff,"trees, no tie features",416,28,50,1344,6.013,0.502,0.500457
+FingerMovements,tsfresh,ridge,416,28,50,21812,1693.2914,0.547,0.546394
+FingerMovements,tsfresh,trees,416,28,50,21812,1693.2914,0.514,0.513191
+FingerMovements,tsfresh,"trees, DropCorrelated",416,28,50,21812,1693.2914,0.514,0.513156
+FingerMovements,tsfresh,"trees, no tie features",416,28,50,21812,1693.2914,0.525,0.524394
+HandMovementDirection,MiniRocket,ridge,234,10,400,9996,,0.391892,0.374942
+HandMovementDirection,TSFEL,ridge,234,10,400,1560,5.4055,0.254054,0.245608
+HandMovementDirection,TSFEL,trees,234,10,400,1560,5.4055,0.245946,0.210558
+HandMovementDirection,TSFEL,"trees, DropCorrelated",234,10,400,1560,5.4055,0.259459,0.216462
+HandMovementDirection,TSFEL,"trees, no tie features",234,10,400,1560,5.4055,0.236486,0.203648
+HandMovementDirection,TSFEL raw+diff,ridge,234,10,400,3120,10.1668,0.259459,0.253551
+HandMovementDirection,TSFEL raw+diff,trees,234,10,400,3120,10.1668,0.27973,0.237012
+HandMovementDirection,TSFEL raw+diff,"trees, DropCorrelated",234,10,400,3120,10.1668,0.247297,0.194031
+HandMovementDirection,TSFEL raw+diff,"trees, no tie features",234,10,400,3120,10.1668,0.25,0.214411
+HandMovementDirection,catch22,ridge,234,10,400,240,7.6416,0.301351,0.273316
+HandMovementDirection,catch22,trees,234,10,400,240,7.6416,0.294595,0.253257
+HandMovementDirection,catch22,"trees, DropCorrelated",234,10,400,240,7.6416,0.305405,0.266808
+HandMovementDirection,catch22,"trees, no tie features",234,10,400,240,7.6416,0.294595,0.253257
+HandMovementDirection,catch22 raw+diff,ridge,234,10,400,480,15.0264,0.268919,0.246204
+HandMovementDirection,catch22 raw+diff,trees,234,10,400,480,15.0264,0.272973,0.222297
+HandMovementDirection,catch22 raw+diff,"trees, DropCorrelated",234,10,400,480,15.0264,0.290541,0.24546
+HandMovementDirection,catch22 raw+diff,"trees, no tie features",234,10,400,480,15.0264,0.272973,0.222297
+HandMovementDirection,tsfresh,ridge,234,10,400,7790,775.0248,0.343243,0.331954
+HandMovementDirection,tsfresh,trees,234,10,400,7790,775.0248,0.316216,0.251414
+HandMovementDirection,tsfresh,"trees, DropCorrelated",234,10,400,7790,775.0248,0.343243,0.272441
+HandMovementDirection,tsfresh,"trees, no tie features",234,10,400,7790,775.0248,0.313514,0.251711
+Handwriting,MiniRocket,ridge,1000,3,152,9996,,0.545765,0.534634
+Handwriting,TSFEL,ridge,1000,3,152,468,0.5362,0.311294,0.283096
+Handwriting,TSFEL,trees,1000,3,152,468,0.5362,0.369412,0.354208
+Handwriting,TSFEL,"trees, DropCorrelated",1000,3,152,468,0.5362,0.363882,0.34515
+Handwriting,TSFEL,"trees, no tie features",1000,3,152,468,0.5362,0.364353,0.348618
+Handwriting,TSFEL raw+diff,ridge,1000,3,152,936,1.1585,0.314353,0.288746
+Handwriting,TSFEL raw+diff,trees,1000,3,152,936,1.1585,0.349882,0.332707
+Handwriting,TSFEL raw+diff,"trees, DropCorrelated",1000,3,152,936,1.1585,0.352471,0.332405
+Handwriting,TSFEL raw+diff,"trees, no tie features",1000,3,152,936,1.1585,0.350235,0.331732
+Handwriting,catch22,ridge,1000,3,152,72,0.925,0.19,0.154164
+Handwriting,catch22,trees,1000,3,152,72,0.925,0.311412,0.293184
+Handwriting,catch22,"trees, DropCorrelated",1000,3,152,72,0.925,0.316,0.298853
+Handwriting,catch22,"trees, no tie features",1000,3,152,72,0.925,0.311412,0.293184
+Handwriting,catch22 raw+diff,ridge,1000,3,152,144,1.8248,0.191059,0.151053
+Handwriting,catch22 raw+diff,trees,1000,3,152,144,1.8248,0.286471,0.268286
+Handwriting,catch22 raw+diff,"trees, DropCorrelated",1000,3,152,144,1.8248,0.284588,0.266075
+Handwriting,catch22 raw+diff,"trees, no tie features",1000,3,152,144,1.8248,0.286471,0.268286
+Handwriting,tsfresh,ridge,1000,3,152,2337,185.919,0.324118,0.304219
+Handwriting,tsfresh,trees,1000,3,152,2337,185.919,0.381176,0.357289
+Handwriting,tsfresh,"trees, DropCorrelated",1000,3,152,2337,185.919,0.357176,0.333251
+Handwriting,tsfresh,"trees, no tie features",1000,3,152,2337,185.919,0.383059,0.359188
+Heartbeat,MiniRocket,ridge,409,61,405,9996,,0.721951,0.611768
+Heartbeat,TSFEL,ridge,409,61,405,9516,111.7425,0.748293,0.647077
+Heartbeat,TSFEL,trees,409,61,405,9516,111.7425,0.757073,0.643364
+Heartbeat,TSFEL,"trees, DropCorrelated",409,61,405,9516,111.7425,0.753659,0.576525
+Heartbeat,TSFEL,"trees, no tie features",409,61,405,9516,111.7425,0.765366,0.657469
+Heartbeat,TSFEL raw+diff,ridge,409,61,405,19032,257.7536,0.737561,0.641856
+Heartbeat,TSFEL raw+diff,trees,409,61,405,19032,257.7536,0.762927,0.653159
+Heartbeat,TSFEL raw+diff,"trees, DropCorrelated",409,61,405,19032,257.7536,0.736585,0.549001
+Heartbeat,TSFEL raw+diff,"trees, no tie features",409,61,405,19032,257.7536,0.763415,0.652287
+Heartbeat,catch22,ridge,409,61,405,1464,67.8237,0.750244,0.629848
+Heartbeat,catch22,trees,409,61,405,1464,67.8237,0.746829,0.560205
+Heartbeat,catch22,"trees, DropCorrelated",409,61,405,1464,67.8237,0.717561,0.445705
+Heartbeat,catch22,"trees, no tie features",409,61,405,1464,67.8237,0.746829,0.560205
+Heartbeat,catch22 raw+diff,ridge,409,61,405,2928,112.7279,0.747317,0.644027
+Heartbeat,catch22 raw+diff,trees,409,61,405,2928,112.7279,0.739024,0.538169
+Heartbeat,catch22 raw+diff,"trees, DropCorrelated",409,61,405,2928,112.7279,0.719024,0.450519
+Heartbeat,catch22 raw+diff,"trees, no tie features",409,61,405,2928,112.7279,0.739024,0.538169
+Heartbeat,tsfresh,ridge,409,61,405,47519,5319.349,0.721463,0.595057
+Heartbeat,tsfresh,trees,409,61,405,47519,5319.349,0.746341,0.60707
+Heartbeat,tsfresh,"trees, DropCorrelated",409,61,405,47519,5319.349,0.723902,0.555209
+Heartbeat,tsfresh,"trees, no tie features",409,61,405,47519,5319.349,0.744878,0.605089
+LSST,MiniRocket,ridge,4925,6,36,9996,,0.585645,0.337796
+LSST,TSFEL,ridge,4925,6,36,858,1.0757,0.607259,0.383917
+LSST,TSFEL,trees,4925,6,36,858,1.0757,0.679481,0.487319
+LSST,TSFEL,"trees, DropCorrelated",4925,6,36,858,1.0757,0.65884,0.436335
+LSST,TSFEL,"trees, no tie features",4925,6,36,858,1.0757,0.678305,0.486439
+LSST,TSFEL raw+diff,ridge,4925,6,36,1710,2.0799,0.614842,0.403824
+LSST,TSFEL raw+diff,trees,4925,6,36,1710,2.0799,0.67279,0.475493
+LSST,TSFEL raw+diff,"trees, DropCorrelated",4925,6,36,1710,2.0799,0.65369,0.419719
+LSST,TSFEL raw+diff,"trees, no tie features",4925,6,36,1710,2.0799,0.673439,0.474188
+LSST,catch22,ridge,4925,6,36,144,0.7587,0.563423,0.288727
+LSST,catch22,trees,4925,6,36,144,0.7587,0.632644,0.374743
+LSST,catch22,"trees, DropCorrelated",4925,6,36,144,0.7587,0.628508,0.361511
+LSST,catch22,"trees, no tie features",4925,6,36,144,0.7587,0.632644,0.374743
+LSST,catch22 raw+diff,ridge,4925,6,36,288,1.3135,0.582036,0.330465
+LSST,catch22 raw+diff,trees,4925,6,36,288,1.3135,0.632117,0.372764
+LSST,catch22 raw+diff,"trees, DropCorrelated",4925,6,36,288,1.3135,0.629116,0.365574
+LSST,catch22 raw+diff,"trees, no tie features",4925,6,36,288,1.3135,0.632117,0.372764
+LSST,tsfresh,ridge,4925,6,36,4674,350.44,0.632644,0.419298
+LSST,tsfresh,trees,4925,6,36,4674,350.44,0.670438,0.461346
+LSST,tsfresh,"trees, DropCorrelated",4925,6,36,4674,350.44,0.658759,0.433017
+LSST,tsfresh,"trees, no tie features",4925,6,36,4674,350.44,0.67279,0.463636
+Libras,MiniRocket,ridge,360,2,45,9996,,0.906667,0.905747
+Libras,TSFEL,ridge,360,2,45,294,0.2843,0.858889,0.857818
+Libras,TSFEL,trees,360,2,45,294,0.2843,0.885556,0.883645
+Libras,TSFEL,"trees, DropCorrelated",360,2,45,294,0.2843,0.897778,0.895924
+Libras,TSFEL,"trees, no tie features",360,2,45,294,0.2843,0.891667,0.889411
+Libras,TSFEL raw+diff,ridge,360,2,45,588,0.4304,0.885556,0.88466
+Libras,TSFEL raw+diff,trees,360,2,45,588,0.4304,0.907222,0.905753
+Libras,TSFEL raw+diff,"trees, DropCorrelated",360,2,45,588,0.4304,0.913889,0.911992
+Libras,TSFEL raw+diff,"trees, no tie features",360,2,45,588,0.4304,0.906111,0.904429
+Libras,catch22,ridge,360,2,45,48,0.1971,0.806111,0.79836
+Libras,catch22,trees,360,2,45,48,0.1971,0.875556,0.873971
+Libras,catch22,"trees, DropCorrelated",360,2,45,48,0.1971,0.877222,0.875613
+Libras,catch22,"trees, no tie features",360,2,45,48,0.1971,0.875556,0.873971
+Libras,catch22 raw+diff,ridge,360,2,45,96,0.5636,0.847778,0.843721
+Libras,catch22 raw+diff,trees,360,2,45,96,0.5636,0.898333,0.896992
+Libras,catch22 raw+diff,"trees, DropCorrelated",360,2,45,96,0.5636,0.897222,0.896349
+Libras,catch22 raw+diff,"trees, no tie features",360,2,45,96,0.5636,0.898333,0.896992
+Libras,tsfresh,ridge,360,2,45,1558,109.4554,0.868889,0.867781
+Libras,tsfresh,trees,360,2,45,1558,109.4554,0.907222,0.905821
+Libras,tsfresh,"trees, DropCorrelated",360,2,45,1558,109.4554,0.915556,0.913766
+Libras,tsfresh,"trees, no tie features",360,2,45,1558,109.4554,0.906667,0.905511
+MotorImagery,MiniRocket,ridge,378,64,3000,9996,,0.522,0.515215
+MotorImagery,TSFEL,ridge,378,64,3000,9984,341.9455,0.496,0.481946
+MotorImagery,TSFEL,trees,378,64,3000,9984,341.9455,0.488,0.469181
+MotorImagery,TSFEL,"trees, DropCorrelated",378,64,3000,9984,341.9455,0.544,0.525151
+MotorImagery,TSFEL,"trees, no tie features",378,64,3000,9984,341.9455,0.499,0.480723
+MotorImagery,TSFEL raw+diff,ridge,378,64,3000,19968,798.7873,0.508,0.491906
+MotorImagery,TSFEL raw+diff,trees,378,64,3000,19968,798.7873,0.487,0.47114
+MotorImagery,TSFEL raw+diff,"trees, DropCorrelated",378,64,3000,19968,798.7873,0.507,0.495592
+MotorImagery,TSFEL raw+diff,"trees, no tie features",378,64,3000,19968,798.7873,0.506,0.487545
+MotorImagery,catch22,ridge,378,64,3000,1536,475.9899,0.51,0.490144
+MotorImagery,catch22,trees,378,64,3000,1536,475.9899,0.492,0.47489
+MotorImagery,catch22,"trees, DropCorrelated",378,64,3000,1536,475.9899,0.498,0.480672
+MotorImagery,catch22,"trees, no tie features",378,64,3000,1536,475.9899,0.492,0.47489
+MotorImagery,catch22 raw+diff,ridge,378,64,3000,3072,825.6333,0.502,0.500163
+MotorImagery,catch22 raw+diff,trees,378,64,3000,3072,825.6333,0.509,0.505351
+MotorImagery,catch22 raw+diff,"trees, DropCorrelated",378,64,3000,3072,825.6333,0.526,0.520532
+MotorImagery,catch22 raw+diff,"trees, no tie features",378,64,3000,3072,825.6333,0.509,0.505351
+MotorImagery,tsfresh,ridge,378,64,3000,49856,15313.913,0.519,0.507501
+MotorImagery,tsfresh,trees,378,64,3000,49856,15313.913,0.497,0.495297
+MotorImagery,tsfresh,"trees, DropCorrelated",378,64,3000,49856,15313.913,0.513,0.508745
+MotorImagery,tsfresh,"trees, no tie features",378,64,3000,49856,15313.913,0.509,0.507095
+NATOPS,MiniRocket,ridge,360,24,51,9996,,0.866667,0.866883
+NATOPS,TSFEL,ridge,360,24,51,3600,13.7682,0.903889,0.902899
+NATOPS,TSFEL,trees,360,24,51,3600,13.7682,0.868889,0.867914
+NATOPS,TSFEL,"trees, DropCorrelated",360,24,51,3600,13.7682,0.852778,0.851186
+NATOPS,TSFEL,"trees, no tie features",360,24,51,3600,13.7682,0.863333,0.862374
+NATOPS,TSFEL raw+diff,ridge,360,24,51,7200,27.3857,0.887778,0.886936
+NATOPS,TSFEL raw+diff,trees,360,24,51,7200,27.3857,0.867778,0.867006
+NATOPS,TSFEL raw+diff,"trees, DropCorrelated",360,24,51,7200,27.3857,0.867778,0.866338
+NATOPS,TSFEL raw+diff,"trees, no tie features",360,24,51,7200,27.3857,0.871667,0.870942
+NATOPS,catch22,ridge,360,24,51,576,2.4517,0.872222,0.871457
+NATOPS,catch22,trees,360,24,51,576,2.4517,0.853333,0.853525
+NATOPS,catch22,"trees, DropCorrelated",360,24,51,576,2.4517,0.849444,0.85022
+NATOPS,catch22,"trees, no tie features",360,24,51,576,2.4517,0.853333,0.853525
+NATOPS,catch22 raw+diff,ridge,360,24,51,1152,5.076,0.872222,0.872056
+NATOPS,catch22 raw+diff,trees,360,24,51,1152,5.076,0.853333,0.853178
+NATOPS,catch22 raw+diff,"trees, DropCorrelated",360,24,51,1152,5.076,0.849444,0.8496
+NATOPS,catch22 raw+diff,"trees, no tie features",360,24,51,1152,5.076,0.853333,0.853178
+NATOPS,tsfresh,ridge,360,24,51,18696,1490.2745,0.873333,0.873301
+NATOPS,tsfresh,trees,360,24,51,18696,1490.2745,0.851111,0.850656
+NATOPS,tsfresh,"trees, DropCorrelated",360,24,51,18696,1490.2745,0.861111,0.860343
+NATOPS,tsfresh,"trees, no tie features",360,24,51,18696,1490.2745,0.848333,0.847695
+PenDigits,MiniRocket,ridge,10992,2,8,9996,,0.986135,0.986189
+PenDigits,TSFEL,ridge,10992,2,8,254,0.1426,0.979274,0.979325
+PenDigits,TSFEL,trees,10992,2,8,254,0.1426,0.989623,0.989654
+PenDigits,TSFEL,"trees, DropCorrelated",10992,2,8,254,0.1426,0.991338,0.991361
+PenDigits,TSFEL,"trees, no tie features",10992,2,8,254,0.1426,0.989623,0.989655
+PenDigits,TSFEL raw+diff,ridge,10992,2,8,504,6.5933,0.987536,0.987529
+PenDigits,TSFEL raw+diff,trees,10992,2,8,504,6.5933,0.990623,0.990641
+PenDigits,TSFEL raw+diff,"trees, DropCorrelated",10992,2,8,504,6.5933,0.992024,0.992035
+PenDigits,TSFEL raw+diff,"trees, no tie features",10992,2,8,504,6.5933,0.991252,0.991259
+PenDigits,catch22,ridge,10992,2,8,48,0.0619,0.882447,0.88138
+PenDigits,catch22,trees,10992,2,8,48,0.0619,0.981732,0.981766
+PenDigits,catch22,"trees, DropCorrelated",10992,2,8,48,0.0619,0.981275,0.981311
+PenDigits,catch22,"trees, no tie features",10992,2,8,48,0.0619,0.981732,0.981766
+PenDigits,catch22 raw+diff,ridge,10992,2,8,96,0.1216,0.940309,0.940026
+PenDigits,catch22 raw+diff,trees,10992,2,8,96,0.1216,0.988508,0.988555
+PenDigits,catch22 raw+diff,"trees, DropCorrelated",10992,2,8,96,0.1216,0.988651,0.988692
+PenDigits,catch22 raw+diff,"trees, no tie features",10992,2,8,96,0.1216,0.988508,0.988555
+PenDigits,tsfresh,ridge,10992,2,8,1558,105.769,0.982247,0.982317
+PenDigits,tsfresh,trees,10992,2,8,1558,105.769,0.991195,0.991257
+PenDigits,tsfresh,"trees, DropCorrelated",10992,2,8,1558,105.769,0.991652,0.991707
+PenDigits,tsfresh,"trees, no tie features",10992,2,8,1558,105.769,0.991309,0.991374
+PhonemeSpectra,MiniRocket,ridge,6668,11,217,9996,,0.288279,0.282381
+PhonemeSpectra,TSFEL,ridge,6668,11,217,1716,3.7866,0.25932,0.237542
+PhonemeSpectra,TSFEL,trees,6668,11,217,1716,3.7866,0.302982,0.297197
+PhonemeSpectra,TSFEL,"trees, DropCorrelated",6668,11,217,1716,3.7866,0.292365,0.285682
+PhonemeSpectra,TSFEL,"trees, no tie features",6668,11,217,1716,3.7866,0.297316,0.291197
+PhonemeSpectra,TSFEL raw+diff,ridge,6668,11,217,3432,7.6249,0.278199,0.260364
+PhonemeSpectra,TSFEL raw+diff,trees,6668,11,217,3432,7.6249,0.311244,0.305624
+PhonemeSpectra,TSFEL raw+diff,"trees, DropCorrelated",6668,11,217,3432,7.6249,0.306949,0.298913
+PhonemeSpectra,TSFEL raw+diff,"trees, no tie features",6668,11,217,3432,7.6249,0.303967,0.297596
+PhonemeSpectra,catch22,ridge,6668,11,217,264,3.8362,0.175634,0.14996
+PhonemeSpectra,catch22,trees,6668,11,217,264,3.8362,0.257978,0.253939
+PhonemeSpectra,catch22,"trees, DropCorrelated",6668,11,217,264,3.8362,0.250075,0.245261
+PhonemeSpectra,catch22,"trees, no tie features",6668,11,217,264,3.8362,0.257978,0.253939
+PhonemeSpectra,catch22 raw+diff,ridge,6668,11,217,528,7.7279,0.213302,0.1897
+PhonemeSpectra,catch22 raw+diff,trees,6668,11,217,528,7.7279,0.296749,0.291127
+PhonemeSpectra,catch22 raw+diff,"trees, DropCorrelated",6668,11,217,528,7.7279,0.291948,0.285485
+PhonemeSpectra,catch22 raw+diff,"trees, no tie features",6668,11,217,528,7.7279,0.296749,0.291127
+PhonemeSpectra,tsfresh,ridge,6668,11,217,8569,759.2327,0.228691,0.219299
+PhonemeSpectra,tsfresh,trees,6668,11,217,8569,759.2327,0.302893,0.294809
+PhonemeSpectra,tsfresh,"trees, DropCorrelated",6668,11,217,8569,759.2327,0.294154,0.285321
+PhonemeSpectra,tsfresh,"trees, no tie features",6668,11,217,8569,759.2327,0.293767,0.284858
+RacketSports,MiniRocket,ridge,303,6,30,9996,,0.898684,0.90623
+RacketSports,TSFEL,ridge,303,6,30,840,0.956,0.859868,0.868111
+RacketSports,TSFEL,trees,303,6,30,840,0.956,0.863816,0.873024
+RacketSports,TSFEL,"trees, DropCorrelated",303,6,30,840,0.956,0.878289,0.887082
+RacketSports,TSFEL,"trees, no tie features",303,6,30,840,0.956,0.843421,0.853113
+RacketSports,TSFEL raw+diff,ridge,303,6,30,1674,1.8725,0.873026,0.881823
+RacketSports,TSFEL raw+diff,trees,303,6,30,1674,1.8725,0.857237,0.86552
+RacketSports,TSFEL raw+diff,"trees, DropCorrelated",303,6,30,1674,1.8725,0.880263,0.888265
+RacketSports,TSFEL raw+diff,"trees, no tie features",303,6,30,1674,1.8725,0.856579,0.865479
+RacketSports,catch22,ridge,303,6,30,144,0.4346,0.827632,0.837217
+RacketSports,catch22,trees,303,6,30,144,0.4346,0.853947,0.860765
+RacketSports,catch22,"trees, DropCorrelated",303,6,30,144,0.4346,0.850658,0.857851
+RacketSports,catch22,"trees, no tie features",303,6,30,144,0.4346,0.853947,0.860765
+RacketSports,catch22 raw+diff,ridge,303,6,30,288,0.8313,0.846053,0.853418
+RacketSports,catch22 raw+diff,trees,303,6,30,288,0.8313,0.850658,0.857883
+RacketSports,catch22 raw+diff,"trees, DropCorrelated",303,6,30,288,0.8313,0.852632,0.858911
+RacketSports,catch22 raw+diff,"trees, no tie features",303,6,30,288,0.8313,0.850658,0.857883
+RacketSports,tsfresh,ridge,303,6,30,4674,334.9579,0.8875,0.894822
+RacketSports,tsfresh,trees,303,6,30,4674,334.9579,0.901316,0.90779
+RacketSports,tsfresh,"trees, DropCorrelated",303,6,30,4674,334.9579,0.901316,0.908394
+RacketSports,tsfresh,"trees, no tie features",303,6,30,4674,334.9579,0.896711,0.904082
+SelfRegulationSCP1,MiniRocket,ridge,561,6,896,9996,,0.877133,0.876964
+SelfRegulationSCP1,TSFEL,ridge,561,6,896,936,4.3293,0.890102,0.890031
+SelfRegulationSCP1,TSFEL,trees,561,6,896,936,4.3293,0.868259,0.867499
+SelfRegulationSCP1,TSFEL,"trees, DropCorrelated",561,6,896,936,4.3293,0.848123,0.84798
+SelfRegulationSCP1,TSFEL,"trees, no tie features",561,6,896,936,4.3293,0.868942,0.868417
+SelfRegulationSCP1,TSFEL raw+diff,ridge,561,6,896,1872,9.4917,0.900683,0.900633
+SelfRegulationSCP1,TSFEL raw+diff,trees,561,6,896,1872,9.4917,0.869625,0.868966
+SelfRegulationSCP1,TSFEL raw+diff,"trees, DropCorrelated",561,6,896,1872,9.4917,0.858703,0.858217
+SelfRegulationSCP1,TSFEL raw+diff,"trees, no tie features",561,6,896,1872,9.4917,0.873379,0.87271
+SelfRegulationSCP1,catch22,ridge,561,6,896,144,10.1663,0.803413,0.802833
+SelfRegulationSCP1,catch22,trees,561,6,896,144,10.1663,0.846075,0.845248
+SelfRegulationSCP1,catch22,"trees, DropCorrelated",561,6,896,144,10.1663,0.807167,0.805899
+SelfRegulationSCP1,catch22,"trees, no tie features",561,6,896,144,10.1663,0.846075,0.845248
+SelfRegulationSCP1,catch22 raw+diff,ridge,561,6,896,288,19.804,0.861433,0.861265
+SelfRegulationSCP1,catch22 raw+diff,trees,561,6,896,288,19.804,0.86041,0.859836
+SelfRegulationSCP1,catch22 raw+diff,"trees, DropCorrelated",561,6,896,288,19.804,0.819454,0.818903
+SelfRegulationSCP1,catch22 raw+diff,"trees, no tie features",561,6,896,288,19.804,0.86041,0.859836
+SelfRegulationSCP1,tsfresh,ridge,561,6,896,4674,609.4414,0.895904,0.89578
+SelfRegulationSCP1,tsfresh,trees,561,6,896,4674,609.4414,0.882594,0.881996
+SelfRegulationSCP1,tsfresh,"trees, DropCorrelated",561,6,896,4674,609.4414,0.895222,0.895
+SelfRegulationSCP1,tsfresh,"trees, no tie features",561,6,896,4674,609.4414,0.880887,0.88037
+SelfRegulationSCP2,MiniRocket,ridge,380,7,1152,9996,,0.516667,0.515727
+SelfRegulationSCP2,TSFEL,ridge,380,7,1152,1092,6.5484,0.597222,0.595023
+SelfRegulationSCP2,TSFEL,trees,380,7,1152,1092,6.5484,0.567778,0.565524
+SelfRegulationSCP2,TSFEL,"trees, DropCorrelated",380,7,1152,1092,6.5484,0.600556,0.597801
+SelfRegulationSCP2,TSFEL,"trees, no tie features",380,7,1152,1092,6.5484,0.571111,0.568567
+SelfRegulationSCP2,TSFEL raw+diff,ridge,380,7,1152,2184,14.3906,0.608333,0.606095
+SelfRegulationSCP2,TSFEL raw+diff,trees,380,7,1152,2184,14.3906,0.593333,0.590102
+SelfRegulationSCP2,TSFEL raw+diff,"trees, DropCorrelated",380,7,1152,2184,14.3906,0.604444,0.600671
+SelfRegulationSCP2,TSFEL raw+diff,"trees, no tie features",380,7,1152,2184,14.3906,0.592222,0.589937
+SelfRegulationSCP2,catch22,ridge,380,7,1152,168,19.0949,0.481111,0.480135
+SelfRegulationSCP2,catch22,trees,380,7,1152,168,19.0949,0.503333,0.501495
+SelfRegulationSCP2,catch22,"trees, DropCorrelated",380,7,1152,168,19.0949,0.471111,0.469446
+SelfRegulationSCP2,catch22,"trees, no tie features",380,7,1152,168,19.0949,0.503333,0.501495
+SelfRegulationSCP2,catch22 raw+diff,ridge,380,7,1152,336,37.7096,0.484444,0.482758
+SelfRegulationSCP2,catch22 raw+diff,trees,380,7,1152,336,37.7096,0.48,0.476921
+SelfRegulationSCP2,catch22 raw+diff,"trees, DropCorrelated",380,7,1152,336,37.7096,0.468889,0.466772
+SelfRegulationSCP2,catch22 raw+diff,"trees, no tie features",380,7,1152,336,37.7096,0.48,0.476921
+SelfRegulationSCP2,tsfresh,ridge,380,7,1152,5453,813.9018,0.517778,0.516762
+SelfRegulationSCP2,tsfresh,trees,380,7,1152,5453,813.9018,0.517778,0.516636
+SelfRegulationSCP2,tsfresh,"trees, DropCorrelated",380,7,1152,5453,813.9018,0.506111,0.504956
+SelfRegulationSCP2,tsfresh,"trees, no tie features",380,7,1152,5453,813.9018,0.522778,0.52185
+StandWalkJump,MiniRocket,ridge,27,4,2500,9996,,0.46,0.444839
+StandWalkJump,TSFEL,ridge,27,4,2500,624,8.17,0.406667,0.391127
+StandWalkJump,TSFEL,trees,27,4,2500,624,8.17,0.38,0.354965
+StandWalkJump,TSFEL,"trees, DropCorrelated",27,4,2500,624,8.17,0.293333,0.26713
+StandWalkJump,TSFEL,"trees, no tie features",27,4,2500,624,8.17,0.4,0.379624
+StandWalkJump,TSFEL raw+diff,ridge,27,4,2500,1248,16.0656,0.366667,0.35276
+StandWalkJump,TSFEL raw+diff,trees,27,4,2500,1248,16.0656,0.36,0.334879
+StandWalkJump,TSFEL raw+diff,"trees, DropCorrelated",27,4,2500,1248,16.0656,0.266667,0.235183
+StandWalkJump,TSFEL raw+diff,"trees, no tie features",27,4,2500,1248,16.0656,0.34,0.31306
+StandWalkJump,catch22,ridge,27,4,2500,96,22.9177,0.4,0.372051
+StandWalkJump,catch22,trees,27,4,2500,96,22.9177,0.313333,0.30774
+StandWalkJump,catch22,"trees, DropCorrelated",27,4,2500,96,22.9177,0.34,0.337906
+StandWalkJump,catch22,"trees, no tie features",27,4,2500,96,22.9177,0.313333,0.30774
+StandWalkJump,catch22 raw+diff,ridge,27,4,2500,192,44.3502,0.386667,0.363031
+StandWalkJump,catch22 raw+diff,trees,27,4,2500,192,44.3502,0.3,0.28205
+StandWalkJump,catch22 raw+diff,"trees, DropCorrelated",27,4,2500,192,44.3502,0.346667,0.336673
+StandWalkJump,catch22 raw+diff,"trees, no tie features",27,4,2500,192,44.3502,0.3,0.28205
+StandWalkJump,tsfresh,ridge,27,4,2500,3116,756.4868,0.406667,0.361232
+StandWalkJump,tsfresh,trees,27,4,2500,3116,756.4868,0.373333,0.335648
+StandWalkJump,tsfresh,"trees, DropCorrelated",27,4,2500,3116,756.4868,0.44,0.399886
+StandWalkJump,tsfresh,"trees, no tie features",27,4,2500,3116,756.4868,0.373333,0.336898
+UWaveGestureLibrary,MiniRocket,ridge,440,3,315,9996,,0.933437,0.933258
+UWaveGestureLibrary,TSFEL,ridge,440,3,315,468,0.7792,0.789062,0.786518
+UWaveGestureLibrary,TSFEL,trees,440,3,315,468,0.7792,0.778125,0.775643
+UWaveGestureLibrary,TSFEL,"trees, DropCorrelated",440,3,315,468,0.7792,0.7975,0.795977
+UWaveGestureLibrary,TSFEL,"trees, no tie features",440,3,315,468,0.7792,0.77,0.767665
+UWaveGestureLibrary,TSFEL raw+diff,ridge,440,3,315,936,1.613,0.8025,0.80068
+UWaveGestureLibrary,TSFEL raw+diff,trees,440,3,315,936,1.613,0.775938,0.773668
+UWaveGestureLibrary,TSFEL raw+diff,"trees, DropCorrelated",440,3,315,936,1.613,0.80125,0.800359
+UWaveGestureLibrary,TSFEL raw+diff,"trees, no tie features",440,3,315,936,1.613,0.77625,0.774199
+UWaveGestureLibrary,catch22,ridge,440,3,315,72,1.8842,0.786562,0.785166
+UWaveGestureLibrary,catch22,trees,440,3,315,72,1.8842,0.87,0.869439
+UWaveGestureLibrary,catch22,"trees, DropCorrelated",440,3,315,72,1.8842,0.87,0.869439
+UWaveGestureLibrary,catch22,"trees, no tie features",440,3,315,72,1.8842,0.87,0.869439
+UWaveGestureLibrary,catch22 raw+diff,ridge,440,3,315,144,3.6449,0.847188,0.846791
+UWaveGestureLibrary,catch22 raw+diff,trees,440,3,315,144,3.6449,0.893437,0.893218
+UWaveGestureLibrary,catch22 raw+diff,"trees, DropCorrelated",440,3,315,144,3.6449,0.899062,0.898868
+UWaveGestureLibrary,catch22 raw+diff,"trees, no tie features",440,3,315,144,3.6449,0.893437,0.893218
+UWaveGestureLibrary,tsfresh,ridge,440,3,315,2337,205.7098,0.866562,0.86569
+UWaveGestureLibrary,tsfresh,trees,440,3,315,2337,205.7098,0.85375,0.852071
+UWaveGestureLibrary,tsfresh,"trees, DropCorrelated",440,3,315,2337,205.7098,0.84375,0.84215
+UWaveGestureLibrary,tsfresh,"trees, no tie features",440,3,315,2337,205.7098,0.849062,0.847398

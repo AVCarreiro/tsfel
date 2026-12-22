@@ -47,3 +47,22 @@ benchmarks/results` for your own. `ucr.py --speed` only measures the speed.
 - **Tie features**: features that count exactly equal samples can tell classes apart by how the values were rounded.
   TSFEL's entropy alone separates the classes of FordA, which says nothing about the engines. The model
   "trees, no tie features" leaves them out of every feature set.
+
+## Multichannel data
+
+```
+python benchmarks/ucr.py --archive uea    # 23 multichannel datasets of the UEA archive
+python benchmarks/ucr.py --archive har    # four datasets of human activities, UCI HAR among them
+python benchmarks/report.py --results benchmarks/uea_results.csv
+```
+
+Give each archive its own `--results` folder. Our mean scores are in `uea_results.csv` and `har_results.csv`.
+
+- **UEA**: the datasets of equal length for which tsfresh takes less than two hours on one core. This leaves out
+  DuckDuckGeese, PEMS-SF and FaceDetection. The splits are those of the UCR archive's benchmark.
+- **Human activities**: UCI HAR (called UCIActivity), WISDM, WISDM2 and USCActivity from the
+  [MONSTER](https://huggingface.co/monster-monash) collection. They are split into five folds by person, so that nobody is
+  in both the training and the test set. The last three are sampled down to 12,000 windows.
+- `uci_har.py` compares with the 561 features that the authors of UCI HAR designed. It needs the
+  [original dataset](https://archive.ics.uci.edu/dataset/240) and the features that `ucr.py --archive har --features`
+  saves.

@@ -26,7 +26,7 @@ from run import catch24, tsfel_default, tsfel_diff, tsfresh_efficient, tsfresh_t
 from sklearn.ensemble import ExtraTreesClassifier
 from sklearn.linear_model import RidgeClassifierCV
 from sklearn.metrics import accuracy_score, f1_score
-from sklearn.model_selection import StratifiedShuffleSplit
+from sklearn.model_selection import GroupKFold, StratifiedShuffleSplit
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
@@ -76,7 +76,7 @@ MODELS = {
 UEA = """ArticularyWordRecognition AtrialFibrillation BasicMotions Cricket ERing EigenWorms Epilepsy EthanolConcentration
 FingerMovements HandMovementDirection Handwriting Heartbeat LSST Libras MotorImagery NATOPS PenDigits PhonemeSpectra
 RacketSports SelfRegulationSCP1 SelfRegulationSCP2 StandWalkJump UWaveGestureLibrary""".split()
-# Human activities from the MONSTER collection, split into five folds by person. UCIActivity is UCI HAR.
+# Human activities from the MONSTER collection, which are split into five folds by person. UCIActivity is UCI HAR.
 HAR = ["UCIActivity", "WISDM", "WISDM2", "USCActivity"]
 HAR_WINDOWS = 12000  # larger datasets are sampled down to this size, because neighbouring windows are alike
 
@@ -166,23 +166,21 @@ def resamples(y, n_train, n_splits):
 
 
 def load_activities(dataset, folder):
-    """The windows, the classes, and one train and test split per fold of people."""
+    """The windows, the classes, and five train and test splits. Every person is in one test set."""
     folder = Path(folder or Path.home() / ".cache" / "tsfel-benchmark") / dataset
     folder.mkdir(parents=True, exist_ok=True)
-    names = [f"{dataset}_X.npy", f"{dataset}_y.npy", *(f"test_indices_fold_{i}.txt" for i in range(5))]
-    for name in names:
-        if not (folder / name).exists():
-            url = f"https://huggingface.co/datasets/monster-monash/{dataset}/resolve/main/{name}"
-            urllib.request.urlretrieve(url, folder / f"{name}.tmp")
-            (folder / f"{name}.tmp").replace(folder / name)
-    X, y = np.load(folder / names[0], mmap_mode="r"), np.load(folder / names[1])
-    fold = np.empty(len(y), dtype=int)
-    for i, name in enumerate(names[2:]):
-        fold[np.loadtxt(folder / name, dtype=int)] = i
+    paths = [folder / f"{dataset}_{name}" for name in ("X.npy", "y.npy", "subject_id.csv")]
+    for path in paths:
+        if not path.exists():
+            url = f"https://huggingface.co/datasets/monster-monash/{dataset}/resolve/main/{path.name}"
+            temporary = path.with_suffix(".tmp")
+            urllib.request.urlretrieve(url, temporary)
+            temporary.replace(path)
+    X, y, person = np.load(paths[0], mmap_mode="r"), np.load(paths[1]), np.loadtxt(paths[2], dtype=int)
     if len(y) > HAR_WINDOWS:
         chosen = np.sort(np.random.default_rng(0).choice(len(y), HAR_WINDOWS, replace=False))
-        X, y, fold = X[chosen], y[chosen], fold[chosen]
-    return np.array(X, dtype=float), y, [(np.flatnonzero(fold != i), np.flatnonzero(fold == i)) for i in range(5)]
+        X, y, person = X[chosen], y[chosen], person[chosen]
+    return np.array(X, dtype=float), y, list(GroupKFold(5).split(X, y, person))
 
 
 def speed(sets, python):
@@ -194,6 +192,9 @@ def speed(sets, python):
             X = np.random.default_rng(0).standard_normal((100, 1, length)).cumsum(axis=-1)
             seconds = min(timed(extract, X, *extra)[1] for _ in range(3))
             results[name, f"{length} samples"] = 10 * seconds
+        X = np.random.default_rng(0).standard_normal((50, 9, 128)).cumsum(axis=-1)  # the size of UCI HAR's windows
+        seconds = min(timed(extract, X, *extra)[1] for _ in range(3))
+        results[name, "128 samples, 9 channels"] = 20 * seconds
     return pd.Series(results).unstack(sort=False)
 
 
@@ -259,7 +260,9 @@ def main():
                     arguments.features.mkdir(parents=True, exist_ok=True)
                     np.save(arguments.features / f"{paths[name].stem}.npy", features)
                 tasks = [(model, i, train, test) for model in MODELS for i, (train, test) in splits]
-                results = Parallel(arguments.jobs)(
+                # Each split needs several copies of the features
+                n_jobs = max(1, min(effective_n_jobs(arguments.jobs), int(1.2e9 // features.nbytes)))
+                results = Parallel(n_jobs)(
                     delayed(score)(features, ties, y, train, test, i, model) for model, i, train, test in tasks
                 )
                 rows = [(model, i, *s) for (model, i, _, _), s in zip(tasks, results, strict=True)]
