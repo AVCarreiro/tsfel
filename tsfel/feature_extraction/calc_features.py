@@ -7,6 +7,8 @@ import os
 import pathlib
 import sys
 import warnings
+from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures.process import BrokenProcessPool
 from functools import partial
 from pathlib import Path
 
@@ -14,6 +16,7 @@ import numpy as np
 import pandas as pd
 from tqdm.auto import tqdm
 
+from tsfel.constants import FEATURES_MIN_SIZE
 from tsfel.feature_extraction import features as tsfel_features
 from tsfel.utils.signal_processing import merge_time_series, signal_window_splitter
 
@@ -33,6 +36,123 @@ def _in_notebook():
     if ipython is None:
         return False
     return type(ipython.get_ipython()).__name__ in ("ZMQInteractiveShell", "Shell")
+
+
+# What a built-in feature raises when the window is too short for it
+_SHORT_WINDOW_ERRORS = (ValueError, IndexError, ZeroDivisionError, np.linalg.LinAlgError)
+
+# Lengths tried to find out which values a feature returns when the window is too short for it
+_LAYOUT_LENGTHS = (16, 64, 256, 1024)
+
+
+class _EmptyTuple(tuple):
+    """Tuple of NaN for a feature that was not computed.
+
+    The extractor replaces a tuple that starts with NaN by zeros. This type marks the ones to keep.
+    """
+
+
+def _empty_result(func, parameters, n_samples):
+    """The result of a feature with every value replaced by NaN.
+
+    The number of values and their names come from running the feature on noise, of the same
+    length as the window if the feature supports it, or else of the first length that it supports.
+
+    Parameters
+    ----------
+    func : callable
+        The feature function.
+    parameters : dict
+        The parameters of the feature.
+    n_samples : int
+        The length of the window.
+
+    Returns
+    -------
+    float, _EmptyTuple, dict or None
+        NaN in the shape of the feature's result, or None if the feature raises for every length.
+    """
+    for length in (n_samples, *(n for n in _LAYOUT_LENGTHS if n > n_samples)):
+        try:
+            with warnings.catch_warnings(), np.errstate(all="ignore"):
+                warnings.simplefilter("ignore")
+                result = func(np.random.default_rng(0).standard_normal(length), **parameters)
+        except _SHORT_WINDOW_ERRORS:
+            continue
+        if isinstance(result, tuple):
+            return _EmptyTuple([np.nan] * len(result))
+        if isinstance(result, dict):
+            return {"names": result["names"], "values": np.full(len(result["values"]), np.nan)}
+        return np.nan
+    return None
+
+
+def _is_builtin(func):
+    return getattr(func, "__module__", "").startswith("tsfel.")
+
+
+def _evaluate_feature(func, signal, parameters, feat, skipped):
+    """Compute a feature, or return NaN for a built-in feature that the window does not allow.
+
+    That is the case for windows with missing or infinite values, for which most features would
+    raise or return a misleading number, and for windows too short for the feature. Errors of
+    personal features, and of windows that are long enough, are raised as usual.
+
+    Parameters
+    ----------
+    func : callable
+        The feature function.
+    signal : np.ndarray
+        One channel of a window.
+    parameters : dict
+        The parameters of the feature.
+    feat : str
+        The name of the feature in the configuration.
+    skipped : dict
+        Filled with the reason for each feature that was not computed.
+
+    Returns
+    -------
+    float, tuple or dict
+        The result of the feature.
+    """
+    if _is_builtin(func) and not np.isfinite(signal).all():
+        empty = _empty_result(func, parameters, len(signal))
+        if empty is not None:
+            skipped[_NON_FINITE] = None
+            return empty
+    try:
+        result = func(signal, **parameters)
+        # None, for example when the autocorrelation never drops below 1/e, would turn the table into objects
+        return np.nan if result is None else result
+    except _SHORT_WINDOW_ERRORS:
+        if not _is_builtin(func) or len(signal) >= FEATURES_MIN_SIZE:
+            raise
+        empty = _empty_result(func, parameters, len(signal))
+        if empty is None:
+            raise
+        skipped[feat] = None
+        return empty
+
+
+# Key that marks windows with missing or infinite values among the skipped features
+_NON_FINITE = "non-finite values"
+
+
+def _warn_skipped(skipped):
+    """Give one warning for all the features that were not computed."""
+    too_short = [feat for feat in skipped if feat != _NON_FINITE]
+    if _NON_FINITE in skipped:
+        warnings.warn(
+            "Some windows contain missing or infinite values. Their features are NaN for the affected channels. "
+            "Interpolate or drop those samples to compute them.",
+            stacklevel=3,
+        )
+    if too_short:
+        warnings.warn(
+            f"Some windows are too short for these features, which are NaN: {', '.join(too_short)}.",
+            stacklevel=3,
+        )
 
 
 def dataset_features_extractor(main_directory, feat_dict, verbose=1, **kwargs):
@@ -217,21 +337,13 @@ def _calc_features(timeseries, config, fs, **kwargs):
 
     Returns
     -------
-    pd.DataFrame
-        A DataFrame containing the extracted features.
+    tuple of (pd.DataFrame, dict)
+        A DataFrame containing the extracted features, and the features that were not computed.
     """
-    features_path = kwargs.get("features_path", None)
-    names = kwargs.get("header_names", None)
-    feat_val = calc_window_features(
-        config,
-        timeseries,
-        fs,
-        features_path=features_path,
-        header_names=names,
-    )
-    feat_val.reset_index(drop=True)
+    skipped = {}
+    features = _calc_window_features(config, timeseries, fs, skipped=skipped, **kwargs)
 
-    return feat_val
+    return features, skipped
 
 
 def time_series_features_extractor(
@@ -327,6 +439,16 @@ def time_series_features_extractor(
     if not isinstance(timeseries, list) and len(np.shape(timeseries)) > 2:
         timeseries = list(timeseries)
 
+    if not isinstance(timeseries, list) and np.ndim(timeseries) == 2 and np.shape(timeseries)[1] > len(timeseries):
+        n_samples, n_channels = np.shape(timeseries)
+        warnings.warn(
+            f"The input is read as one window with {n_samples} samples of {n_channels} channels. "
+            f"If it holds {n_samples} windows of {n_channels} samples, pass a list of windows instead, "
+            "such as list(X).",
+            stacklevel=2,
+        )
+
+    skipped = {}
     batched = None
     if isinstance(timeseries, list) and features_path is None and (n_jobs is None or isinstance(n_jobs, int)):
         # Windows of equal length: compute each feature for all windows at once
@@ -340,13 +462,19 @@ def time_series_features_extractor(
             # Features without a batched version are computed window by window; with
             # n_jobs, the per-window path runs them in parallel instead
             allow_unbatched=n_jobs is None,
+            skipped=skipped,
         )
 
     if batched is not None:
         features_final = batched
     # more than one window
     elif isinstance(timeseries, list):
-        if isinstance(n_jobs, int):
+        extract = partial(_calc_features, config=config, fs=fs, features_path=features_path, header_names=names)
+        progress = partial(tqdm, total=len(timeseries), desc="Extracting features", unit="window", disable=verbose != 1)
+
+        if n_jobs is None or n_jobs == 1:
+            results = list(progress(map(extract, timeseries)))
+        elif isinstance(n_jobs, int):
             # Determine number of processes
             cpu_count = mp.cpu_count() if n_jobs == -1 else n_jobs
             # Starting a process is expensive, so never start more than there are windows
@@ -355,50 +483,28 @@ def time_series_features_extractor(
             # while about four batches per process keep the progress bar and the load balanced
             chunksize = max(1, len(timeseries) // (4 * cpu_count))
 
-            ctx = mp.get_context("spawn")
-            pool = ctx.Pool(cpu_count)
-
-            features = pool.imap(
-                partial(
-                    _calc_features,
-                    config=config,
-                    fs=fs,
-                    features_path=features_path,
-                    header_names=names,
-                ),
-                timeseries,
-                chunksize=chunksize,
-            )
-
-            # Concatenating once at the end, instead of after every window, keeps this linear in the number of windows
-            features_windows = list(
-                tqdm(features, total=len(timeseries), desc="Extracting features", unit="window", disable=verbose != 1)
-            )
-
-            pool.close()
-            pool.join()
-
-            features_final = pd.concat(features_windows, axis=0)
-
-        elif n_jobs is None:
-            features_windows = [
-                calc_window_features(
-                    config,
-                    feat,
-                    fs,
-                    features_path=features_path,
-                    header_names=names,
-                )
-                for feat in tqdm(timeseries, desc="Extracting features", unit="window", disable=verbose != 1)
-            ]
-            features_final = pd.concat(features_windows, axis=0)
+            # Unlike multiprocessing.Pool, which restarts dead workers forever, the executor
+            # raises when a worker cannot start
+            try:
+                with ProcessPoolExecutor(cpu_count, mp_context=mp.get_context("spawn")) as pool:
+                    results = list(progress(pool.map(extract, timeseries, chunksize=chunksize)))
+            except BrokenProcessPool as error:
+                raise RuntimeError(
+                    "The worker processes stopped unexpectedly. In a script, call TSFEL inside "
+                    "`if __name__ == '__main__':`, or pass n_jobs=None to extract without worker processes.",
+                ) from error
         else:
             raise SystemExit(
                 "n_jobs value is not valid. Choose an integer value or None for no multiprocessing.",
             )
+
+        # Concatenating once at the end, instead of after every window, keeps this linear in the number of windows
+        features_final = pd.concat([features for features, _ in results], axis=0)
+        for _, window_skipped in results:
+            skipped.update(window_skipped)
     # single window
     else:
-        features_final = calc_window_features(
+        features_final = _calc_window_features(
             config,
             timeseries,
             fs,
@@ -406,7 +512,10 @@ def time_series_features_extractor(
             features_path=features_path,
             header_names=names,
             single_window=True,
+            skipped=skipped,
         )
+
+    _warn_skipped(skipped)
 
     # Assuring the same feature extraction order
     features_final = features_final.reindex(sorted(features_final.columns), axis=1)
@@ -440,13 +549,15 @@ def _stack_windows(signal, n_windows, window_size, overlap):
     return np.stack([array[i : i + window_size] for i in starts])
 
 
-def _extract_windows_batched(config, windows, fs, header_names=None, verbose=1, data=None, allow_unbatched=False):
+def _extract_windows_batched(
+    config, windows, fs, header_names=None, verbose=1, data=None, allow_unbatched=False, skipped=None
+):
     """Extract features from equal-length windows, one feature at a time for all windows.
 
     Gives the same table as running :func:`calc_window_features` on every window
     and concatenating the results, for the built-in features that have a batched
     implementation in ``_batch.py``. Returns None when this path does not apply
-    (windows of different shapes, non-finite values, a feature without a batched
+    (windows of different shapes or shorter than 8 samples, a feature without a batched
     implementation, or results that the per-window path would store as integers),
     so that the caller uses the per-window path.
 
@@ -467,6 +578,8 @@ def _extract_windows_batched(config, windows, fs, header_names=None, verbose=1, 
     allow_unbatched : bool
         Whether to compute features without a batched version window by window
         (otherwise None is returned when there is such a feature).
+    skipped : dict or None
+        Filled with the features that were not computed.
 
     Returns
     -------
@@ -481,15 +594,14 @@ def _extract_windows_batched(config, windows, fs, header_names=None, verbose=1, 
     if len(windows) < 2:
         return None
     shape = np.shape(windows[0])
-    if len(shape) not in (1, 2) or shape[0] < 2 or any(np.shape(w) != shape for w in windows):
+    if len(shape) not in (1, 2) or shape[0] < 8 or any(np.shape(w) != shape for w in windows):
         return None
     if data is None or data.shape[1:] != shape:
         try:
             data = np.array([np.asarray(w) for w in windows]).astype(float)
         except (TypeError, ValueError):
             return None
-    if not np.isfinite(data).all():
-        return None
+    skipped = {} if skipped is None else skipped
 
     single_axis = data.ndim == 2
     n_axes = 1 if single_axis else data.shape[2]
@@ -525,7 +637,6 @@ def _extract_windows_batched(config, windows, fs, header_names=None, verbose=1, 
 
     n_windows = data.shape[0]
     columns = {}  # (feature index, axis) -> (names, values)
-    special_windows = np.zeros(n_windows, dtype=bool)
     all_integer = True
 
     # Progress over the windows, as in the per-window path: all windows advance together
@@ -534,12 +645,17 @@ def _extract_windows_batched(config, windows, fs, header_names=None, verbose=1, 
     done = 0
     for ax in range(n_axes):
         X = np.ascontiguousarray(data if single_axis else data[:, :, ax])
+        # Windows with missing or infinite values get NaN. Until then, noise stands in for them.
+        incomplete = ~np.isfinite(X).all(axis=1)
+        if incomplete.any():
+            skipped[_NON_FINITE] = None
+            X = X.copy()
+            X[incomplete] = np.random.default_rng(0).standard_normal(X.shape[1])
         ctx = _BatchContext(X)
         for idx, (feat, func, batched, parameters) in enumerate(plan):
-            first = func(X[0], **parameters)
+            first = _evaluate_feature(func, X[0], parameters, feat, skipped)
+            too_short = feat in skipped
             all_integer = all_integer and _is_integer_result(first)
-            if first is None:
-                special_windows[0] = True
 
             if isinstance(first, tuple):
                 kind, n_values = "tuple", len(first)
@@ -552,28 +668,28 @@ def _extract_windows_batched(config, windows, fs, header_names=None, verbose=1, 
                 names = [str(header_names[ax]) + "_" + feat]
 
             try:
+                if too_short:
+                    raise _NotBatched
                 values, fallback = batched(X, ctx, **parameters)
                 values = np.asarray(values, dtype=float).reshape(n_windows, -1)
                 if values.shape[1] != n_values:
                     raise _NotBatched
             except _NotBatched:
                 values = np.full((n_windows, n_values), np.nan)
-                fallback = np.ones(n_windows, dtype=bool)
+                fallback = np.full(n_windows, not too_short)
             if fallback is None:
                 fallback = np.zeros(n_windows, dtype=bool)
             fallback[0] = True
 
             for i in np.flatnonzero(fallback):
-                result = first if i == 0 else func(X[i], **parameters)
-                if result is None:
-                    special_windows[i] = True
-                    continue
+                result = first if i == 0 else _evaluate_feature(func, X[i], parameters, feat, skipped)
                 if kind == "dict":
                     result = result["values"]
                 values[i] = np.asarray(result, dtype=float).reshape(-1)
 
-            if kind == "tuple":
+            if kind == "tuple" and not too_short:
                 values[np.isnan(values[:, 0])] = 0
+            values[incomplete] = np.nan
             columns[(idx, ax)] = (names, values)
             done += 1
             progress.update(n_windows * done // n_steps - progress.n)
@@ -589,23 +705,7 @@ def _extract_windows_batched(config, windows, fs, header_names=None, verbose=1, 
             block_names, block_values = columns[(idx, ax)]
             names += block_names
             blocks.append(block_values)
-    table = pd.DataFrame(np.concatenate(blocks, axis=1) if blocks else np.empty((n_windows, 0)), columns=names)
-
-    if not special_windows.any():
-        return table
-
-    # Windows with a value the per-window path stores as an object (such as None) are
-    # extracted window by window, so that the table has the same values and types
-    pieces = []
-    start = 0
-    for i in np.flatnonzero(special_windows):
-        if i > start:
-            pieces.append(table.iloc[start:i])
-        pieces.append(calc_window_features(config, windows[i], fs, header_names=header_names))
-        start = i + 1
-    if start < n_windows:
-        pieces.append(table.iloc[start:])
-    return pd.concat(pieces, axis=0)
+    return pd.DataFrame(np.concatenate(blocks, axis=1) if blocks else np.empty((n_windows, 0)), columns=names)
 
 
 def calc_window_features(
@@ -645,6 +745,17 @@ def calc_window_features(
     pd.DataFrame
         A DataFrame containing the extracted features.
     """
+    skipped = {}
+    features = _calc_window_features(config, window, fs, verbose, single_window, skipped=skipped, **kwargs)
+    _warn_skipped(skipped)
+
+    return features
+
+
+def _calc_window_features(config, window, fs, verbose=1, single_window=False, skipped=None, **kwargs):
+    """Same as :func:`calc_window_features`, but adds the features that were not computed to
+    ``skipped`` instead of giving a warning."""
+    skipped = {} if skipped is None else skipped
     features_path = kwargs.get("features_path", None)
     header_names = kwargs.get("header_names", None)
 
@@ -708,12 +819,13 @@ def calc_window_features(
                 # Eval feature results
                 for ax in range(len(header_names)):
                     sig_ax = window if single_axis else window[:, ax]
-                    eval_result_ax = feature_funcs[func_total](sig_ax, **parameters_total)
+                    eval_result_ax = _evaluate_feature(
+                        feature_funcs[func_total], sig_ax, parameters_total, feat, skipped
+                    )
                     # Function returns more than one element
                     if isinstance(eval_result_ax, tuple):
-                        eval_result_ax = (
-                            np.zeros(len(eval_result_ax)) if np.isnan(eval_result_ax[0]) else eval_result_ax
-                        )
+                        if np.isnan(eval_result_ax[0]) and not isinstance(eval_result_ax, _EmptyTuple):
+                            eval_result_ax = np.zeros(len(eval_result_ax))
                         for rr, value in enumerate(eval_result_ax):
                             feature_results.append(value)
                             feature_names.append(f"{header_names[ax]}_{feat}_{rr}")
@@ -721,7 +833,6 @@ def calc_window_features(
                     elif isinstance(eval_result_ax, dict):
                         names = eval_result_ax["names"]
                         values = eval_result_ax["values"]
-                        eval_result_ax = np.zeros(len(values)) if np.isnan(values[0]) else eval_result_ax
                         for name, value in zip(names, values, strict=True):
                             feature_results.append(value)
                             feature_names.append(f"{header_names[ax]}_{feat}_{name}")

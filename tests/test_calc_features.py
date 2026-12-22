@@ -2,9 +2,12 @@ import contextlib
 import glob
 import io
 import os
+import subprocess
 import sys
+import tempfile
 import types
 import unittest
+import warnings
 from pathlib import Path
 from unittest import mock
 
@@ -307,6 +310,98 @@ class TestCalcFeatures(unittest.TestCase):
                     np.testing.assert_allclose(
                         batched.to_numpy(dtype=float), per_window.to_numpy(dtype=float), rtol=1e-9, atol=1e-12
                     )
+
+    def test_missing_values(self):
+        # A missing value gives NaN for its own window and channel only, and a warning
+        rng = np.random.default_rng(0)
+        clean = rng.standard_normal((4, 200, 2))
+        damaged = clean.copy()
+        damaged[1, 50, 0] = np.nan
+        damaged[2, 10, 1] = np.inf
+        config = get_features_by_domain("all")
+        expected = time_series_features_extractor(config, list(clean), fs=100, verbose=0, n_jobs=None)
+
+        for batched in (True, False):
+            with self.subTest(batched=batched):
+                skip_batch = contextlib.nullcontext() if batched else self._per_window()
+                with skip_batch, self.assertWarnsRegex(UserWarning, "missing or infinite values"):
+                    features = time_series_features_extractor(config, list(damaged), fs=100, verbose=0, n_jobs=None)
+                self.assertEqual(list(features.columns), list(expected.columns))
+                first = features.columns.str.startswith("0_")
+                self.assertTrue(features.loc[1, first].isna().all())
+                self.assertTrue(features.loc[2, ~first].isna().all())
+                valid = features.notna().to_numpy()
+                self.assertEqual((~valid).sum(), len(features.columns))
+                np.testing.assert_allclose(features.to_numpy()[valid], expected.to_numpy()[valid], rtol=1e-9)
+
+    def test_missing_values_in_personal_features(self):
+        # Personal features may handle missing values themselves, so they receive the signal as it is
+        def nan_mean(signal):
+            return np.nanmean(signal)
+
+        config = {"statistical": {"Nan mean": {"function": "nan_mean", "parameters": "", "use": "yes"}}}
+        with mock.patch.object(tsfel_features, "nan_mean", nan_mean, create=True):
+            features = calc_window_features(config, np.array([1.0, np.nan, 3.0]), 100, verbose=0)
+        self.assertEqual(features.iloc[0, 0], 2)
+
+    def test_short_windows(self):
+        config = get_features_by_domain()
+        rng = np.random.default_rng(0)
+        for length in (2, 3, 5, 11):
+            windows_short = list(rng.standard_normal((3, length)))
+            with self.subTest(length=length):
+                with self.assertWarnsRegex(UserWarning, "too short for these features.*LPCC"):
+                    features = time_series_features_extractor(config, windows_short, fs=100, verbose=0, n_jobs=None)
+                with self._per_window(), self.assertWarns(UserWarning):
+                    per_window = time_series_features_extractor(config, windows_short, fs=100, verbose=0, n_jobs=None)
+                self.assertTrue(features.filter(like="LPCC").isna().all(axis=None))
+                self.assertEqual(features.filter(like="LPCC").shape, (3, 12))
+                np.testing.assert_allclose(features["0_Mean"], np.mean(windows_short, axis=1))
+                self.assertEqual(list(features.columns), list(per_window.columns))
+                np.testing.assert_allclose(features.to_numpy(float), per_window.to_numpy(float), rtol=1e-9, atol=1e-12)
+
+    def test_errors_in_long_windows_are_raised(self):
+        config = get_features_by_domain("spectral")
+        config = {"spectral": {"LPCC": config["spectral"]["LPCC"]}}
+        config["spectral"]["LPCC"]["parameters"]["n_coeff"] = 500
+        with self.assertRaises(ValueError):
+            time_series_features_extractor(config, np.random.default_rng(0).standard_normal(300), fs=100, verbose=0)
+
+    def test_script_without_main_guard(self):
+        # Worker processes import the script again. This used to restart them forever.
+        script = """
+import sys
+import numpy as np
+import tsfel
+tsfel.time_series_features_extractor(
+    tsfel.get_features_by_domain(sys.argv[1]), list(np.random.rand(4, 200)), fs=100, verbose=0, n_jobs=2
+)
+"""
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "script.py"
+            path.write_text(script)
+            runs = {
+                domain: subprocess.run([sys.executable, path, domain], capture_output=True, text=True, timeout=100)
+                for domain in ("statistical", "fractal")
+            }
+        # The first set runs without workers, the second needs them
+        self.assertEqual(runs["statistical"].returncode, 0, runs["statistical"].stderr)
+        self.assertIn("if __name__ == '__main__':", runs["fractal"].stderr)
+
+    def test_warns_when_windows_look_like_channels(self):
+        config = {"statistical": {"Mean": get_features_by_domain("statistical")["statistical"]["Mean"]}}
+        X = np.random.default_rng(0).standard_normal((20, 100))
+        with self.assertWarnsRegex(UserWarning, r"one window with 20 samples of 100 channels.*list\(X\)"):
+            time_series_features_extractor(config, X, fs=100, verbose=0)
+        with warnings.catch_warnings():
+            warnings.simplefilter("error")
+            self.assertEqual(time_series_features_extractor(config, list(X), fs=100, verbose=0).shape, (20, 1))
+
+    @staticmethod
+    def _per_window():
+        from tsfel.feature_extraction import calc_features
+
+        return mock.patch.object(calc_features, "_extract_windows_batched", return_value=None)
 
 
 if __name__ == "__main__":
