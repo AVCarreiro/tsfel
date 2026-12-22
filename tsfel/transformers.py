@@ -59,8 +59,8 @@ class TSFELTransformer(_AllowsMissingValues, TransformerMixin, BaseEstimator):
         Names of the channels. None means the columns of the windows if they are DataFrames, and
         otherwise the position of the channel.
     n_jobs : int or None, default=None
-        The number of worker processes. None means no worker processes, which is usually the
-        fastest because windows of the same length are computed together.
+        The number of threads for windows of equal length, or of worker processes for other windows.
+        None means 1, and -1 means all processors.
     verbose : int, default=0
         1 shows a progress bar.
 

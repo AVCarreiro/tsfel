@@ -6,6 +6,7 @@ import numbers
 import os
 import pathlib
 import sys
+import threading
 import warnings
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from concurrent.futures.process import BrokenProcessPool
@@ -45,6 +46,9 @@ _SHORT_WINDOW_ERRORS = (ValueError, IndexError, ZeroDivisionError, np.linalg.Lin
 # Lengths tried to find out which values a feature returns when the window is too short for it
 _LAYOUT_LENGTHS = (16, 64, 256, 1024)
 
+# catch_warnings changes the filters of the whole process, so two threads must not nest it
+_WARNING_FILTERS = threading.Lock()
+
 
 class _EmptyTuple(tuple):
     """Tuple of NaN for a feature that was not computed.
@@ -75,7 +79,7 @@ def _empty_result(func, parameters, n_samples):
     """
     for length in (n_samples, *(n for n in _LAYOUT_LENGTHS if n > n_samples)):
         try:
-            with warnings.catch_warnings(), np.errstate(all="ignore"):
+            with _WARNING_FILTERS, warnings.catch_warnings(), np.errstate(all="ignore"):
                 warnings.simplefilter("ignore")
                 result = func(np.random.default_rng(0).standard_normal(length), **parameters)
         except _SHORT_WINDOW_ERRORS:
@@ -379,8 +383,9 @@ def time_series_features_extractor(
     overlap : float, optional, default=0
         A value between 0 and 1 that defines the percentage of overlap between consecutive windows.
     n_jobs : int, optional
-        The number of jobs to run in parallel.
-            - ``None`` means 1 unless in a :obj:`joblib.parallel_backend` context.
+        The number of jobs to run in parallel. Windows of equal length use threads. Other windows, and
+        personal features, use worker processes.
+            - ``None`` means 1.
             - ``-1`` means using all available processors.
             - default: ``None`` on Windows, ``-1`` for other systems
     verbose : int, default=1
@@ -703,7 +708,7 @@ def _extract_table(config, timeseries, fs, *, n_jobs, verbose, features_path, na
         )
         progress = partial(tqdm, total=len(timeseries), desc="Extracting features", unit="window", disable=verbose != 1)
 
-        if n_jobs is None or n_jobs == 1:
+        if n_jobs is None or n_jobs == 1 or (isinstance(n_jobs, int) and len(timeseries) == 1):
             results = list(progress(map(extract, timeseries)))
         elif isinstance(n_jobs, int):
             # Determine number of processes

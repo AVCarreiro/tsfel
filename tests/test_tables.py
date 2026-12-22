@@ -132,3 +132,13 @@ def test_lazy_frames_are_refused():
     lazy = pytest.importorskip("polars").LazyFrame({"x": [1.0, 2.0]})
     with pytest.raises(TypeError, match="collect"):
         tsfel.time_series_features_extractor(CONFIG, lazy, fs=100)
+
+
+def test_one_series_does_not_start_worker_processes(monkeypatch, wide):
+    def refuse(*args, **kwargs):
+        raise AssertionError("started worker processes")
+
+    monkeypatch.setattr("tsfel.feature_extraction.calc_features.ProcessPoolExecutor", refuse)
+    table = wide[wide["id"] == "b"]
+    features = tsfel.table_features_extractor(CONFIG, table, "id", "time", fs=100, verbose=0, n_jobs=-1)
+    pd.testing.assert_frame_equal(features, from_table(table, column_sort="time"))
