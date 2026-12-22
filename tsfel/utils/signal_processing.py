@@ -3,7 +3,35 @@ import pandas as pd
 from scipy.interpolate import interp1d
 
 
-def signal_window_splitter(signal, window_size, overlap=0):
+def window_step(window_size, overlap=0, step=None):
+    """The number of samples between the starts of consecutive windows.
+
+    Parameters
+    ----------
+    window_size : int
+        number of points of window size
+    overlap : float
+        percentage of overlap, value between 0 and 1 (exclusive)
+        Default: 0
+    step : int or None
+        the step itself, as an alternative to ``overlap``
+        Default: None
+
+    Returns
+    -------
+    int
+        number of samples
+    """
+    if step is None:
+        return int(round(window_size)) if overlap == 0 else int(round(window_size * (1 - overlap)))
+    if overlap != 0:
+        raise ValueError("Pass either overlap or step, not both.")
+    if isinstance(step, bool) or not isinstance(step, (int, np.integer)) or step < 1:
+        raise ValueError(f"step must be a positive integer. Got {step!r}.")
+    return int(step)
+
+
+def signal_window_splitter(signal, window_size, overlap=0, step=None):
     """Splits the signal into windows.
 
     Parameters
@@ -15,6 +43,10 @@ def signal_window_splitter(signal, window_size, overlap=0):
     overlap : float
         percentage of overlap, value between 0 and 1 (exclusive)
         Default: 0
+    step : int or None
+        number of points between the starts of consecutive windows, as an alternative to ``overlap``
+        Default: None
+
     Returns
     -------
     list
@@ -22,15 +54,12 @@ def signal_window_splitter(signal, window_size, overlap=0):
     """
     if not isinstance(window_size, int):
         raise SystemExit("window_size must be an integer.")
-    step = int(round(window_size)) if overlap == 0 else int(round(window_size * (1 - overlap)))
+    step = window_step(window_size, overlap, step)
     if step == 0:
         raise SystemExit(
             "Invalid overlap. Choose a lower overlap value.",
         )
-    if len(signal) % window_size == 0 and overlap == 0:
-        return [signal[i : i + window_size] for i in range(0, len(signal), step)]
-    else:
-        return [signal[i : i + window_size] for i in range(0, len(signal) - window_size + 1, step)]
+    return [signal[i : i + window_size] for i in range(0, len(signal) - window_size + 1, step)]
 
 
 def merge_time_series(data, fs_resample, time_unit):
@@ -88,11 +117,8 @@ def correlated_features(
     correlation coefficient higher than the specified threshold. Supported
     methods are 'pearson', 'spearman', or 'kendall'.
 
-    .. deprecated:: 0.1.11
-
-        tsfel.correlated_features will be deprecated in tsfel 0.1.11 and will be
-        removed in other upcoming releases. It will be replaced by a future
-        DropCorrelated feature class using fit and transform logic.
+    To drop the same features from training and test data, use
+    :class:`tsfel.transformers.DropCorrelated` instead, which has fit and transform methods.
 
     Parameters
     ----------

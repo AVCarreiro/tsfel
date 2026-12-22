@@ -397,6 +397,63 @@ tsfel.time_series_features_extractor(
             warnings.simplefilter("error")
             self.assertEqual(time_series_features_extractor(config, list(X), fs=100, verbose=0).shape, (20, 1))
 
+    def test_step(self):
+        x = np.arange(1000.0)
+        for overlap, step in ((0, 100), (0.5, 50), (0.75, 25)):
+            with self.subTest(step=step):
+                expected = signal_window_splitter(x, 100, overlap)
+                np.testing.assert_array_equal(signal_window_splitter(x, 100, step=step), expected)
+        # A step longer than the window leaves samples out
+        np.testing.assert_array_equal([w[0] for w in signal_window_splitter(x, 100, step=300)], [0, 300, 600, 900])
+
+        config = {"statistical": {"Min": get_features_by_domain("statistical")["statistical"]["Min"]}}
+        kwargs = {"fs": 100, "verbose": 0, "n_jobs": None}
+        features = time_series_features_extractor(config, x, window_size=100, step=30, **kwargs)
+        np.testing.assert_array_equal(features["0_Min"], np.arange(0, 901, 30))
+
+        for wrong in (0, -1, 2.5, True):
+            with self.subTest(step=wrong), self.assertRaisesRegex(ValueError, "positive integer"):
+                signal_window_splitter(x, 100, step=wrong)
+        with self.assertRaisesRegex(ValueError, "not both"):
+            signal_window_splitter(x, 100, 0.5, step=10)
+        with self.assertRaisesRegex(ValueError, "needs a window_size"):
+            time_series_features_extractor(config, x, step=10, **kwargs)
+
+    def test_representations(self):
+        signal = pd.DataFrame(np.random.default_rng(0).standard_normal((600, 2)).cumsum(axis=0), columns=["a", "b"])
+        kwargs = {"fs": 100, "verbose": 0, "n_jobs": None}
+        both = time_series_features_extractor(
+            settings6, signal, window_size=200, representations=("raw", "diff"), **kwargs
+        )
+        raw = time_series_features_extractor(settings6, signal, window_size=200, **kwargs)
+        self.assertEqual(both.shape, (3, 4 * 156))
+        pd.testing.assert_frame_equal(both[raw.columns], raw)
+        # Differences are taken within each window
+        differences = [np.diff(w, axis=0) for w in signal_window_splitter(signal.to_numpy(), 200)]
+        diff = time_series_features_extractor(settings6, differences, header_names=["a_diff", "b_diff"], **kwargs)
+        pd.testing.assert_frame_equal(both[diff.columns], diff)
+
+        single = time_series_features_extractor(settings6, signal["a"], representations="diff", **kwargs)
+        self.assertEqual(single.shape, (1, 156))
+        with self.assertRaisesRegex(ValueError, "at least 2 samples"):
+            time_series_features_extractor(settings6, np.ones((3, 1, 1)), representations="diff", **kwargs)
+        for wrong in ("fft", (), ("raw", "raw")):
+            with self.subTest(representations=wrong), self.assertRaisesRegex(ValueError, "representations must be"):
+                time_series_features_extractor(settings6, signal, representations=wrong, **kwargs)
+
+    def test_stable_names(self):
+        x = np.random.default_rng(0).standard_normal(600)
+        for window in (None, 200):  # one window, and several windows
+            with self.subTest(window_size=window):
+                kwargs = {"window_size": window, "verbose": 0, "n_jobs": None}
+                stable = [
+                    time_series_features_extractor(settings6, x, fs=fs, stable_names=True, **kwargs) for fs in (50, 100)
+                ]
+                self.assertEqual(list(stable[0].columns), list(stable[1].columns))
+                named = time_series_features_extractor(settings6, x, fs=100, **kwargs)
+                self.assertEqual(stable[1].shape, named.shape)
+                np.testing.assert_array_equal(np.sort(stable[1].to_numpy(), axis=1), np.sort(named.to_numpy(), axis=1))
+
     @staticmethod
     def _per_window():
         from tsfel.feature_extraction import calc_features

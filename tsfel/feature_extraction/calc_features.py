@@ -11,6 +11,7 @@ from concurrent.futures import ProcessPoolExecutor
 from concurrent.futures.process import BrokenProcessPool
 from functools import partial
 from pathlib import Path
+from typing import NamedTuple
 
 import numpy as np
 import pandas as pd
@@ -18,7 +19,7 @@ from tqdm.auto import tqdm
 
 from tsfel.constants import FEATURES_MIN_SIZE
 from tsfel.feature_extraction import features as tsfel_features
-from tsfel.utils.signal_processing import merge_time_series, signal_window_splitter
+from tsfel.utils.signal_processing import merge_time_series, signal_window_splitter, window_step
 
 
 def _in_notebook():
@@ -353,6 +354,10 @@ def time_series_features_extractor(
     window_size=None,
     overlap=0,
     verbose=1,
+    *,
+    step=None,
+    representations=("raw",),
+    stable_names=False,
     **kwargs,
 ):
     """Extract features from univariate or multivariate time series.
@@ -376,6 +381,19 @@ def time_series_features_extractor(
             - default: ``None`` on Windows, ``-1`` for other systems
     verbose : int, default=1
         The verbosity mode. 0 means silent, and 1 means showing a progress bar.
+    step : int or None, optional, default=None
+        The number of samples between the starts of consecutive windows, as an alternative to ``overlap``.
+        A step larger than ``window_size`` leaves samples out.
+    representations : str or sequence of str, optional, default=("raw",)
+        The versions of the signal from which features are extracted:
+            - ``"raw"``: The signal itself.
+            - ``"diff"``: The differences between consecutive samples. The names of these features have ``diff``
+              after the channel name, such as ``0_diff_Mean``. Differences often improve classification, and they
+              do not depend on the offset of the signal.
+    stable_names : bool, optional, default=False
+        Whether to name the spectrogram and wavelet features by position, such as ``0_Wavelet energy_3``, instead of
+        by frequency, such as ``0_Wavelet energy_6.25Hz``. Names by position do not depend on ``fs``. The same
+        position then stands for another frequency when ``fs`` changes.
 
     **kwargs :
         Additional keyword arguments, see below:
@@ -408,6 +426,13 @@ def time_series_features_extractor(
 
     n_jobs = kwargs.get("n_jobs", n_jobs_default)
 
+    representations = (representations,) if isinstance(representations, str) else tuple(representations)
+    unknown = [r for r in representations if r not in ("raw", "diff")]
+    if unknown or not representations or len(set(representations)) < len(representations):
+        raise ValueError(f"representations must be 'raw', 'diff' or both, without repetition. Got {representations}.")
+    if step is not None and window_size is None:
+        raise ValueError("step needs a window_size.")
+
     if fs is None:
         warnings.warn(
             "Using default sampling frequency set in configuration file.",
@@ -426,7 +451,7 @@ def time_series_features_extractor(
     unsplit = None
     if window_size is not None:
         unsplit = timeseries
-        timeseries = signal_window_splitter(timeseries, window_size, overlap)
+        timeseries = signal_window_splitter(timeseries, window_size, overlap, step)
 
     if len(timeseries) == 0:
         raise SystemExit(
@@ -449,6 +474,89 @@ def time_series_features_extractor(
         )
 
     skipped = {}
+    tables = []
+    for representation in representations:
+        signals, stacked = timeseries, None
+        if representation == "diff":
+            signals = [_difference(w) for w in timeseries] if isinstance(timeseries, list) else _difference(timeseries)
+        elif unsplit is not None:
+            stacked = _stack_windows(unsplit, len(timeseries), window_size, overlap, step)
+        tables.append(
+            _extract_table(
+                config,
+                signals,
+                fs,
+                n_jobs=n_jobs,
+                verbose=verbose,
+                features_path=features_path,
+                names=names,
+                stacked=stacked,
+                skipped=skipped,
+                naming=_Naming("" if representation == "raw" else f"{representation}_", stable_names),
+            )
+        )
+    _warn_skipped(skipped)
+
+    features_final = pd.concat([table.reset_index(drop=True) for table in tables], axis=1)
+
+    # Assuring the same feature extraction order
+    features_final = features_final.reindex(sorted(features_final.columns), axis=1)
+    return features_final.reset_index(drop=True)
+
+
+class _Naming(NamedTuple):
+    """How the columns of a table are named."""
+
+    prefix: str = ""  # between the channel and the feature, for example "diff_"
+    by_position: bool = False  # whether positions replace the names that a feature returns
+
+    def feature(self, channel, feat):
+        return f"{channel}_{self.prefix}{feat}"
+
+    def values(self, channel, feat, names):
+        if self.by_position:
+            names = range(len(names))
+        return [f"{self.feature(channel, feat)}_{name}" for name in names]
+
+
+def _difference(window):
+    """Differences between consecutive samples of a window."""
+    if len(window) < 2:
+        raise ValueError("The differences of a window need at least 2 samples.")
+    return np.diff(np.asarray(window).astype(float), axis=0)
+
+
+def _extract_table(config, timeseries, fs, *, n_jobs, verbose, features_path, names, stacked, skipped, naming):
+    """Extract the features of one window, or of a list of windows, with the fastest path that applies.
+
+    Parameters
+    ----------
+    config : dict
+        A dictionary containing the settings for feature extraction.
+    timeseries : list, np.ndarray, pd.DataFrame, pd.Series
+        One window, or a list of windows.
+    fs : float or None
+        Sampling frequency of the input signal.
+    n_jobs : int or None
+        The number of worker processes.
+    verbose : int
+        The verbosity mode. 1 shows a progress bar.
+    features_path : str or None
+        Path to a script with custom features.
+    names : list or None
+        Names of each column window.
+    stacked : np.ndarray or None
+        The windows already stacked in one float array, if available.
+    skipped : dict
+        Filled with the features that were not computed.
+    naming : _Naming
+        How the columns are named.
+
+    Returns
+    -------
+    pd.DataFrame
+        The features, one row per window.
+    """
     batched = None
     if isinstance(timeseries, list) and features_path is None and (n_jobs is None or isinstance(n_jobs, int)):
         # Windows of equal length: compute each feature for all windows at once
@@ -458,18 +566,21 @@ def time_series_features_extractor(
             fs,
             header_names=names,
             verbose=verbose,
-            data=_stack_windows(unsplit, len(timeseries), window_size, overlap),
+            data=stacked,
             # Features without a batched version are computed window by window; with
             # n_jobs, the per-window path runs them in parallel instead
             allow_unbatched=n_jobs is None,
             skipped=skipped,
+            naming=naming,
         )
 
     if batched is not None:
         features_final = batched
     # more than one window
     elif isinstance(timeseries, list):
-        extract = partial(_calc_features, config=config, fs=fs, features_path=features_path, header_names=names)
+        extract = partial(
+            _calc_features, config=config, fs=fs, features_path=features_path, header_names=names, naming=naming
+        )
         progress = partial(tqdm, total=len(timeseries), desc="Extracting features", unit="window", disable=verbose != 1)
 
         if n_jobs is None or n_jobs == 1:
@@ -513,13 +624,10 @@ def time_series_features_extractor(
             header_names=names,
             single_window=True,
             skipped=skipped,
+            naming=naming,
         )
 
-    _warn_skipped(skipped)
-
-    # Assuring the same feature extraction order
-    features_final = features_final.reindex(sorted(features_final.columns), axis=1)
-    return features_final.reset_index(drop=True)
+    return features_final
 
 
 def _is_integer_result(value):
@@ -530,7 +638,7 @@ def _is_integer_result(value):
     return isinstance(value, (int, np.integer)) and not isinstance(value, (bool, np.bool_))
 
 
-def _stack_windows(signal, n_windows, window_size, overlap):
+def _stack_windows(signal, n_windows, window_size, overlap, step=None):
     """The windows signal_window_splitter makes from a NumPy or pandas signal, as one array.
 
     Slicing the array directly is much faster than converting each window
@@ -542,7 +650,7 @@ def _stack_windows(signal, n_windows, window_size, overlap):
         array = np.asarray(signal).astype(float)
     except (TypeError, ValueError):
         return None
-    step = int(round(window_size)) if overlap == 0 else int(round(window_size * (1 - overlap)))
+    step = window_step(window_size, overlap, step)
     starts = np.arange(n_windows) * step
     if array.ndim not in (1, 2) or n_windows == 0 or starts[-1] + window_size > len(array):
         return None
@@ -550,7 +658,7 @@ def _stack_windows(signal, n_windows, window_size, overlap):
 
 
 def _extract_windows_batched(
-    config, windows, fs, header_names=None, verbose=1, data=None, allow_unbatched=False, skipped=None
+    config, windows, fs, header_names=None, verbose=1, data=None, allow_unbatched=False, skipped=None, naming=_Naming()
 ):
     """Extract features from equal-length windows, one feature at a time for all windows.
 
@@ -580,6 +688,8 @@ def _extract_windows_batched(
         (otherwise None is returned when there is such a feature).
     skipped : dict or None
         Filled with the features that were not computed.
+    naming : _Naming
+        How the columns are named.
 
     Returns
     -------
@@ -659,13 +769,13 @@ def _extract_windows_batched(
 
             if isinstance(first, tuple):
                 kind, n_values = "tuple", len(first)
-                names = [f"{header_names[ax]}_{feat}_{rr}" for rr in range(n_values)]
+                names = naming.values(header_names[ax], feat, range(n_values))
             elif isinstance(first, dict):
                 kind, n_values = "dict", len(first["values"])
-                names = [f"{header_names[ax]}_{feat}_{name}" for name in first["names"]]
+                names = naming.values(header_names[ax], feat, first["names"])
             else:
                 kind, n_values = "scalar", 1
-                names = [str(header_names[ax]) + "_" + feat]
+                names = [naming.feature(header_names[ax], feat)]
 
             try:
                 if too_short:
@@ -752,7 +862,7 @@ def calc_window_features(
     return features
 
 
-def _calc_window_features(config, window, fs, verbose=1, single_window=False, skipped=None, **kwargs):
+def _calc_window_features(config, window, fs, verbose=1, single_window=False, skipped=None, naming=_Naming(), **kwargs):
     """Same as :func:`calc_window_features`, but adds the features that were not computed to
     ``skipped`` instead of giving a warning."""
     skipped = {} if skipped is None else skipped
@@ -826,19 +936,15 @@ def _calc_window_features(config, window, fs, verbose=1, single_window=False, sk
                     if isinstance(eval_result_ax, tuple):
                         if np.isnan(eval_result_ax[0]) and not isinstance(eval_result_ax, _EmptyTuple):
                             eval_result_ax = np.zeros(len(eval_result_ax))
-                        for rr, value in enumerate(eval_result_ax):
-                            feature_results.append(value)
-                            feature_names.append(f"{header_names[ax]}_{feat}_{rr}")
+                        feature_results += list(eval_result_ax)
+                        feature_names += naming.values(header_names[ax], feat, range(len(eval_result_ax)))
 
                     elif isinstance(eval_result_ax, dict):
-                        names = eval_result_ax["names"]
-                        values = eval_result_ax["values"]
-                        for name, value in zip(names, values, strict=True):
-                            feature_results.append(value)
-                            feature_names.append(f"{header_names[ax]}_{feat}_{name}")
+                        feature_results += list(eval_result_ax["values"])
+                        feature_names += naming.values(header_names[ax], feat, eval_result_ax["names"])
                     else:
                         feature_results += [eval_result_ax]
-                        feature_names += [str(header_names[ax]) + "_" + feat]
+                        feature_names += [naming.feature(header_names[ax], feat)]
                 progress.update()
 
     progress.close()
