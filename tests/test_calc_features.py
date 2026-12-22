@@ -311,6 +311,60 @@ class TestCalcFeatures(unittest.TestCase):
                         batched.to_numpy(dtype=float), per_window.to_numpy(dtype=float), rtol=1e-9, atol=1e-12
                     )
 
+    def test_batched_features_match_on_unusual_signals(self):
+        rng = np.random.default_rng(0)
+        config = get_features_by_domain("all")
+        for length in (8, 33, 200):
+            noise = rng.standard_normal((9, length))
+            t = np.arange(length)
+            signals = {
+                "small": 1e-9 * noise,
+                "large": 1e9 * noise,
+                "offset": noise + 1e6,
+                "integers": np.round(3 * noise),
+                "binary": (noise > 0).astype(float),
+                "constant": np.repeat(noise[:, :1], length, axis=1),
+                "zeros": np.zeros((9, length)),
+                "some constant": np.where(np.arange(9)[:, None] % 2, noise, 3.0),
+                "ramp": t * noise[:, :1],
+                "spike": 100 * np.eye(9, length),
+                "equal ends": np.concatenate([noise[:, :-1], noise[:, :1]], axis=1),
+                "sine": np.sin(2 * np.pi * rng.uniform(0.01, 0.4, (9, 1)) * t),
+            }
+            for name, X in signals.items():
+                with self.subTest(length=length, signal=name), warnings.catch_warnings(), np.errstate(all="ignore"):
+                    warnings.simplefilter("ignore")
+                    batched = time_series_features_extractor(config, list(X), fs=100, verbose=0, n_jobs=None)
+                    with self._per_window():
+                        per_window = time_series_features_extractor(config, list(X), fs=100, verbose=0, n_jobs=None)
+                    self.assertEqual(list(batched.columns), list(per_window.columns))
+                    np.testing.assert_allclose(
+                        batched.to_numpy(float), per_window.to_numpy(float), rtol=1e-6, atol=1e-9
+                    )
+
+    def test_blocks_and_threads_give_the_same_table(self):
+        from tsfel.feature_extraction import calc_features
+
+        X = np.random.default_rng(0).standard_normal((50, 100, 2))
+        X[7, 3, 1] = np.nan
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            expected = time_series_features_extractor(settings6, list(X), fs=100, verbose=0, n_jobs=None)
+            with mock.patch.object(calc_features, "_BLOCK_SAMPLES", 700):  # blocks of 7 windows
+                for jobs in (None, 3):
+                    features = time_series_features_extractor(settings6, list(X), fs=100, verbose=0, n_jobs=jobs)
+                    pd.testing.assert_frame_equal(features, expected, rtol=1e-9)
+
+    def test_representations_do_not_affect_each_other(self):
+        # LPCC needs 12 samples: the signal has them, its differences do not
+        X = list(np.random.default_rng(0).standard_normal((3, 12)))
+        with self.assertWarnsRegex(UserWarning, "LPCC"):
+            features = time_series_features_extractor(
+                settings4, X, fs=100, verbose=0, n_jobs=None, representations=("diff", "raw")
+            )
+        self.assertTrue(features.filter(regex="^0_LPCC").notna().all(axis=None))
+        self.assertTrue(features.filter(like="diff_LPCC").isna().all(axis=None))
+
     def test_missing_values(self):
         # A missing value gives NaN for its own window and channel only, and a warning
         rng = np.random.default_rng(0)

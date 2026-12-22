@@ -12,6 +12,7 @@ Version 0.3.1 (unreleased)
     - ``time_series_features_extractor`` accepts ``stable_names=True`` to name spectrogram and wavelet features by position, so that names do not depend on ``fs``
 
 - Changes
+    - Windows of equal length are extracted together, one feature at a time for all windows, which is 8 to 80 times faster for the default features and many windows. Results match the previous ones within rounding. Windows are processed in blocks, so that memory use does not grow with their number, and ``n_jobs`` sets the number of threads
     - Feature extraction is about twice as fast for single-axis input, which computed every feature twice. Thanks to Madson Dias (`#189 <https://github.com/fraunhoferportugal/tsfel/pull/189>`_)
 
     - Windows with missing or infinite values, and windows too short for a feature, no longer stop the extraction. The features that cannot be computed are NaN, and one warning lists them. Personal features still receive the signal as it is
@@ -19,6 +20,7 @@ Version 0.3.1 (unreleased)
 
 - Bugfixes
     - A script that extracts features in parallel without ``if __name__ == "__main__":`` no longer runs forever. It raises an error that explains the fix
+    - ``hurst_exponent`` returns NaN instead of raising an error for signals with long constant parts, such as a step
     - ``Autocorrelation`` is NaN instead of ``None`` when the function never drops below 1/e, so the feature table no longer turns into objects
     - Passing ``fs`` to ``time_series_features_extractor`` or ``calc_window_features`` no longer overwrites the sampling frequency stored in the config, so later calls without ``fs`` use the config's own value again
     - ``correlated_features`` no longer modifies the input DataFrame, and no longer raises a ``Pandas4Warning`` on pandas 3.1 or newer (`#208 <https://github.com/fraunhoferportugal/tsfel/pull/208>`_, by `Daniel Carradinha <https://github.com/Carradinha>`_)

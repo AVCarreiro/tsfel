@@ -1883,6 +1883,10 @@ def hurst_exponent(signal):
     n_values = np.array(list(lags))[np.isfinite(rs)]
     rs = np.array(rs)[np.isfinite(rs)]
 
+    # Every segment length has a constant segment, for example in a step signal
+    if len(rs) < 2:
+        return np.nan
+
     coeffs = np.polyfit(np.log10(n_values), np.log10(rs), 1)
     h_exp = coeffs[0]
 

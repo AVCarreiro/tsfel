@@ -7,7 +7,7 @@ import os
 import pathlib
 import sys
 import warnings
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from concurrent.futures.process import BrokenProcessPool
 from functools import partial
 from pathlib import Path
@@ -135,6 +135,9 @@ def _evaluate_feature(func, signal, parameters, feat, skipped):
         skipped[feat] = None
         return empty
 
+
+# Number of samples per channel that the batched path processes at once
+_BLOCK_SAMPLES = 2**17
 
 # Key that marks windows with missing or infinite values among the skipped features
 _NON_FINITE = "non-finite values"
@@ -572,6 +575,7 @@ def _extract_table(config, timeseries, fs, *, n_jobs, verbose, features_path, na
             allow_unbatched=n_jobs is None,
             skipped=skipped,
             naming=naming,
+            n_threads=1 if n_jobs is None else mp.cpu_count() if n_jobs == -1 else n_jobs,
         )
 
     if batched is not None:
@@ -658,7 +662,16 @@ def _stack_windows(signal, n_windows, window_size, overlap, step=None):
 
 
 def _extract_windows_batched(
-    config, windows, fs, header_names=None, verbose=1, data=None, allow_unbatched=False, skipped=None, naming=_Naming()
+    config,
+    windows,
+    fs,
+    header_names=None,
+    verbose=1,
+    data=None,
+    allow_unbatched=False,
+    skipped=None,
+    naming=_Naming(),
+    n_threads=1,
 ):
     """Extract features from equal-length windows, one feature at a time for all windows.
 
@@ -690,6 +703,8 @@ def _extract_windows_batched(
         Filled with the features that were not computed.
     naming : _Naming
         How the columns are named.
+    n_threads : int
+        The number of threads.
 
     Returns
     -------
@@ -745,77 +760,99 @@ def _extract_windows_batched(
                         parameters["fs"] = fs
             plan.append((feat, func, batched, parameters))
 
-    n_windows = data.shape[0]
-    columns = {}  # (feature index, axis) -> (names, values)
+    channels = [data] if single_axis else [data[:, :, ax] for ax in range(n_axes)]
+    tasks = [(ax, *feature) for feature in plan for ax in range(n_axes)]
+    too_short = {}  # features that no window allows
+    failures = {}  # features that some windows do not allow
+
+    # The first window gives the names and the number of values of each feature
+    layout = []
     all_integer = True
-
-    # Progress over the windows, as in the per-window path: all windows advance together
-    progress = tqdm(total=n_windows, desc="Extracting features", unit="window", disable=verbose != 1)
-    n_steps = max(len(plan) * n_axes, 1)
-    done = 0
-    for ax in range(n_axes):
-        X = np.ascontiguousarray(data if single_axis else data[:, :, ax])
-        # Windows with missing or infinite values get NaN. Until then, noise stands in for them.
-        incomplete = ~np.isfinite(X).all(axis=1)
-        if incomplete.any():
-            skipped[_NON_FINITE] = None
-            X = X.copy()
-            X[incomplete] = np.random.default_rng(0).standard_normal(X.shape[1])
-        ctx = _BatchContext(X)
-        for idx, (feat, func, batched, parameters) in enumerate(plan):
-            first = _evaluate_feature(func, X[0], parameters, feat, skipped)
-            too_short = feat in skipped
-            all_integer = all_integer and _is_integer_result(first)
-
-            if isinstance(first, tuple):
-                kind, n_values = "tuple", len(first)
-                names = naming.values(header_names[ax], feat, range(n_values))
-            elif isinstance(first, dict):
-                kind, n_values = "dict", len(first["values"])
-                names = naming.values(header_names[ax], feat, first["names"])
-            else:
-                kind, n_values = "scalar", 1
-                names = [naming.feature(header_names[ax], feat)]
-
-            try:
-                if too_short:
-                    raise _NotBatched
-                values, fallback = batched(X, ctx, **parameters)
-                values = np.asarray(values, dtype=float).reshape(n_windows, -1)
-                if values.shape[1] != n_values:
-                    raise _NotBatched
-            except _NotBatched:
-                values = np.full((n_windows, n_values), np.nan)
-                fallback = np.full(n_windows, not too_short)
-            if fallback is None:
-                fallback = np.zeros(n_windows, dtype=bool)
-            fallback[0] = True
-
-            for i in np.flatnonzero(fallback):
-                result = first if i == 0 else _evaluate_feature(func, X[i], parameters, feat, skipped)
-                if kind == "dict":
-                    result = result["values"]
-                values[i] = np.asarray(result, dtype=float).reshape(-1)
-
-            if kind == "tuple" and not too_short:
-                values[np.isnan(values[:, 0])] = 0
-            values[incomplete] = np.nan
-            columns[(idx, ax)] = (names, values)
-            done += 1
-            progress.update(n_windows * done // n_steps - progress.n)
-    progress.close()
-
+    for ax, feat, func, _, parameters in tasks:
+        signal = channels[ax][0]
+        if not np.isfinite(signal).all():
+            signal = np.random.default_rng(0).standard_normal(len(signal))
+        first = _evaluate_feature(func, signal, parameters, feat, too_short)
+        all_integer = all_integer and _is_integer_result(first)
+        if isinstance(first, tuple):
+            layout.append((tuple, naming.values(header_names[ax], feat, range(len(first)))))
+        elif isinstance(first, dict):
+            layout.append((dict, naming.values(header_names[ax], feat, first["names"])))
+        else:
+            layout.append((None, [naming.feature(header_names[ax], feat)]))
     if all_integer:
         return None
 
-    names = []
-    blocks = []
-    for idx in range(len(plan)):
-        for ax in range(n_axes):
-            block_names, block_values = columns[(idx, ax)]
-            names += block_names
-            blocks.append(block_values)
-    return pd.DataFrame(np.concatenate(blocks, axis=1) if blocks else np.empty((n_windows, 0)), columns=names)
+    names = [name for _, feature_names in layout for name in feature_names]
+    offsets = np.cumsum([0] + [len(feature_names) for _, feature_names in layout])
+    n_windows = len(data)
+    table = np.empty((n_windows, len(names)))
+    incomplete = ~np.isfinite(data).all(axis=1).reshape(n_windows, n_axes)
+
+    def extract(rows):
+        """Fill the rows of the table for some of the windows."""
+        for ax, channel in enumerate(channels):
+            X = np.ascontiguousarray(channel[rows])
+            if incomplete[rows, ax].any():
+                # Noise stands in for the windows that get NaN in the end
+                X = np.where(incomplete[rows, ax, None], np.random.default_rng(0).standard_normal(X.shape[1]), X)
+            extract_channel(rows, ax, _BatchContext(X))
+        return rows.stop - rows.start
+
+    def extract_channel(rows, ax, context):
+        X = context.X
+        for (task_ax, feat, func, batched, parameters), (kind, feature_names), start in zip(
+            tasks, layout, offsets, strict=False
+        ):
+            if task_ax != ax:
+                continue
+            columns = slice(start, start + len(feature_names))
+            if feat in too_short:
+                table[rows, columns] = np.nan
+                continue
+            try:
+                values, fallback = batched(X, context, **parameters)
+                values = np.asarray(values, dtype=float).reshape(len(X), -1)
+                if values.shape[1] != len(feature_names):
+                    raise _NotBatched
+            except _NotBatched:
+                values = np.empty((len(X), len(feature_names)))
+                fallback = np.ones(len(X), dtype=bool)
+
+            empty = incomplete[rows, ax].copy()
+            for i in np.flatnonzero(fallback) if fallback is not None else ():
+                failed = {}
+                result = _evaluate_feature(func, X[i], parameters, feat, failed)
+                empty[i] |= bool(failed)
+                failures.update(failed)
+                if kind is dict:
+                    result = result["values"]
+                values[i] = np.asarray(result, dtype=float).reshape(-1)
+
+            if kind is tuple:
+                values[np.isnan(values[:, 0])] = 0
+            values[empty] = np.nan
+            table[rows, columns] = values
+
+    # Blocks that fit in the processor's cache are faster than all windows at once, and keep the
+    # memory use independent of the number of windows
+    block = max(1, _BLOCK_SAMPLES // shape[0])
+    blocks = [slice(i, min(i + block, n_windows)) for i in range(0, n_windows, block)]
+    with tqdm(total=n_windows, desc="Extracting features", unit="window", disable=verbose != 1) as progress:
+        if n_threads == 1 or len(blocks) == 1:
+            for rows in blocks:
+                progress.update(extract(rows))
+        else:
+            # NumPy releases the interpreter lock in most array operations, so threads work in parallel
+            with ThreadPoolExecutor(min(n_threads, len(blocks))) as pool:
+                for done in pool.map(extract, blocks):
+                    progress.update(done)
+
+    skipped.update(too_short)
+    skipped.update(failures)
+    if incomplete.any():
+        skipped[_NON_FINITE] = None
+    return pd.DataFrame(table, columns=names)
 
 
 def calc_window_features(

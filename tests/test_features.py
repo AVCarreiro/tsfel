@@ -1735,6 +1735,8 @@ class TestFeatures(unittest.TestCase):
         np.testing.assert_almost_equal(hurst_exponent(whiteNoise), 0.5705064906877406)
         np.testing.assert_almost_equal(hurst_exponent(pinkNoise), 0.9225990076703923)
         np.testing.assert_almost_equal(hurst_exponent(brownNoise), 0.9996474734595799)
+        # Most segments of a step signal are constant, so there is no rescaled range to fit
+        self.assertTrue(np.isnan(hurst_exponent(np.repeat([0.0, 1.0], 150))))
 
     def test_higuchi_fractal_dimension(self):
         np.testing.assert_almost_equal(
