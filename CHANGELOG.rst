@@ -7,6 +7,7 @@ Version 0.3.1 (unreleased)
 - New features
     - ``TSFELTransformer`` extracts features in scikit-learn pipelines. Every transform returns the features learned by ``fit``
     - ``DropCorrelated`` and ``SelectRelevant`` select features in scikit-learn pipelines. ``DropCorrelated`` replaces the class announced for ``correlated_features``, and ``SelectRelevant`` keeps the features related to the target
+    - ``feature_catalog`` describes each feature: its unit, whether it ignores the scale and the offset of the signal, and the shortest window it needs
     - ``time_series_features_extractor`` accepts ``representations=("raw", "diff")`` to also extract the features of the signal's differences
     - ``time_series_features_extractor`` and ``signal_window_splitter`` accept ``step``, the number of samples between windows, as an alternative to ``overlap`` (`#171 <https://github.com/fraunhoferportugal/tsfel/issues/171>`_)
     - ``time_series_features_extractor`` accepts ``stable_names=True`` to name spectrogram and wavelet features by position, so that names do not depend on ``fs``
@@ -26,7 +27,11 @@ Version 0.3.1 (unreleased)
     - ``correlated_features`` no longer modifies the input DataFrame, and no longer raises a ``Pandas4Warning`` on pandas 3.1 or newer (`#208 <https://github.com/fraunhoferportugal/tsfel/pull/208>`_, by `Daniel Carradinha <https://github.com/Carradinha>`_)
 
 - Documentation
+    - Added pages on scikit-learn pipelines, the feature catalogue and moving from tsfresh
     - Added a two-page cheat sheet (``docs/cheatsheet``), linked from the README and the Get Started page
+
+- Development
+    - Added ``benchmarks/run.py``, which compares TSFEL with other feature sets on accuracy and speed
 
 Version 0.3.0
 =============

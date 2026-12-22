@@ -18,6 +18,9 @@
 import datetime
 import importlib.metadata
 import os
+from pathlib import Path
+
+import tsfel
 
 if os.environ.get("READTHEDOCS", None) == "True":
     import inspect
@@ -34,6 +37,15 @@ if os.environ.get("READTHEDOCS", None) == "True":
     cmd_line_template = "sphinx-apidoc -f -o {outputdir} {moduledir}"
     cmd_line = cmd_line_template.format(outputdir=output_dir, moduledir=module_dir)
     main(cmd_line.split(" ")[1:])
+
+# Write the table of the feature catalogue page
+catalog = tsfel.feature_catalog().drop(columns=["function", "parameters", "description"])
+catalog["unit"] = catalog["unit"].fillna("other")
+catalog = catalog.replace({True: "yes", False: "no"})
+catalog.columns = ["Domain", "Default", "Values", "Unit", "Ignores scale", "Ignores offset", "Shortest window"]
+generated = Path(__file__).parent / "descriptions" / "_generated"
+generated.mkdir(exist_ok=True)
+catalog.to_csv(generated / "feature_catalog.csv", index_label="Feature")
 
 # -- General configuration ------------------------------------------------
 

@@ -1,6 +1,7 @@
 import json
 
 import numpy as np
+import pandas as pd
 
 import tsfel
 from tsfel.feature_extraction.features_utils import safe_eval_string
@@ -130,6 +131,68 @@ def get_features_by_tag(tag=None, json_path=None):
                     continue
         # To remove empty dicts
         return {d: features_tag[d] for d in list(features_tag.keys()) if bool(features_tag[d])}
+
+
+def feature_catalog(domain="all"):
+    """Describe the features of TSFEL and how they react to changes of the signal.
+
+    Use it to choose features. For example, features that do not depend on the offset suit sensors
+    that drift, and features without a unit can be compared between sensors with other units.
+
+    Parameters
+    ----------
+    domain : str, list of str, or None, default="all"
+        The domains to include, as in :func:`get_features_by_domain`.
+
+    Returns
+    -------
+    pd.DataFrame
+        One row per feature, indexed by its name, with the columns:
+
+        - ``domain``, ``function`` and ``description``.
+        - ``parameters``: The default parameters.
+        - ``default``: Whether ``get_features_by_domain()`` includes the feature.
+        - ``n_values``: The number of values that the feature returns with the default parameters, for long enough windows.
+        - ``unit``: The unit of the values, where ``signal`` is the unit of the signal and the sampling frequency
+          is in Hz. It is ``"1"`` for features without a unit, and missing for features that do not follow a power
+          of the signal or of the sampling frequency. Time counted in samples has no unit.
+        - ``scale_invariant``: Whether the feature stays the same when the signal is multiplied by a positive number.
+        - ``offset_invariant``: Whether the feature stays the same when a constant is added to the signal.
+        - ``min_samples``: The shortest window for which the feature can be computed with the default parameters.
+    """
+    config = get_features_by_domain(domain)
+    defaults = get_features_by_domain()
+    properties = load_json(tsfel.__path__[0] + "/feature_extraction/feature_properties.json")
+    rows = {}
+    for name_domain, features in config.items():
+        for feature, settings in features.items():
+            function = settings["function"].removeprefix("tsfel.")
+            known = properties[function]
+            rows[feature] = {
+                "domain": name_domain,
+                "function": function,
+                "description": settings["description"],
+                "parameters": settings["parameters"] or {},
+                "default": defaults[name_domain][feature]["use"] == "yes",
+                "n_values": known["n_values"],
+                "unit": _unit(known["signal_exponent"], known["fs_exponent"]),
+                "scale_invariant": known["signal_exponent"] == 0,
+                "offset_invariant": known["offset_invariant"],
+                "min_samples": known["min_samples"],
+            }
+    return pd.DataFrame.from_dict(rows, orient="index")
+
+
+def _unit(signal_exponent, fs_exponent):
+    """Write the unit of a feature that is proportional to powers of the signal and of the sampling frequency."""
+    if signal_exponent is None or fs_exponent is None:
+        return None
+    parts = []
+    if signal_exponent:
+        parts.append("signal" if signal_exponent == 1 else f"signal^{signal_exponent}")
+    if fs_exponent:
+        parts.append({1: "Hz", -1: "s"}[fs_exponent])
+    return " * ".join(parts) or "1"
 
 
 def get_number_features(dict_features):

@@ -58,6 +58,8 @@ Contents
 
    Get Started <descriptions/get_started>
    Feature List <descriptions/feature_list>
+   Feature Catalogue <descriptions/feature_catalog>
+   Moving from tsfresh <descriptions/from_tsfresh>
    Personalised Features <descriptions/personal>
    Frequently Asked Questions <descriptions/faq>
    Module Reference <descriptions/modules>
