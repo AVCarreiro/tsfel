@@ -692,7 +692,8 @@ def calc_window_features(
                 parameters_total = {}
 
                 if config[_type][feat]["parameters"] != "":
-                    parameters_total = config[_type][feat]["parameters"]
+                    # Copy, so that setting fs below does not change the caller's config
+                    parameters_total = dict(config[_type][feat]["parameters"])
 
                     # Check assert fs parameter:
                     if "fs" in parameters_total:

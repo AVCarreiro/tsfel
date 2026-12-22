@@ -202,6 +202,21 @@ class TestCalcFeatures(unittest.TestCase):
             (1, 160),
         )
 
+    def test_fs_does_not_change_config(self):
+        # Passing fs used to overwrite the fs stored in the config, so later calls without fs reused it
+        config = get_features_by_domain("spectral")
+        stored_fs = {
+            name: feat["parameters"]["fs"] for name, feat in config["spectral"].items() if "fs" in feat["parameters"]
+        }
+        self.assertTrue(stored_fs)
+
+        time_series_features_extractor(config, data_new.values[:, 0], fs=1, verbose=0)
+
+        self.assertEqual(
+            {name: feat["parameters"]["fs"] for name, feat in config["spectral"].items() if "fs" in feat["parameters"]},
+            stored_fs,
+        )
+
     def test_features_are_evaluated_once_per_axis(self):
         # Univariate input used to evaluate every feature twice.
         calls = []
