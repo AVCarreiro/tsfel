@@ -257,8 +257,11 @@ class DropCorrelated(_AllowsMissingValues, SelectorMixin, BaseEstimator):
             The fitted transformer.
         """
         X = validate_data(self, X, dtype=float, ensure_all_finite="allow-nan")
-        correlation = pd.DataFrame(X).corr(method=self.method).abs().to_numpy()
-        self.support_ = ~(np.triu(correlation, k=1) > self.threshold).any(axis=0)
+        if self.method == "pearson" and not np.isnan(X).any():
+            self.support_ = ~_correlated_with_earlier(X, self.threshold)
+        else:
+            correlation = pd.DataFrame(X).corr(method=self.method).abs().to_numpy()
+            self.support_ = ~(np.triu(correlation, k=1) > self.threshold).any(axis=0)
         return self
 
     def _get_support_mask(self):
@@ -355,6 +358,27 @@ class SelectRelevant(_AllowsMissingValues, SelectorMixin, BaseEstimator):
 
     def _more_tags(self):  # scikit-learn < 1.6
         return {"allow_nan": True, "requires_y": True}
+
+
+def _correlated_with_earlier(X, threshold, block=1000):
+    """Whether the Pearson correlation of each column of X with an earlier column exceeds the threshold.
+
+    It works in blocks of columns, because the full matrix of the features of many channels does not fit in memory.
+    """
+    lowest, highest = X.min(axis=0), X.max(axis=0)
+    varies = np.flatnonzero(highest > lowest)  # the correlation with a constant is not defined
+    correlated = np.zeros(X.shape[1], dtype=bool)
+    # The scale keeps the squares of very large and very small values within range
+    Z = X[:, varies] / np.maximum(np.abs(lowest), np.abs(highest))[varies]
+    Z -= Z.mean(axis=0)
+    norm = np.sqrt((Z**2).sum(axis=0))
+    Z = np.divide(Z, norm, out=np.zeros_like(Z), where=norm > 0)
+    for start in range(0, len(varies), block):
+        stop = start + block
+        above = np.abs(Z[:, :stop].T @ Z[:, start:stop]) > threshold
+        # Only pairs with an earlier column count
+        correlated[varies[start:stop]] = np.triu(above, k=1 - start).any(axis=0)
+    return correlated
 
 
 def _kruskal(X, y):

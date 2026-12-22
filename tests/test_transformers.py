@@ -95,6 +95,20 @@ def test_drop_correlated_uses_the_training_data(rng):
     assert list(selector.transform(test).columns) == ["a", "b"]
 
 
+def test_drop_correlated_matches_the_full_matrix(rng):
+    X = rng.standard_normal((50, 2500))
+    X[:, 1500:] = X[:, rng.integers(0, 1500, 1000)] * rng.choice([-1e200, 1e-200], 1000)
+    X[:, 1500:2000] *= 1 + 0.3 * rng.standard_normal((50, 500))  # some of these stay above the threshold
+    X[:, [3, 2000]] = 0.1  # constant
+    varies = np.delete(np.arange(2500), [3, 2000])
+    correlation = np.abs(np.corrcoef(X[:, varies] / np.abs(X[:, varies]).max(axis=0), rowvar=False))
+    expected = np.ones(2500, dtype=bool)
+    expected[varies] = ~(np.triu(correlation, k=1) > 0.95).any(axis=0)
+    support = DropCorrelated().fit(X).support_
+    assert 1500 < support.sum() < 2000
+    np.testing.assert_array_equal(support, expected)
+
+
 @pytest.mark.parametrize("ties", [False, True])
 def test_select_relevant_p_values(rng, ties):
     X = rng.standard_normal((40, 3))

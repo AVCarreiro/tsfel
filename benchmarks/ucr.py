@@ -1,4 +1,4 @@
-"""Compare TSFEL with other feature sets on the UCR archive. See README.md.
+"""Compare TSFEL with other feature sets on the UCR and UEA archives and on human activities. See README.md.
 
 Results are written per dataset, so that an interrupted run continues where it stopped.
 """
@@ -15,6 +15,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import urllib.request
 import warnings
 from pathlib import Path
 
@@ -24,6 +25,7 @@ from joblib import Parallel, delayed, effective_n_jobs
 from run import catch24, tsfel_default, tsfel_diff, tsfresh_efficient, tsfresh_table
 from sklearn.ensemble import ExtraTreesClassifier
 from sklearn.linear_model import RidgeClassifierCV
+from sklearn.metrics import accuracy_score, f1_score
 from sklearn.model_selection import StratifiedShuffleSplit
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
@@ -49,12 +51,12 @@ def tsfel_released(X, python):
     """The features of the TSFEL that another Python has installed."""
     with tempfile.TemporaryDirectory() as folder:
         source, target = f"{folder}/X.npy", f"{folder}/features.npy"
-        np.save(source, X[:, 0])
+        np.save(source, X[:, 0] if X.shape[1] == 1 else X.transpose(0, 2, 1))
         subprocess.run([python, "-c", RELEASED, source, target], check=True)
         return np.load(target)
 
 
-# Name: (function, package it needs, windows per block)
+# Name: (function, package it needs, channels of windows per block)
 FEATURE_SETS = {
     "TSFEL": (tsfel_default, "tsfel", 500),
     "TSFEL raw+diff": (tsfel_diff, "tsfel", 500),
@@ -69,6 +71,15 @@ MODELS = {
     "trees, no tie features": ("trees", False, True),
     "ridge": ("ridge", False, False),
 }
+# Multichannel datasets of equal length for which tsfresh takes less than two hours on one core. This leaves out
+# DuckDuckGeese (1,345 channels), PEMS-SF (963 channels) and FaceDetection (9,414 windows of 144 channels).
+UEA = """ArticularyWordRecognition AtrialFibrillation BasicMotions Cricket ERing EigenWorms Epilepsy EthanolConcentration
+FingerMovements HandMovementDirection Handwriting Heartbeat LSST Libras MotorImagery NATOPS PenDigits PhonemeSpectra
+RacketSports SelfRegulationSCP1 SelfRegulationSCP2 StandWalkJump UWaveGestureLibrary""".split()
+# Human activities from the MONSTER collection, split into five folds by person. UCIActivity is UCI HAR.
+HAR = ["UCIActivity", "WISDM", "WISDM2", "USCActivity"]
+HAR_WINDOWS = 12000  # larger datasets are sampled down to this size, because neighbouring windows are alike
+
 # Features that count exactly equal samples. They can tell classes apart by how the values were rounded: the entropy of
 # one class of FordA is exactly 1, because only the other class has repeated values.
 TIES = ("duplicate", "reoccurring", "ratio_value_number", "value_count")
@@ -88,7 +99,7 @@ def tie_columns(name, X):
 
 def timed(extract, block, *arguments):
     warnings.filterwarnings("ignore")
-    extract(block[:2], *arguments)  # imports and compilation do not count
+    extract(block[:2, :1], *arguments)  # imports and compilation do not count
     start = time.perf_counter()
     features = extract(block, *arguments)
     return features, time.perf_counter() - start
@@ -96,6 +107,7 @@ def timed(extract, block, *arguments):
 
 def extract_all(extract, X, size, n_jobs, *arguments):
     """The features of all windows, and the seconds that they would take on one core."""
+    size = max(1, size // X.shape[1])
     blocks = [X[i : i + size] for i in range(0, len(X), size)]
     results = Parallel(n_jobs)(delayed(timed)(extract, block, *arguments) for block in blocks)
     return np.vstack([features for features, _ in results]), sum(seconds for _, seconds in results)
@@ -105,8 +117,14 @@ def minirocket(X, train, test, seed):
     from aeon.transformations.collection.convolution_based import MiniRocket
 
     X = (X - X.mean(axis=-1, keepdims=True)) / (X.std(axis=-1, keepdims=True) + 1e-8)
+    X = np.pad(X, ((0, 0), (0, 0), (0, max(0, 9 - X.shape[-1]))))  # the shortest series that it accepts
     transform = MiniRocket(random_state=seed, n_jobs=1).fit(X[train])
     return transform.transform(X[train]), transform.transform(X[test])
+
+
+def scores(model, X, y):
+    predicted = model.predict(X)
+    return accuracy_score(y, predicted), f1_score(y, predicted, average="macro")
 
 
 def score(features, ties, y, train, test, seed, model):
@@ -121,13 +139,13 @@ def score(features, ties, y, train, test, seed, model):
         steps.append(ExtraTreesClassifier(300, random_state=seed))
     else:
         steps += [StandardScaler(), RidgeClassifierCV(np.logspace(-3, 3, 10))]
-    return make_pipeline(*steps).fit(features[train], y[train]).score(features[test], y[test])
+    return scores(make_pipeline(*steps).fit(features[train], y[train]), features[test], y[test])
 
 
 def score_minirocket(X, y, train, test, seed):
     a, b = minirocket(X, train, test, seed)
     model = make_pipeline(StandardScaler(), RidgeClassifierCV(np.logspace(-3, 3, 10)))
-    return model.fit(a, y[train]).score(b, y[test])
+    return scores(model.fit(a, y[train]), b, y[test])
 
 
 def load(dataset, folder):
@@ -147,6 +165,26 @@ def resamples(y, n_train, n_splits):
         yield from StratifiedShuffleSplit(n_splits - 1, train_size=n_train, random_state=0).split(y, y)
 
 
+def load_activities(dataset, folder):
+    """The windows, the classes, and one train and test split per fold of people."""
+    folder = Path(folder or Path.home() / ".cache" / "tsfel-benchmark") / dataset
+    folder.mkdir(parents=True, exist_ok=True)
+    names = [f"{dataset}_X.npy", f"{dataset}_y.npy", *(f"test_indices_fold_{i}.txt" for i in range(5))]
+    for name in names:
+        if not (folder / name).exists():
+            url = f"https://huggingface.co/datasets/monster-monash/{dataset}/resolve/main/{name}"
+            urllib.request.urlretrieve(url, folder / f"{name}.tmp")
+            (folder / f"{name}.tmp").replace(folder / name)
+    X, y = np.load(folder / names[0], mmap_mode="r"), np.load(folder / names[1])
+    fold = np.empty(len(y), dtype=int)
+    for i, name in enumerate(names[2:]):
+        fold[np.loadtxt(folder / name, dtype=int)] = i
+    if len(y) > HAR_WINDOWS:
+        chosen = np.sort(np.random.default_rng(0).choice(len(y), HAR_WINDOWS, replace=False))
+        X, y, fold = X[chosen], y[chosen], fold[chosen]
+    return np.array(X, dtype=float), y, [(np.flatnonzero(fold != i), np.flatnonzero(fold == i)) for i in range(5)]
+
+
 def speed(sets, python):
     """Milliseconds per window of random walks on one core, the best of three runs."""
     results = {}
@@ -161,7 +199,8 @@ def speed(sets, python):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--datasets", nargs="+", help="names in the archive (default: the 112 of equal length)")
+    parser.add_argument("--archive", choices=["ucr", "uea", "har"], default="ucr", help="which datasets (default: ucr)")
+    parser.add_argument("--datasets", nargs="+", help="names in the archive (default: all that the README describes)")
     parser.add_argument("--sets", nargs="+", help="feature sets to run (default: all that are installed)")
     parser.add_argument("--splits", type=int, default=10, help="splits per dataset, the archive's own included")
     parser.add_argument("--jobs", type=int, default=-1, help="processes")
@@ -182,6 +221,8 @@ def main():
     names = arguments.sets or [*sets, "MiniRocket"]
     if arguments.datasets:
         datasets = arguments.datasets
+    elif arguments.archive != "ucr":
+        datasets = UEA if arguments.archive == "uea" else HAR
     else:
         from aeon.datasets.tsc_datasets import univariate_equal_length
 
@@ -193,18 +234,22 @@ def main():
         missing = [name for name in names if not paths[name].exists()]
         if not missing:
             continue
-        X, y, n_train = load(dataset, arguments.data)
-        splits = list(enumerate(resamples(y, n_train, arguments.splits)))
+        if arguments.archive == "har":
+            X, y, folds = load_activities(dataset, arguments.data)
+            splits = list(enumerate(folds))
+        else:
+            X, y, n_train = load(dataset, arguments.data)
+            splits = list(enumerate(resamples(y, n_train, arguments.splits)))
         for name in missing:
             if name == "MiniRocket":
                 seconds, n_features = np.nan, 9996
                 # It needs several GB for each split of the largest datasets, so those run one at a time on all cores
                 n_jobs = max(1, min(effective_n_jobs(arguments.jobs), 20000 // len(X)))
                 with threadpool_limits(effective_n_jobs(arguments.jobs) if n_jobs == 1 else 1):
-                    scores = Parallel(n_jobs)(
+                    results = Parallel(n_jobs)(
                         delayed(score_minirocket)(X, y, train, test, i) for i, (train, test) in splits
                     )
-                rows = [("ridge", i, s) for (i, _), s in zip(splits, scores, strict=True)]
+                rows = [("ridge", i, *s) for (i, _), s in zip(splits, results, strict=True)]
             else:
                 extract, _, size = sets[name]
                 extra = [arguments.released_python] if extract is tsfel_released else []
@@ -214,17 +259,19 @@ def main():
                     arguments.features.mkdir(parents=True, exist_ok=True)
                     np.save(arguments.features / f"{paths[name].stem}.npy", features)
                 tasks = [(model, i, train, test) for model in MODELS for i, (train, test) in splits]
-                scores = Parallel(arguments.jobs)(
+                results = Parallel(arguments.jobs)(
                     delayed(score)(features, ties, y, train, test, i, model) for model, i, train, test in tasks
                 )
-                rows = [(model, i, s) for (model, i, _, _), s in zip(tasks, scores, strict=True)]
-            table = pd.DataFrame(rows, columns=["model", "split", "accuracy"])
-            table = table.assign(dataset=dataset, features=name, windows=len(X), length=X.shape[-1])
+                rows = [(model, i, *s) for (model, i, _, _), s in zip(tasks, results, strict=True)]
+            table = pd.DataFrame(rows, columns=["model", "split", "accuracy", "macro_f1"])
+            table = table.assign(
+                dataset=dataset, features=name, windows=len(X), channels=X.shape[1], length=X.shape[-1]
+            )
             table = table.assign(n_features=n_features, ms_per_window=1000 * seconds / len(X))
             temporary = paths[name].with_suffix(".tmp")
             table.to_csv(temporary, index=False)
             temporary.replace(paths[name])
-            print(f"{dataset}, {name}: {table[table.split > 0].groupby('model').accuracy.mean().round(3).to_dict()}")
+            print(f"{dataset}, {name}: {table.groupby('model').accuracy.mean().round(3).to_dict()}")
             sys.stdout.flush()
 
 
