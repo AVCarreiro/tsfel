@@ -2,7 +2,9 @@ import contextlib
 import glob
 import io
 import os
+import subprocess
 import sys
+import tempfile
 import types
 import unittest
 from pathlib import Path
@@ -241,6 +243,34 @@ class TestCalcFeatures(unittest.TestCase):
             pre_process=pre_process,
             output_directory=output_directory,
         )
+
+    def test_script_without_main_guard(self):
+        # Worker processes import the script again. This used to restart them forever.
+        script = """
+import numpy as np
+import tsfel
+
+{guard}
+    config = tsfel.get_features_by_domain("temporal")
+    features = tsfel.time_series_features_extractor(config, list(np.random.rand(4, 200)), fs=100, verbose=0, n_jobs=2)
+    print(features.shape)
+"""
+        for guard, returncode, output in [
+            ("if True:", 1, "In a script, call TSFEL inside `if __name__ == '__main__':`"),
+            ("if __name__ == '__main__':", 0, "(4, 14)"),
+        ]:
+            with self.subTest(guard=guard), tempfile.TemporaryDirectory() as folder:
+                path = Path(folder) / "script.py"
+                path.write_text(script.format(guard=guard))
+                # The timeout fails the test if the script hangs
+                run = subprocess.run([sys.executable, path], capture_output=True, text=True, timeout=120)
+                self.assertEqual(run.returncode, returncode, run.stderr)
+                self.assertIn(output, run.stdout + run.stderr)
+
+    def test_errors_in_worker_processes_are_raised(self):
+        config = {"statistical": {"Mean": {"function": "tsfel.calc_mean", "parameters": {"wrong": 1}, "use": "yes"}}}
+        with self.assertRaisesRegex(TypeError, "wrong"):
+            time_series_features_extractor(config, windows, fs=resample_rate, verbose=0, n_jobs=2)
 
     def test_in_notebook(self):
         self.assertFalse(_in_notebook())
