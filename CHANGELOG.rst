@@ -7,8 +7,10 @@ Version 0.3.1 (unreleased)
 - Changes
     - Feature extraction is about twice as fast for single-axis input, which computed every feature twice. Thanks to Madson Dias (`#189 <https://github.com/fraunhoferportugal/tsfel/pull/189>`_)
     - Windows with missing or infinite values no longer stop the extraction. Their features are NaN for the affected channels, with one warning. Before, some features raised an error and others returned a misleading number. Personal features still receive the signal as it is
+    - Windows too short for a feature no longer stop the extraction. That feature is NaN, and one warning lists the affected features
 
 - Bugfixes
+    - ``Autocorrelation`` is NaN instead of ``None`` when the function never drops below 1/e, which happens in very short windows, so the feature table stays numeric
     - ``correlated_features`` no longer modifies the input DataFrame, and no longer raises a ``Pandas4Warning`` on pandas 3.1 or newer (`#208 <https://github.com/fraunhoferportugal/tsfel/pull/208>`_, by `Daniel Carradinha <https://github.com/Carradinha>`_)
 
 - Documentation

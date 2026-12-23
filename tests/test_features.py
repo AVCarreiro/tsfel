@@ -666,6 +666,8 @@ class TestFeatures(unittest.TestCase):
         np.testing.assert_almost_equal(autocorr(wave), 40)
         np.testing.assert_almost_equal(autocorr(offsetWave), 40)
         np.testing.assert_almost_equal(autocorr(noiseWave), 39)
+        # Too short to drop below 1/e
+        np.testing.assert_equal(autocorr(np.array([1.0, 2.0])), np.nan)
 
     def test_auc(self):
         np.testing.assert_almost_equal(auc(const0, Fs), 0.0)

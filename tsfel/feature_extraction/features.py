@@ -33,8 +33,8 @@ def autocorr(signal):
 
     Returns
     -------
-    int
-        The first time lag at which the ACF drops below 1/e (= 0.3679).
+    int or float
+        The first time lag at which the ACF drops below 1/e (= 0.3679), or NaN if it never does.
     """
     n = len(signal)
     threshold = 0.36787944117144233  # 1 / np.exp(1)
@@ -46,7 +46,7 @@ def autocorr(signal):
 
     a = acf(signal, adjusted=True, fft=n > 450, nlags=(int(n / 3)))[1:]
     indices = np.where(a < threshold)[0]
-    first1e_acf = indices[0] + 1 if indices.size > 0 else None
+    first1e_acf = indices[0] + 1 if indices.size > 0 else np.nan
 
     return first1e_acf
 

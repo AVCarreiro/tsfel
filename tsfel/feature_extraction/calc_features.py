@@ -37,12 +37,25 @@ def _in_notebook():
 
 # Why a feature was not computed
 _MISSING_VALUES = "missing values"
+_TOO_SHORT = "too short"
+
+# Window lengths tried to find out which values a feature returns when the window is too short for it
+_LONGER_LENGTHS = (16, 64, 256, 1024)
+
+
+def _run_on_noise(func, parameters, n_samples):
+    """Return the result of a feature for ``n_samples`` of noise, without giving warnings."""
+    noise = np.random.default_rng(0).standard_normal(n_samples)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        return func(noise, **parameters)
 
 
 def _empty_result(func, parameters, n_samples):
     """Return the result of a feature with every value replaced by NaN.
 
-    The number of values and their names come from running the feature on noise.
+    The number of values and their names come from running the feature on noise, of the same length
+    as the window if the feature supports it, or else of the first longer length that it supports.
 
     Parameters
     ----------
@@ -55,13 +68,17 @@ def _empty_result(func, parameters, n_samples):
 
     Returns
     -------
-    float, tuple or dict
-        NaN in the shape of the feature's result.
+    float, tuple, dict or None
+        NaN in the shape of the feature's result, or None if the feature raises for every length.
     """
-    noise = np.random.default_rng(0).standard_normal(n_samples)
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore")
-        result = func(noise, **parameters)
+    for length in (n_samples, *(n for n in _LONGER_LENGTHS if n > n_samples)):
+        try:
+            result = _run_on_noise(func, parameters, length)
+            break
+        except Exception:
+            continue
+    else:
+        return None
 
     if isinstance(result, tuple):
         return (np.nan,) * len(result)
@@ -70,11 +87,22 @@ def _empty_result(func, parameters, n_samples):
     return np.nan
 
 
-def _evaluate_feature(func, signal, parameters, feat, skipped):
-    """Compute a feature, or return NaN if the signal has missing or infinite values.
+def _is_too_short(func, parameters, n_samples):
+    """Whether a feature that raised cannot be computed for any window of this length."""
+    try:
+        _run_on_noise(func, parameters, n_samples)
+    except Exception:
+        return True
+    return False
 
-    With such values, some features raise an error and others return a misleading number.
-    Personal features receive the signal as it is, because they may handle these values themselves.
+
+def _evaluate_feature(func, signal, parameters, feat, skipped):
+    """Compute a feature, or return NaN if the signal does not allow it.
+
+    That is the case for signals with missing or infinite values, for which some features raise an
+    error and others return a misleading number, and for signals too short for the feature.
+    Personal features receive the signal as it is, because they may handle these cases themselves.
+    Other errors, such as a wrong parameter, are raised as usual.
 
     Parameters
     ----------
@@ -97,10 +125,22 @@ def _evaluate_feature(func, signal, parameters, feat, skipped):
     is_builtin = getattr(func, "__module__", None) == tsfel_features.__name__
 
     if is_builtin and not np.isfinite(signal).all():
-        skipped.setdefault(_MISSING_VALUES, set()).add(feat)
-        return _empty_result(func, parameters, len(signal))
+        empty = _empty_result(func, parameters, len(signal))
+        if empty is not None:
+            skipped.setdefault(_MISSING_VALUES, set()).add(feat)
+            return empty
 
-    result = func(signal, **parameters)
+    try:
+        result = func(signal, **parameters)
+    except Exception:
+        if not is_builtin or not _is_too_short(func, parameters, len(signal)):
+            raise
+        empty = _empty_result(func, parameters, len(signal))
+        if empty is None:
+            raise
+        skipped.setdefault(_TOO_SHORT, set()).add(feat)
+        return empty
+
     if isinstance(result, tuple) and np.isnan(result[0]):
         return (0.0,) * len(result)
     return result
@@ -118,6 +158,11 @@ def _warn_skipped(skipped):
         warnings.warn(
             "Some windows contain missing or infinite values. The TSFEL features of the affected channels are NaN "
             "in those windows. Interpolate or drop these samples to compute them.",
+            stacklevel=3,
+        )
+    if _TOO_SHORT in skipped:
+        warnings.warn(
+            f"Some windows are too short for these features, which are NaN: {', '.join(sorted(skipped[_TOO_SHORT]))}.",
             stacklevel=3,
         )
 
@@ -368,7 +413,7 @@ def time_series_features_extractor(
         A DataFrame containing the extracted features, where:
         - Columns represent the names of the features.
         - Rows contain the feature values for each signal window.
-        - Features of windows with missing or infinite values are NaN.
+        - Features of windows with missing or infinite values, and features that need a longer window, are NaN.
     """
     features_path = kwargs.get("features_path", None)
     names = kwargs.get("header_names", None)
