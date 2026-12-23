@@ -311,6 +311,50 @@ class TestCalcFeatures(unittest.TestCase):
             features = calc_window_features(config, np.array([1.0, np.nan, 3.0]), 100, verbose=0)
         self.assertEqual(features.iloc[0, 0], 2)
 
+    def test_short_windows(self):
+        rng = np.random.default_rng(0)
+        full = time_series_features_extractor(settings2 | settings3, rng.standard_normal(200), fs=100, verbose=0)
+        # ECDF returns one value per sample, up to 10
+        columns = {name for name in full.columns if not name.startswith("0_ECDF_")}
+        for length in range(1, 12):
+            short = list(rng.standard_normal((2, length)))
+            with self.subTest(length=length):
+                with self.assertWarnsRegex(UserWarning, "too short for these features.*LPCC") as caught:
+                    features = time_series_features_extractor(settings6, short, fs=100, verbose=0, n_jobs=None)
+                self.assertEqual(sum("too short" in str(w.message) for w in caught.warnings), 1)
+                self.assertTrue(all(dtype.kind in "if" for dtype in features.dtypes))
+                self.assertLessEqual(columns, set(features.columns))
+                self.assertEqual(features.filter(like="LPCC").shape, (2, 12))
+                self.assertTrue(features.filter(like="LPCC").isna().all(axis=None))
+                np.testing.assert_allclose(features["0_Mean"], np.mean(short, axis=1))
+
+    def test_short_window_with_missing_value(self):
+        with self.assertWarnsRegex(UserWarning, "missing or infinite values"):
+            features = time_series_features_extractor(settings6, np.array([1.0, np.nan, 3.0]), fs=100, verbose=0)
+        self.assertTrue(features.isna().all(axis=None))
+
+    def test_other_errors_are_raised(self):
+        def config(function, **parameters):
+            return {"spectral": {"Feature": {"function": function, "parameters": parameters, "use": "yes"}}}
+
+        def personal(signal):
+            raise ValueError("personal")
+
+        def only_noise(signal):
+            if np.all(signal == 1):
+                raise ValueError("not about the length")
+            return 0
+
+        only_noise.__module__ = tsfel_features.__name__
+        with mock.patch.multiple(tsfel_features, create=True, personal=personal, only_noise=only_noise):
+            for settings, error in [
+                (config("tsfel.lpcc", wrong=1), TypeError),
+                (config("personal"), ValueError),
+                (config("only_noise"), ValueError),
+            ]:
+                with self.subTest(error=error), self.assertRaises(error):
+                    calc_window_features(settings, np.ones(5), 100, verbose=0)
+
 
 if __name__ == "__main__":
     unittest.main()
