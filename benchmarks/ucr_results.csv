@@ -8,6 +8,10 @@ ACSF1,TSFEL raw+diff,ridge,200,1460,312,2.7274,0.73
 ACSF1,TSFEL raw+diff,trees,200,1460,312,2.7274,0.792
 ACSF1,TSFEL raw+diff,"trees, DropCorrelated",200,1460,312,2.7274,0.818
 ACSF1,TSFEL raw+diff,"trees, no tie features",200,1460,312,2.7274,0.785
+ACSF1,TSFEL raw+diff+shape,ridge,200,1460,408,3.5999,0.703
+ACSF1,TSFEL raw+diff+shape,trees,200,1460,408,3.5999,0.789
+ACSF1,TSFEL raw+diff+shape,"trees, DropCorrelated",200,1460,408,3.5999,0.812
+ACSF1,TSFEL raw+diff+shape,"trees, no tie features",200,1460,408,3.5999,0.786
 ACSF1,catch22,ridge,200,1460,24,3.0869,0.643
 ACSF1,catch22,trees,200,1460,24,3.0869,0.813
 ACSF1,catch22,"trees, DropCorrelated",200,1460,24,3.0869,0.823
@@ -29,6 +33,10 @@ Adiac,TSFEL raw+diff,ridge,781,176,312,0.3004,0.629412
 Adiac,TSFEL raw+diff,trees,781,176,312,0.3004,0.803836
 Adiac,TSFEL raw+diff,"trees, DropCorrelated",781,176,312,0.3004,0.813299
 Adiac,TSFEL raw+diff,"trees, no tie features",781,176,312,0.3004,0.803836
+Adiac,TSFEL raw+diff+shape,ridge,781,176,408,0.3217,0.657033
+Adiac,TSFEL raw+diff+shape,trees,781,176,408,0.3217,0.818159
+Adiac,TSFEL raw+diff+shape,"trees, DropCorrelated",781,176,408,0.3217,0.819437
+Adiac,TSFEL raw+diff+shape,"trees, no tie features",781,176,408,0.3217,0.816113
 Adiac,catch22,ridge,781,176,24,0.3119,0.372379
 Adiac,catch22,trees,781,176,24,0.3119,0.727877
 Adiac,catch22,"trees, DropCorrelated",781,176,24,0.3119,0.725575
@@ -50,6 +58,10 @@ ArrowHead,TSFEL raw+diff,ridge,211,251,312,0.4577,0.731429
 ArrowHead,TSFEL raw+diff,trees,211,251,312,0.4577,0.8
 ArrowHead,TSFEL raw+diff,"trees, DropCorrelated",211,251,312,0.4577,0.818286
 ArrowHead,TSFEL raw+diff,"trees, no tie features",211,251,312,0.4577,0.796571
+ArrowHead,TSFEL raw+diff+shape,ridge,211,251,408,0.7534,0.813714
+ArrowHead,TSFEL raw+diff+shape,trees,211,251,408,0.7534,0.831429
+ArrowHead,TSFEL raw+diff+shape,"trees, DropCorrelated",211,251,408,0.7534,0.829143
+ArrowHead,TSFEL raw+diff+shape,"trees, no tie features",211,251,408,0.7534,0.819429
 ArrowHead,catch22,ridge,211,251,24,0.3791,0.676
 ArrowHead,catch22,trees,211,251,24,0.3791,0.774286
 ArrowHead,catch22,"trees, DropCorrelated",211,251,24,0.3791,0.767429
@@ -71,6 +83,10 @@ BME,TSFEL raw+diff,ridge,180,128,312,0.3006,0.921333
 BME,TSFEL raw+diff,trees,180,128,312,0.3006,0.898667
 BME,TSFEL raw+diff,"trees, DropCorrelated",180,128,312,0.3006,0.960667
 BME,TSFEL raw+diff,"trees, no tie features",180,128,312,0.3006,0.903333
+BME,TSFEL raw+diff+shape,ridge,180,128,408,0.3711,0.998
+BME,TSFEL raw+diff+shape,trees,180,128,408,0.3711,0.999333
+BME,TSFEL raw+diff+shape,"trees, DropCorrelated",180,128,408,0.3711,1.0
+BME,TSFEL raw+diff+shape,"trees, no tie features",180,128,408,0.3711,0.999333
 BME,catch22,ridge,180,128,24,0.2022,0.895333
 BME,catch22,trees,180,128,24,0.2022,0.901333
 BME,catch22,"trees, DropCorrelated",180,128,24,0.2022,0.898
@@ -92,6 +108,10 @@ Beef,TSFEL raw+diff,ridge,60,470,312,1.0762,0.616667
 Beef,TSFEL raw+diff,trees,60,470,312,1.0762,0.58
 Beef,TSFEL raw+diff,"trees, DropCorrelated",60,470,312,1.0762,0.583333
 Beef,TSFEL raw+diff,"trees, no tie features",60,470,312,1.0762,0.583333
+Beef,TSFEL raw+diff+shape,ridge,60,470,408,1.1878,0.7
+Beef,TSFEL raw+diff+shape,trees,60,470,408,1.1878,0.643333
+Beef,TSFEL raw+diff+shape,"trees, DropCorrelated",60,470,408,1.1878,0.646667
+Beef,TSFEL raw+diff+shape,"trees, no tie features",60,470,408,1.1878,0.626667
 Beef,catch22,ridge,60,470,24,0.7242,0.44
 Beef,catch22,trees,60,470,24,0.7242,0.55
 Beef,catch22,"trees, DropCorrelated",60,470,24,0.7242,0.55
@@ -113,6 +133,10 @@ BeetleFly,TSFEL raw+diff,ridge,40,512,312,1.2423,0.86
 BeetleFly,TSFEL raw+diff,trees,40,512,312,1.2423,0.865
 BeetleFly,TSFEL raw+diff,"trees, DropCorrelated",40,512,312,1.2423,0.87
 BeetleFly,TSFEL raw+diff,"trees, no tie features",40,512,312,1.2423,0.86
+BeetleFly,TSFEL raw+diff+shape,ridge,40,512,408,1.7071,0.885
+BeetleFly,TSFEL raw+diff+shape,trees,40,512,408,1.7071,0.865
+BeetleFly,TSFEL raw+diff+shape,"trees, DropCorrelated",40,512,408,1.7071,0.875
+BeetleFly,TSFEL raw+diff+shape,"trees, no tie features",40,512,408,1.7071,0.865
 BeetleFly,catch22,ridge,40,512,24,0.7524,0.775
 BeetleFly,catch22,trees,40,512,24,0.7524,0.835
 BeetleFly,catch22,"trees, DropCorrelated",40,512,24,0.7524,0.835
@@ -134,6 +158,10 @@ BirdChicken,TSFEL raw+diff,ridge,40,512,312,1.4159,0.925
 BirdChicken,TSFEL raw+diff,trees,40,512,312,1.4159,0.95
 BirdChicken,TSFEL raw+diff,"trees, DropCorrelated",40,512,312,1.4159,0.965
 BirdChicken,TSFEL raw+diff,"trees, no tie features",40,512,312,1.4159,0.955
+BirdChicken,TSFEL raw+diff+shape,ridge,40,512,408,1.7378,0.935
+BirdChicken,TSFEL raw+diff+shape,trees,40,512,408,1.7378,0.95
+BirdChicken,TSFEL raw+diff+shape,"trees, DropCorrelated",40,512,408,1.7378,0.965
+BirdChicken,TSFEL raw+diff+shape,"trees, no tie features",40,512,408,1.7378,0.95
 BirdChicken,catch22,ridge,40,512,24,0.788,0.82
 BirdChicken,catch22,trees,40,512,24,0.788,0.915
 BirdChicken,catch22,"trees, DropCorrelated",40,512,24,0.788,0.92
@@ -155,6 +183,10 @@ CBF,TSFEL raw+diff,ridge,930,128,312,0.2581,0.828667
 CBF,TSFEL raw+diff,trees,930,128,312,0.2581,0.894778
 CBF,TSFEL raw+diff,"trees, DropCorrelated",930,128,312,0.2581,0.953778
 CBF,TSFEL raw+diff,"trees, no tie features",930,128,312,0.2581,0.898889
+CBF,TSFEL raw+diff+shape,ridge,930,128,408,0.3555,0.961667
+CBF,TSFEL raw+diff+shape,trees,930,128,408,0.3555,0.977
+CBF,TSFEL raw+diff+shape,"trees, DropCorrelated",930,128,408,0.3555,0.988111
+CBF,TSFEL raw+diff+shape,"trees, no tie features",930,128,408,0.3555,0.973333
 CBF,catch22,ridge,930,128,24,0.2311,0.965667
 CBF,catch22,trees,930,128,24,0.2311,0.977333
 CBF,catch22,"trees, DropCorrelated",930,128,24,0.2311,0.978778
@@ -176,6 +208,10 @@ Car,TSFEL raw+diff,ridge,120,577,312,0.9977,0.823333
 Car,TSFEL raw+diff,trees,120,577,312,0.9977,0.805
 Car,TSFEL raw+diff,"trees, DropCorrelated",120,577,312,0.9977,0.82
 Car,TSFEL raw+diff,"trees, no tie features",120,577,312,0.9977,0.815
+Car,TSFEL raw+diff+shape,ridge,120,577,408,1.378,0.851667
+Car,TSFEL raw+diff+shape,trees,120,577,408,1.378,0.853333
+Car,TSFEL raw+diff+shape,"trees, DropCorrelated",120,577,408,1.378,0.861667
+Car,TSFEL raw+diff+shape,"trees, no tie features",120,577,408,1.378,0.85
 Car,catch22,ridge,120,577,24,1.3396,0.778333
 Car,catch22,trees,120,577,24,1.3396,0.781667
 Car,catch22,"trees, DropCorrelated",120,577,24,1.3396,0.781667
@@ -197,6 +233,10 @@ Chinatown,TSFEL raw+diff,ridge,363,24,273,0.1407,0.96035
 Chinatown,TSFEL raw+diff,trees,363,24,273,0.1407,0.946939
 Chinatown,TSFEL raw+diff,"trees, DropCorrelated",363,24,273,0.1407,0.949854
 Chinatown,TSFEL raw+diff,"trees, no tie features",363,24,273,0.1407,0.948105
+Chinatown,TSFEL raw+diff+shape,ridge,363,24,369,0.1375,0.966181
+Chinatown,TSFEL raw+diff+shape,trees,363,24,369,0.1375,0.964723
+Chinatown,TSFEL raw+diff+shape,"trees, DropCorrelated",363,24,369,0.1375,0.968805
+Chinatown,TSFEL raw+diff+shape,"trees, no tie features",363,24,369,0.1375,0.962682
 Chinatown,catch22,ridge,363,24,24,0.0612,0.878134
 Chinatown,catch22,trees,363,24,24,0.0612,0.942274
 Chinatown,catch22,"trees, DropCorrelated",363,24,24,0.0612,0.94344
@@ -218,6 +258,10 @@ ChlorineConcentration,TSFEL raw+diff,ridge,4307,166,312,0.3167,0.587422
 ChlorineConcentration,TSFEL raw+diff,trees,4307,166,312,0.3167,0.704557
 ChlorineConcentration,TSFEL raw+diff,"trees, DropCorrelated",4307,166,312,0.3167,0.717786
 ChlorineConcentration,TSFEL raw+diff,"trees, no tie features",4307,166,312,0.3167,0.70724
+ChlorineConcentration,TSFEL raw+diff+shape,ridge,4307,166,408,0.3915,0.609635
+ChlorineConcentration,TSFEL raw+diff+shape,trees,4307,166,408,0.3915,0.710677
+ChlorineConcentration,TSFEL raw+diff+shape,"trees, DropCorrelated",4307,166,408,0.3915,0.720495
+ChlorineConcentration,TSFEL raw+diff+shape,"trees, no tie features",4307,166,408,0.3915,0.710365
 ChlorineConcentration,catch22,ridge,4307,166,24,0.3714,0.566224
 ChlorineConcentration,catch22,trees,4307,166,24,0.3714,0.610312
 ChlorineConcentration,catch22,"trees, DropCorrelated",4307,166,24,0.3714,0.612786
@@ -239,6 +283,10 @@ CinCECGTorso,TSFEL raw+diff,ridge,1420,1639,312,2.8855,0.980145
 CinCECGTorso,TSFEL raw+diff,trees,1420,1639,312,2.8855,0.923551
 CinCECGTorso,TSFEL raw+diff,"trees, DropCorrelated",1420,1639,312,2.8855,0.964203
 CinCECGTorso,TSFEL raw+diff,"trees, no tie features",1420,1639,312,2.8855,0.911522
+CinCECGTorso,TSFEL raw+diff+shape,ridge,1420,1639,408,2.7287,0.985362
+CinCECGTorso,TSFEL raw+diff+shape,trees,1420,1639,408,2.7287,0.971594
+CinCECGTorso,TSFEL raw+diff+shape,"trees, DropCorrelated",1420,1639,408,2.7287,0.988986
+CinCECGTorso,TSFEL raw+diff+shape,"trees, no tie features",1420,1639,408,2.7287,0.966304
 CinCECGTorso,catch22,ridge,1420,1639,24,3.5385,0.680145
 CinCECGTorso,catch22,trees,1420,1639,24,3.5385,0.797899
 CinCECGTorso,catch22,"trees, DropCorrelated",1420,1639,24,3.5385,0.79942
@@ -260,6 +308,10 @@ Coffee,TSFEL raw+diff,ridge,56,286,312,0.8095,1.0
 Coffee,TSFEL raw+diff,trees,56,286,312,0.8095,0.985714
 Coffee,TSFEL raw+diff,"trees, DropCorrelated",56,286,312,0.8095,0.992857
 Coffee,TSFEL raw+diff,"trees, no tie features",56,286,312,0.8095,0.982143
+Coffee,TSFEL raw+diff+shape,ridge,56,286,408,0.8763,1.0
+Coffee,TSFEL raw+diff+shape,trees,56,286,408,0.8763,0.992857
+Coffee,TSFEL raw+diff+shape,"trees, DropCorrelated",56,286,408,0.8763,0.996429
+Coffee,TSFEL raw+diff+shape,"trees, no tie features",56,286,408,0.8763,0.989286
 Coffee,catch22,ridge,56,286,24,0.5742,0.996429
 Coffee,catch22,trees,56,286,24,0.5742,0.992857
 Coffee,catch22,"trees, DropCorrelated",56,286,24,0.5742,0.992857
@@ -281,6 +333,10 @@ Computers,TSFEL raw+diff,ridge,500,720,312,1.1,0.7876
 Computers,TSFEL raw+diff,trees,500,720,312,1.1,0.8188
 Computers,TSFEL raw+diff,"trees, DropCorrelated",500,720,312,1.1,0.82
 Computers,TSFEL raw+diff,"trees, no tie features",500,720,312,1.1,0.8196
+Computers,TSFEL raw+diff+shape,ridge,500,720,408,1.0808,0.7592
+Computers,TSFEL raw+diff+shape,trees,500,720,408,1.0808,0.8088
+Computers,TSFEL raw+diff+shape,"trees, DropCorrelated",500,720,408,1.0808,0.7996
+Computers,TSFEL raw+diff+shape,"trees, no tie features",500,720,408,1.0808,0.81
 Computers,catch22,ridge,500,720,24,1.3861,0.7468
 Computers,catch22,trees,500,720,24,1.3861,0.7752
 Computers,catch22,"trees, DropCorrelated",500,720,24,1.3861,0.7744
@@ -302,6 +358,10 @@ CricketX,TSFEL raw+diff,ridge,780,300,312,0.5955,0.661282
 CricketX,TSFEL raw+diff,trees,780,300,312,0.5955,0.662821
 CricketX,TSFEL raw+diff,"trees, DropCorrelated",780,300,312,0.5955,0.69641
 CricketX,TSFEL raw+diff,"trees, no tie features",780,300,312,0.5955,0.670513
+CricketX,TSFEL raw+diff+shape,ridge,780,300,408,0.4099,0.692821
+CricketX,TSFEL raw+diff+shape,trees,780,300,408,0.4099,0.731282
+CricketX,TSFEL raw+diff+shape,"trees, DropCorrelated",780,300,408,0.4099,0.752821
+CricketX,TSFEL raw+diff+shape,"trees, no tie features",780,300,408,0.4099,0.730769
 CricketX,catch22,ridge,780,300,24,0.7286,0.488205
 CricketX,catch22,trees,780,300,24,0.7286,0.622821
 CricketX,catch22,"trees, DropCorrelated",780,300,24,0.7286,0.622821
@@ -323,6 +383,10 @@ CricketY,TSFEL raw+diff,ridge,780,300,312,0.5125,0.621026
 CricketY,TSFEL raw+diff,trees,780,300,312,0.5125,0.637949
 CricketY,TSFEL raw+diff,"trees, DropCorrelated",780,300,312,0.5125,0.672051
 CricketY,TSFEL raw+diff,"trees, no tie features",780,300,312,0.5125,0.645385
+CricketY,TSFEL raw+diff+shape,ridge,780,300,408,0.5733,0.680513
+CricketY,TSFEL raw+diff+shape,trees,780,300,408,0.5733,0.718974
+CricketY,TSFEL raw+diff+shape,"trees, DropCorrelated",780,300,408,0.5733,0.73
+CricketY,TSFEL raw+diff+shape,"trees, no tie features",780,300,408,0.5733,0.719744
 CricketY,catch22,ridge,780,300,24,0.6736,0.428205
 CricketY,catch22,trees,780,300,24,0.6736,0.603077
 CricketY,catch22,"trees, DropCorrelated",780,300,24,0.6736,0.603077
@@ -344,6 +408,10 @@ CricketZ,TSFEL raw+diff,ridge,780,300,312,0.5362,0.657692
 CricketZ,TSFEL raw+diff,trees,780,300,312,0.5362,0.668974
 CricketZ,TSFEL raw+diff,"trees, DropCorrelated",780,300,312,0.5362,0.693846
 CricketZ,TSFEL raw+diff,"trees, no tie features",780,300,312,0.5362,0.668205
+CricketZ,TSFEL raw+diff+shape,ridge,780,300,408,0.5412,0.690513
+CricketZ,TSFEL raw+diff+shape,trees,780,300,408,0.5412,0.733077
+CricketZ,TSFEL raw+diff+shape,"trees, DropCorrelated",780,300,408,0.5412,0.762308
+CricketZ,TSFEL raw+diff+shape,"trees, no tie features",780,300,408,0.5412,0.735128
 CricketZ,catch22,ridge,780,300,24,1.0542,0.485385
 CricketZ,catch22,trees,780,300,24,1.0542,0.63641
 CricketZ,catch22,"trees, DropCorrelated",780,300,24,1.0542,0.63641
@@ -365,6 +433,10 @@ Crop,TSFEL raw+diff,ridge,24000,46,295,0.1555,0.680298
 Crop,TSFEL raw+diff,trees,24000,46,295,0.1555,0.740524
 Crop,TSFEL raw+diff,"trees, DropCorrelated",24000,46,295,0.1555,0.748202
 Crop,TSFEL raw+diff,"trees, no tie features",24000,46,295,0.1555,0.740208
+Crop,TSFEL raw+diff+shape,ridge,24000,46,391,0.1672,0.707244
+Crop,TSFEL raw+diff+shape,trees,24000,46,391,0.1672,0.762125
+Crop,TSFEL raw+diff+shape,"trees, DropCorrelated",24000,46,391,0.1672,0.768238
+Crop,TSFEL raw+diff+shape,"trees, no tie features",24000,46,391,0.1672,0.761851
 Crop,catch22,ridge,24000,46,24,0.1045,0.461363
 Crop,catch22,trees,24000,46,24,0.1045,0.706024
 Crop,catch22,"trees, DropCorrelated",24000,46,24,0.1045,0.707744
@@ -386,6 +458,10 @@ DiatomSizeReduction,TSFEL raw+diff,ridge,322,345,312,0.6924,0.937255
 DiatomSizeReduction,TSFEL raw+diff,trees,322,345,312,0.6924,0.927778
 DiatomSizeReduction,TSFEL raw+diff,"trees, DropCorrelated",322,345,312,0.6924,0.924183
 DiatomSizeReduction,TSFEL raw+diff,"trees, no tie features",322,345,312,0.6924,0.926471
+DiatomSizeReduction,TSFEL raw+diff+shape,ridge,322,345,408,0.855,0.952614
+DiatomSizeReduction,TSFEL raw+diff+shape,trees,322,345,408,0.855,0.942157
+DiatomSizeReduction,TSFEL raw+diff+shape,"trees, DropCorrelated",322,345,408,0.855,0.933007
+DiatomSizeReduction,TSFEL raw+diff+shape,"trees, no tie features",322,345,408,0.855,0.944118
 DiatomSizeReduction,catch22,ridge,322,345,24,0.6128,0.928431
 DiatomSizeReduction,catch22,trees,322,345,24,0.6128,0.932353
 DiatomSizeReduction,catch22,"trees, DropCorrelated",322,345,24,0.6128,0.917974
@@ -407,6 +483,10 @@ DistalPhalanxOutlineAgeGroup,TSFEL raw+diff,ridge,539,80,312,0.2904,0.802158
 DistalPhalanxOutlineAgeGroup,TSFEL raw+diff,trees,539,80,312,0.2904,0.805036
 DistalPhalanxOutlineAgeGroup,TSFEL raw+diff,"trees, DropCorrelated",539,80,312,0.2904,0.810791
 DistalPhalanxOutlineAgeGroup,TSFEL raw+diff,"trees, no tie features",539,80,312,0.2904,0.799281
+DistalPhalanxOutlineAgeGroup,TSFEL raw+diff+shape,ridge,539,80,408,0.2556,0.809353
+DistalPhalanxOutlineAgeGroup,TSFEL raw+diff+shape,trees,539,80,408,0.2556,0.810791
+DistalPhalanxOutlineAgeGroup,TSFEL raw+diff+shape,"trees, DropCorrelated",539,80,408,0.2556,0.818705
+DistalPhalanxOutlineAgeGroup,TSFEL raw+diff+shape,"trees, no tie features",539,80,408,0.2556,0.81223
 DistalPhalanxOutlineAgeGroup,catch22,ridge,539,80,24,0.2043,0.808633
 DistalPhalanxOutlineAgeGroup,catch22,trees,539,80,24,0.2043,0.800719
 DistalPhalanxOutlineAgeGroup,catch22,"trees, DropCorrelated",539,80,24,0.2043,0.805755
@@ -428,6 +508,10 @@ DistalPhalanxOutlineCorrect,TSFEL raw+diff,ridge,876,80,312,0.2057,0.818478
 DistalPhalanxOutlineCorrect,TSFEL raw+diff,trees,876,80,312,0.2057,0.831159
 DistalPhalanxOutlineCorrect,TSFEL raw+diff,"trees, DropCorrelated",876,80,312,0.2057,0.835507
 DistalPhalanxOutlineCorrect,TSFEL raw+diff,"trees, no tie features",876,80,312,0.2057,0.831159
+DistalPhalanxOutlineCorrect,TSFEL raw+diff+shape,ridge,876,80,408,0.2762,0.811594
+DistalPhalanxOutlineCorrect,TSFEL raw+diff+shape,trees,876,80,408,0.2762,0.83587
+DistalPhalanxOutlineCorrect,TSFEL raw+diff+shape,"trees, DropCorrelated",876,80,408,0.2762,0.837681
+DistalPhalanxOutlineCorrect,TSFEL raw+diff+shape,"trees, no tie features",876,80,408,0.2762,0.834058
 DistalPhalanxOutlineCorrect,catch22,ridge,876,80,24,0.1618,0.756884
 DistalPhalanxOutlineCorrect,catch22,trees,876,80,24,0.1618,0.818478
 DistalPhalanxOutlineCorrect,catch22,"trees, DropCorrelated",876,80,24,0.1618,0.814493
@@ -449,6 +533,10 @@ DistalPhalanxTW,TSFEL raw+diff,ridge,539,80,312,0.2415,0.751079
 DistalPhalanxTW,TSFEL raw+diff,trees,539,80,312,0.2415,0.746763
 DistalPhalanxTW,TSFEL raw+diff,"trees, DropCorrelated",539,80,312,0.2415,0.758993
 DistalPhalanxTW,TSFEL raw+diff,"trees, no tie features",539,80,312,0.2415,0.748921
+DistalPhalanxTW,TSFEL raw+diff+shape,ridge,539,80,408,0.2331,0.761871
+DistalPhalanxTW,TSFEL raw+diff+shape,trees,539,80,408,0.2331,0.746763
+DistalPhalanxTW,TSFEL raw+diff+shape,"trees, DropCorrelated",539,80,408,0.2331,0.75036
+DistalPhalanxTW,TSFEL raw+diff+shape,"trees, no tie features",539,80,408,0.2331,0.748201
 DistalPhalanxTW,catch22,ridge,539,80,24,0.1851,0.740288
 DistalPhalanxTW,catch22,trees,539,80,24,0.1851,0.738129
 DistalPhalanxTW,catch22,"trees, DropCorrelated",539,80,24,0.1851,0.719424
@@ -470,6 +558,10 @@ ECG200,TSFEL raw+diff,ridge,200,96,312,0.3399,0.845
 ECG200,TSFEL raw+diff,trees,200,96,312,0.3399,0.862
 ECG200,TSFEL raw+diff,"trees, DropCorrelated",200,96,312,0.3399,0.867
 ECG200,TSFEL raw+diff,"trees, no tie features",200,96,312,0.3399,0.872
+ECG200,TSFEL raw+diff+shape,ridge,200,96,408,0.3096,0.858
+ECG200,TSFEL raw+diff+shape,trees,200,96,408,0.3096,0.888
+ECG200,TSFEL raw+diff+shape,"trees, DropCorrelated",200,96,408,0.3096,0.895
+ECG200,TSFEL raw+diff+shape,"trees, no tie features",200,96,408,0.3096,0.883
 ECG200,catch22,ridge,200,96,24,0.3314,0.786
 ECG200,catch22,trees,200,96,24,0.3314,0.824
 ECG200,catch22,"trees, DropCorrelated",200,96,24,0.3314,0.823
@@ -491,6 +583,10 @@ ECG5000,TSFEL raw+diff,ridge,5000,140,312,0.2908,0.938333
 ECG5000,TSFEL raw+diff,trees,5000,140,312,0.2908,0.938378
 ECG5000,TSFEL raw+diff,"trees, DropCorrelated",5000,140,312,0.2908,0.939778
 ECG5000,TSFEL raw+diff,"trees, no tie features",5000,140,312,0.2908,0.938378
+ECG5000,TSFEL raw+diff+shape,ridge,5000,140,408,0.6286,0.939044
+ECG5000,TSFEL raw+diff+shape,trees,5000,140,408,0.6286,0.943089
+ECG5000,TSFEL raw+diff+shape,"trees, DropCorrelated",5000,140,408,0.6286,0.943644
+ECG5000,TSFEL raw+diff+shape,"trees, no tie features",5000,140,408,0.6286,0.942667
 ECG5000,catch22,ridge,5000,140,24,0.3055,0.908133
 ECG5000,catch22,trees,5000,140,24,0.3055,0.938267
 ECG5000,catch22,"trees, DropCorrelated",5000,140,24,0.3055,0.938267
@@ -512,6 +608,10 @@ ECGFiveDays,TSFEL raw+diff,ridge,884,136,312,0.2648,0.944251
 ECGFiveDays,TSFEL raw+diff,trees,884,136,312,0.2648,0.901045
 ECGFiveDays,TSFEL raw+diff,"trees, DropCorrelated",884,136,312,0.2648,0.867712
 ECGFiveDays,TSFEL raw+diff,"trees, no tie features",884,136,312,0.2648,0.889663
+ECGFiveDays,TSFEL raw+diff+shape,ridge,884,136,408,0.3214,0.972822
+ECGFiveDays,TSFEL raw+diff+shape,trees,884,136,408,0.3214,0.93043
+ECGFiveDays,TSFEL raw+diff+shape,"trees, DropCorrelated",884,136,408,0.3214,0.942044
+ECGFiveDays,TSFEL raw+diff+shape,"trees, no tie features",884,136,408,0.3214,0.929036
 ECGFiveDays,catch22,ridge,884,136,24,0.4117,0.778397
 ECGFiveDays,catch22,trees,884,136,24,0.4117,0.884669
 ECGFiveDays,catch22,"trees, DropCorrelated",884,136,24,0.4117,0.868293
@@ -533,6 +633,10 @@ EOGHorizontalSignal,TSFEL raw+diff,ridge,724,1250,312,2.0825,0.667956
 EOGHorizontalSignal,TSFEL raw+diff,trees,724,1250,312,2.0825,0.701381
 EOGHorizontalSignal,TSFEL raw+diff,"trees, DropCorrelated",724,1250,312,2.0825,0.730387
 EOGHorizontalSignal,TSFEL raw+diff,"trees, no tie features",724,1250,312,2.0825,0.709392
+EOGHorizontalSignal,TSFEL raw+diff+shape,ridge,724,1250,408,2.0472,0.703591
+EOGHorizontalSignal,TSFEL raw+diff+shape,trees,724,1250,408,2.0472,0.752762
+EOGHorizontalSignal,TSFEL raw+diff+shape,"trees, DropCorrelated",724,1250,408,2.0472,0.772099
+EOGHorizontalSignal,TSFEL raw+diff+shape,"trees, no tie features",724,1250,408,2.0472,0.748895
 EOGHorizontalSignal,catch22,ridge,724,1250,24,3.1449,0.56105
 EOGHorizontalSignal,catch22,trees,724,1250,24,3.1449,0.674862
 EOGHorizontalSignal,catch22,"trees, DropCorrelated",724,1250,24,3.1449,0.674862
@@ -554,6 +658,10 @@ EOGVerticalSignal,TSFEL raw+diff,ridge,724,1250,312,2.4907,0.612707
 EOGVerticalSignal,TSFEL raw+diff,trees,724,1250,312,2.4907,0.648066
 EOGVerticalSignal,TSFEL raw+diff,"trees, DropCorrelated",724,1250,312,2.4907,0.678453
 EOGVerticalSignal,TSFEL raw+diff,"trees, no tie features",724,1250,312,2.4907,0.647514
+EOGVerticalSignal,TSFEL raw+diff+shape,ridge,724,1250,408,1.8866,0.66768
+EOGVerticalSignal,TSFEL raw+diff+shape,trees,724,1250,408,1.8866,0.729834
+EOGVerticalSignal,TSFEL raw+diff+shape,"trees, DropCorrelated",724,1250,408,1.8866,0.751105
+EOGVerticalSignal,TSFEL raw+diff+shape,"trees, no tie features",724,1250,408,1.8866,0.73011
 EOGVerticalSignal,catch22,ridge,724,1250,24,3.0869,0.476243
 EOGVerticalSignal,catch22,trees,724,1250,24,3.0869,0.627901
 EOGVerticalSignal,catch22,"trees, DropCorrelated",724,1250,24,3.0869,0.627901
@@ -575,6 +683,10 @@ Earthquakes,TSFEL raw+diff,ridge,461,512,312,0.8948,0.797842
 Earthquakes,TSFEL raw+diff,trees,461,512,312,0.8948,0.792086
 Earthquakes,TSFEL raw+diff,"trees, DropCorrelated",461,512,312,0.8948,0.792806
 Earthquakes,TSFEL raw+diff,"trees, no tie features",461,512,312,0.8948,0.793525
+Earthquakes,TSFEL raw+diff+shape,ridge,461,512,408,0.6919,0.797122
+Earthquakes,TSFEL raw+diff+shape,trees,461,512,408,0.6919,0.794245
+Earthquakes,TSFEL raw+diff+shape,"trees, DropCorrelated",461,512,408,0.6919,0.795683
+Earthquakes,TSFEL raw+diff+shape,"trees, no tie features",461,512,408,0.6919,0.796403
 Earthquakes,catch22,ridge,461,512,24,0.8315,0.792086
 Earthquakes,catch22,trees,461,512,24,0.8315,0.779856
 Earthquakes,catch22,"trees, DropCorrelated",461,512,24,0.8315,0.786331
@@ -596,6 +708,10 @@ ElectricDevices,TSFEL raw+diff,ridge,16637,96,312,0.2306,0.811477
 ElectricDevices,TSFEL raw+diff,trees,16637,96,312,0.2306,0.86339
 ElectricDevices,TSFEL raw+diff,"trees, DropCorrelated",16637,96,312,0.2306,0.864103
 ElectricDevices,TSFEL raw+diff,"trees, no tie features",16637,96,312,0.2306,0.857658
+ElectricDevices,TSFEL raw+diff+shape,ridge,16637,96,408,0.436,0.824057
+ElectricDevices,TSFEL raw+diff+shape,trees,16637,96,408,0.436,0.868227
+ElectricDevices,TSFEL raw+diff+shape,"trees, DropCorrelated",16637,96,408,0.436,0.863792
+ElectricDevices,TSFEL raw+diff+shape,"trees, no tie features",16637,96,408,0.436,0.862716
 ElectricDevices,catch22,ridge,16637,96,24,0.251,0.689288
 ElectricDevices,catch22,trees,16637,96,24,0.251,0.865478
 ElectricDevices,catch22,"trees, DropCorrelated",16637,96,24,0.251,0.864713
@@ -617,6 +733,10 @@ EthanolLevel,TSFEL raw+diff,ridge,1004,1751,312,3.0728,0.4538
 EthanolLevel,TSFEL raw+diff,trees,1004,1751,312,3.0728,0.4386
 EthanolLevel,TSFEL raw+diff,"trees, DropCorrelated",1004,1751,312,3.0728,0.4522
 EthanolLevel,TSFEL raw+diff,"trees, no tie features",1004,1751,312,3.0728,0.4182
+EthanolLevel,TSFEL raw+diff+shape,ridge,1004,1751,408,2.7977,0.6082
+EthanolLevel,TSFEL raw+diff+shape,trees,1004,1751,408,2.7977,0.467
+EthanolLevel,TSFEL raw+diff+shape,"trees, DropCorrelated",1004,1751,408,2.7977,0.493
+EthanolLevel,TSFEL raw+diff+shape,"trees, no tie features",1004,1751,408,2.7977,0.4482
 EthanolLevel,catch22,ridge,1004,1751,24,4.0758,0.3972
 EthanolLevel,catch22,trees,1004,1751,24,4.0758,0.385
 EthanolLevel,catch22,"trees, DropCorrelated",1004,1751,24,4.0758,0.3878
@@ -638,6 +758,10 @@ FaceAll,TSFEL raw+diff,ridge,2250,131,312,0.3399,0.914556
 FaceAll,TSFEL raw+diff,trees,2250,131,312,0.3399,0.898107
 FaceAll,TSFEL raw+diff,"trees, DropCorrelated",2250,131,312,0.3399,0.911657
 FaceAll,TSFEL raw+diff,"trees, no tie features",2250,131,312,0.3399,0.898876
+FaceAll,TSFEL raw+diff+shape,ridge,2250,131,408,0.5147,0.953728
+FaceAll,TSFEL raw+diff+shape,trees,2250,131,408,0.5147,0.936036
+FaceAll,TSFEL raw+diff+shape,"trees, DropCorrelated",2250,131,408,0.5147,0.944201
+FaceAll,TSFEL raw+diff+shape,"trees, no tie features",2250,131,408,0.5147,0.936923
 FaceAll,catch22,ridge,2250,131,24,0.4374,0.637574
 FaceAll,catch22,trees,2250,131,24,0.4374,0.81503
 FaceAll,catch22,"trees, DropCorrelated",2250,131,24,0.4374,0.815621
@@ -659,6 +783,10 @@ FaceFour,TSFEL raw+diff,ridge,112,350,312,0.7803,0.698864
 FaceFour,TSFEL raw+diff,trees,112,350,312,0.7803,0.727273
 FaceFour,TSFEL raw+diff,"trees, DropCorrelated",112,350,312,0.7803,0.7625
 FaceFour,TSFEL raw+diff,"trees, no tie features",112,350,312,0.7803,0.720455
+FaceFour,TSFEL raw+diff+shape,ridge,112,350,408,0.8057,0.836364
+FaceFour,TSFEL raw+diff+shape,trees,112,350,408,0.8057,0.870455
+FaceFour,TSFEL raw+diff+shape,"trees, DropCorrelated",112,350,408,0.8057,0.894318
+FaceFour,TSFEL raw+diff+shape,"trees, no tie features",112,350,408,0.8057,0.857955
 FaceFour,catch22,ridge,112,350,24,1.0167,0.644318
 FaceFour,catch22,trees,112,350,24,1.0167,0.740909
 FaceFour,catch22,"trees, DropCorrelated",112,350,24,1.0167,0.752273
@@ -680,6 +808,10 @@ FacesUCR,TSFEL raw+diff,ridge,2250,131,312,0.3152,0.842098
 FacesUCR,TSFEL raw+diff,trees,2250,131,312,0.3152,0.842049
 FacesUCR,TSFEL raw+diff,"trees, DropCorrelated",2250,131,312,0.3152,0.850488
 FacesUCR,TSFEL raw+diff,"trees, no tie features",2250,131,312,0.3152,0.841951
+FacesUCR,TSFEL raw+diff+shape,ridge,2250,131,408,0.5395,0.914195
+FacesUCR,TSFEL raw+diff+shape,trees,2250,131,408,0.5395,0.897902
+FacesUCR,TSFEL raw+diff+shape,"trees, DropCorrelated",2250,131,408,0.5395,0.911854
+FacesUCR,TSFEL raw+diff+shape,"trees, no tie features",2250,131,408,0.5395,0.899171
 FacesUCR,catch22,ridge,2250,131,24,0.4085,0.598537
 FacesUCR,catch22,trees,2250,131,24,0.4085,0.744195
 FacesUCR,catch22,"trees, DropCorrelated",2250,131,24,0.4085,0.744195
@@ -701,6 +833,10 @@ FiftyWords,TSFEL raw+diff,ridge,905,270,312,0.563,0.516044
 FiftyWords,TSFEL raw+diff,trees,905,270,312,0.563,0.605714
 FiftyWords,TSFEL raw+diff,"trees, DropCorrelated",905,270,312,0.563,0.635385
 FiftyWords,TSFEL raw+diff,"trees, no tie features",905,270,312,0.563,0.605934
+FiftyWords,TSFEL raw+diff+shape,ridge,905,270,408,0.6077,0.629451
+FiftyWords,TSFEL raw+diff+shape,trees,905,270,408,0.6077,0.719341
+FiftyWords,TSFEL raw+diff+shape,"trees, DropCorrelated",905,270,408,0.6077,0.749231
+FiftyWords,TSFEL raw+diff+shape,"trees, no tie features",905,270,408,0.6077,0.717802
 FiftyWords,catch22,ridge,905,270,24,0.6208,0.362637
 FiftyWords,catch22,trees,905,270,24,0.6208,0.608132
 FiftyWords,catch22,"trees, DropCorrelated",905,270,24,0.6208,0.608132
@@ -722,6 +858,10 @@ Fish,TSFEL raw+diff,ridge,350,463,312,0.8656,0.828
 Fish,TSFEL raw+diff,trees,350,463,312,0.8656,0.789714
 Fish,TSFEL raw+diff,"trees, DropCorrelated",350,463,312,0.8656,0.842286
 Fish,TSFEL raw+diff,"trees, no tie features",350,463,312,0.8656,0.788
+Fish,TSFEL raw+diff+shape,ridge,350,463,408,1.0029,0.902857
+Fish,TSFEL raw+diff+shape,trees,350,463,408,1.0029,0.885143
+Fish,TSFEL raw+diff+shape,"trees, DropCorrelated",350,463,408,1.0029,0.902286
+Fish,TSFEL raw+diff+shape,"trees, no tie features",350,463,408,1.0029,0.881714
 Fish,catch22,ridge,350,463,24,0.8739,0.736
 Fish,catch22,trees,350,463,24,0.8739,0.809143
 Fish,catch22,"trees, DropCorrelated",350,463,24,0.8739,0.797714
@@ -743,6 +883,10 @@ FordA,TSFEL raw+diff,ridge,4921,500,312,0.8543,0.999924
 FordA,TSFEL raw+diff,trees,4921,500,312,0.8543,0.998409
 FordA,TSFEL raw+diff,"trees, DropCorrelated",4921,500,312,0.8543,0.999848
 FordA,TSFEL raw+diff,"trees, no tie features",4921,500,312,0.8543,0.972348
+FordA,TSFEL raw+diff+shape,ridge,4921,500,408,1.6669,0.999924
+FordA,TSFEL raw+diff+shape,trees,4921,500,408,1.6669,0.997576
+FordA,TSFEL raw+diff+shape,"trees, DropCorrelated",4921,500,408,1.6669,0.999773
+FordA,TSFEL raw+diff+shape,"trees, no tie features",4921,500,408,1.6669,0.971591
 FordA,catch22,ridge,4921,500,24,1.0674,0.816439
 FordA,catch22,trees,4921,500,24,1.0674,0.910833
 FordA,catch22,"trees, DropCorrelated",4921,500,24,1.0674,0.913106
@@ -764,6 +908,10 @@ FordB,TSFEL raw+diff,ridge,4446,500,312,0.9637,0.910988
 FordB,TSFEL raw+diff,trees,4446,500,312,0.9637,0.915679
 FordB,TSFEL raw+diff,"trees, DropCorrelated",4446,500,312,0.9637,0.909753
 FordB,TSFEL raw+diff,"trees, no tie features",4446,500,312,0.9637,0.91642
+FordB,TSFEL raw+diff+shape,ridge,4446,500,408,1.5416,0.911111
+FordB,TSFEL raw+diff+shape,trees,4446,500,408,1.5416,0.915802
+FordB,TSFEL raw+diff+shape,"trees, DropCorrelated",4446,500,408,1.5416,0.912222
+FordB,TSFEL raw+diff+shape,"trees, no tie features",4446,500,408,1.5416,0.917037
 FordB,catch22,ridge,4446,500,24,1.2042,0.812593
 FordB,catch22,trees,4446,500,24,1.2042,0.87642
 FordB,catch22,"trees, DropCorrelated",4446,500,24,1.2042,0.876296
@@ -785,6 +933,10 @@ FreezerRegularTrain,TSFEL raw+diff,ridge,3000,301,312,0.5917,0.989263
 FreezerRegularTrain,TSFEL raw+diff,trees,3000,301,312,0.5917,0.988596
 FreezerRegularTrain,TSFEL raw+diff,"trees, DropCorrelated",3000,301,312,0.5917,0.984105
 FreezerRegularTrain,TSFEL raw+diff,"trees, no tie features",3000,301,312,0.5917,0.987684
+FreezerRegularTrain,TSFEL raw+diff+shape,ridge,3000,301,408,1.0824,0.988316
+FreezerRegularTrain,TSFEL raw+diff+shape,trees,3000,301,408,1.0824,0.997509
+FreezerRegularTrain,TSFEL raw+diff+shape,"trees, DropCorrelated",3000,301,408,1.0824,0.997965
+FreezerRegularTrain,TSFEL raw+diff+shape,"trees, no tie features",3000,301,408,1.0824,0.997614
 FreezerRegularTrain,catch22,ridge,3000,301,24,0.8275,0.995614
 FreezerRegularTrain,catch22,trees,3000,301,24,0.8275,0.995579
 FreezerRegularTrain,catch22,"trees, DropCorrelated",3000,301,24,0.8275,0.99586
@@ -806,6 +958,10 @@ FreezerSmallTrain,TSFEL raw+diff,ridge,2878,301,312,0.5382,0.913579
 FreezerSmallTrain,TSFEL raw+diff,trees,2878,301,312,0.5382,0.863544
 FreezerSmallTrain,TSFEL raw+diff,"trees, DropCorrelated",2878,301,312,0.5382,0.872456
 FreezerSmallTrain,TSFEL raw+diff,"trees, no tie features",2878,301,312,0.5382,0.868105
+FreezerSmallTrain,TSFEL raw+diff+shape,ridge,2878,301,408,1.067,0.927228
+FreezerSmallTrain,TSFEL raw+diff+shape,trees,2878,301,408,1.067,0.902351
+FreezerSmallTrain,TSFEL raw+diff+shape,"trees, DropCorrelated",2878,301,408,1.067,0.935263
+FreezerSmallTrain,TSFEL raw+diff+shape,"trees, no tie features",2878,301,408,1.067,0.899509
 FreezerSmallTrain,catch22,ridge,2878,301,24,0.651,0.959193
 FreezerSmallTrain,catch22,trees,2878,301,24,0.651,0.959649
 FreezerSmallTrain,catch22,"trees, DropCorrelated",2878,301,24,0.651,0.96607
@@ -827,6 +983,10 @@ GunPoint,TSFEL raw+diff,ridge,200,150,312,0.3499,0.962667
 GunPoint,TSFEL raw+diff,trees,200,150,312,0.3499,0.976
 GunPoint,TSFEL raw+diff,"trees, DropCorrelated",200,150,312,0.3499,0.982667
 GunPoint,TSFEL raw+diff,"trees, no tie features",200,150,312,0.3499,0.974
+GunPoint,TSFEL raw+diff+shape,ridge,200,150,408,0.5665,0.963333
+GunPoint,TSFEL raw+diff+shape,trees,200,150,408,0.5665,0.98
+GunPoint,TSFEL raw+diff+shape,"trees, DropCorrelated",200,150,408,0.5665,0.99
+GunPoint,TSFEL raw+diff+shape,"trees, no tie features",200,150,408,0.5665,0.981333
 GunPoint,catch22,ridge,200,150,24,0.3121,0.844
 GunPoint,catch22,trees,200,150,24,0.3121,0.966667
 GunPoint,catch22,"trees, DropCorrelated",200,150,24,0.3121,0.965333
@@ -848,6 +1008,10 @@ GunPointAgeSpan,TSFEL raw+diff,ridge,451,150,312,0.3959,0.983228
 GunPointAgeSpan,TSFEL raw+diff,trees,451,150,312,0.3959,0.99557
 GunPointAgeSpan,TSFEL raw+diff,"trees, DropCorrelated",451,150,312,0.3959,0.993038
 GunPointAgeSpan,TSFEL raw+diff,"trees, no tie features",451,150,312,0.3959,0.995253
+GunPointAgeSpan,TSFEL raw+diff+shape,ridge,451,150,408,0.3956,0.983861
+GunPointAgeSpan,TSFEL raw+diff+shape,trees,451,150,408,0.3956,0.997468
+GunPointAgeSpan,TSFEL raw+diff+shape,"trees, DropCorrelated",451,150,408,0.3956,0.987342
+GunPointAgeSpan,TSFEL raw+diff+shape,"trees, no tie features",451,150,408,0.3956,0.997152
 GunPointAgeSpan,catch22,ridge,451,150,24,0.3068,0.904114
 GunPointAgeSpan,catch22,trees,451,150,24,0.3068,0.962658
 GunPointAgeSpan,catch22,"trees, DropCorrelated",451,150,24,0.3068,0.962658
@@ -869,6 +1033,10 @@ GunPointMaleVersusFemale,TSFEL raw+diff,ridge,451,150,312,0.3698,0.998418
 GunPointMaleVersusFemale,TSFEL raw+diff,trees,451,150,312,0.3698,0.997785
 GunPointMaleVersusFemale,TSFEL raw+diff,"trees, DropCorrelated",451,150,312,0.3698,0.997785
 GunPointMaleVersusFemale,TSFEL raw+diff,"trees, no tie features",451,150,312,0.3698,0.997785
+GunPointMaleVersusFemale,TSFEL raw+diff+shape,ridge,451,150,408,0.326,0.999367
+GunPointMaleVersusFemale,TSFEL raw+diff+shape,trees,451,150,408,0.326,0.998101
+GunPointMaleVersusFemale,TSFEL raw+diff+shape,"trees, DropCorrelated",451,150,408,0.326,0.998418
+GunPointMaleVersusFemale,TSFEL raw+diff+shape,"trees, no tie features",451,150,408,0.326,0.997785
 GunPointMaleVersusFemale,catch22,ridge,451,150,24,0.4048,0.995886
 GunPointMaleVersusFemale,catch22,trees,451,150,24,0.4048,0.998418
 GunPointMaleVersusFemale,catch22,"trees, DropCorrelated",451,150,24,0.4048,0.998418
@@ -890,6 +1058,10 @@ GunPointOldVersusYoung,TSFEL raw+diff,ridge,451,150,312,0.3254,1.0
 GunPointOldVersusYoung,TSFEL raw+diff,trees,451,150,312,0.3254,1.0
 GunPointOldVersusYoung,TSFEL raw+diff,"trees, DropCorrelated",451,150,312,0.3254,1.0
 GunPointOldVersusYoung,TSFEL raw+diff,"trees, no tie features",451,150,312,0.3254,1.0
+GunPointOldVersusYoung,TSFEL raw+diff+shape,ridge,451,150,408,0.3532,1.0
+GunPointOldVersusYoung,TSFEL raw+diff+shape,trees,451,150,408,0.3532,1.0
+GunPointOldVersusYoung,TSFEL raw+diff+shape,"trees, DropCorrelated",451,150,408,0.3532,1.0
+GunPointOldVersusYoung,TSFEL raw+diff+shape,"trees, no tie features",451,150,408,0.3532,1.0
 GunPointOldVersusYoung,catch22,ridge,451,150,24,0.466,1.0
 GunPointOldVersusYoung,catch22,trees,451,150,24,0.466,1.0
 GunPointOldVersusYoung,catch22,"trees, DropCorrelated",451,150,24,0.466,1.0
@@ -911,6 +1083,10 @@ Ham,TSFEL raw+diff,ridge,214,431,312,0.7238,0.713333
 Ham,TSFEL raw+diff,trees,214,431,312,0.7238,0.64381
 Ham,TSFEL raw+diff,"trees, DropCorrelated",214,431,312,0.7238,0.671429
 Ham,TSFEL raw+diff,"trees, no tie features",214,431,312,0.7238,0.648571
+Ham,TSFEL raw+diff+shape,ridge,214,431,408,0.7171,0.802857
+Ham,TSFEL raw+diff+shape,trees,214,431,408,0.7171,0.74
+Ham,TSFEL raw+diff+shape,"trees, DropCorrelated",214,431,408,0.7171,0.751429
+Ham,TSFEL raw+diff+shape,"trees, no tie features",214,431,408,0.7171,0.729524
 Ham,catch22,ridge,214,431,24,0.7053,0.580952
 Ham,catch22,trees,214,431,24,0.7053,0.670476
 Ham,catch22,"trees, DropCorrelated",214,431,24,0.7053,0.670476
@@ -932,6 +1108,10 @@ HandOutlines,TSFEL raw+diff,ridge,1370,2709,312,4.0587,0.828919
 HandOutlines,TSFEL raw+diff,trees,1370,2709,312,4.0587,0.821622
 HandOutlines,TSFEL raw+diff,"trees, DropCorrelated",1370,2709,312,4.0587,0.837297
 HandOutlines,TSFEL raw+diff,"trees, no tie features",1370,2709,312,4.0587,0.821081
+HandOutlines,TSFEL raw+diff+shape,ridge,1370,2709,408,5.8756,0.896486
+HandOutlines,TSFEL raw+diff+shape,trees,1370,2709,408,5.8756,0.899189
+HandOutlines,TSFEL raw+diff+shape,"trees, DropCorrelated",1370,2709,408,5.8756,0.89973
+HandOutlines,TSFEL raw+diff+shape,"trees, no tie features",1370,2709,408,5.8756,0.90027
 HandOutlines,catch22,ridge,1370,2709,24,6.8855,0.731351
 HandOutlines,catch22,trees,1370,2709,24,6.8855,0.868108
 HandOutlines,catch22,"trees, DropCorrelated",1370,2709,24,6.8855,0.868108
@@ -953,6 +1133,10 @@ Haptics,TSFEL raw+diff,ridge,463,1092,312,1.8396,0.453247
 Haptics,TSFEL raw+diff,trees,463,1092,312,1.8396,0.462338
 Haptics,TSFEL raw+diff,"trees, DropCorrelated",463,1092,312,1.8396,0.469481
 Haptics,TSFEL raw+diff,"trees, no tie features",463,1092,312,1.8396,0.461039
+Haptics,TSFEL raw+diff+shape,ridge,463,1092,408,2.3415,0.502597
+Haptics,TSFEL raw+diff+shape,trees,463,1092,408,2.3415,0.507468
+Haptics,TSFEL raw+diff+shape,"trees, DropCorrelated",463,1092,408,2.3415,0.509416
+Haptics,TSFEL raw+diff+shape,"trees, no tie features",463,1092,408,2.3415,0.503896
 Haptics,catch22,ridge,463,1092,24,2.7744,0.420455
 Haptics,catch22,trees,463,1092,24,2.7744,0.476299
 Haptics,catch22,"trees, DropCorrelated",463,1092,24,2.7744,0.473701
@@ -974,6 +1158,10 @@ Herring,TSFEL raw+diff,ridge,128,512,312,0.9261,0.64375
 Herring,TSFEL raw+diff,trees,128,512,312,0.9261,0.620312
 Herring,TSFEL raw+diff,"trees, DropCorrelated",128,512,312,0.9261,0.632812
 Herring,TSFEL raw+diff,"trees, no tie features",128,512,312,0.9261,0.604688
+Herring,TSFEL raw+diff+shape,ridge,128,512,408,1.0195,0.626562
+Herring,TSFEL raw+diff+shape,trees,128,512,408,1.0195,0.635938
+Herring,TSFEL raw+diff+shape,"trees, DropCorrelated",128,512,408,1.0195,0.63125
+Herring,TSFEL raw+diff+shape,"trees, no tie features",128,512,408,1.0195,0.61875
 Herring,catch22,ridge,128,512,24,0.8659,0.570312
 Herring,catch22,trees,128,512,24,0.8659,0.53125
 Herring,catch22,"trees, DropCorrelated",128,512,24,0.8659,0.53125
@@ -995,6 +1183,10 @@ HouseTwenty,TSFEL raw+diff,ridge,159,2000,312,3.7934,0.947059
 HouseTwenty,TSFEL raw+diff,trees,159,2000,312,3.7934,0.943697
 HouseTwenty,TSFEL raw+diff,"trees, DropCorrelated",159,2000,312,3.7934,0.960504
 HouseTwenty,TSFEL raw+diff,"trees, no tie features",159,2000,312,3.7934,0.941176
+HouseTwenty,TSFEL raw+diff+shape,ridge,159,2000,408,4.2532,0.952101
+HouseTwenty,TSFEL raw+diff+shape,trees,159,2000,408,4.2532,0.940336
+HouseTwenty,TSFEL raw+diff+shape,"trees, DropCorrelated",159,2000,408,4.2532,0.957143
+HouseTwenty,TSFEL raw+diff+shape,"trees, no tie features",159,2000,408,4.2532,0.936134
 HouseTwenty,catch22,ridge,159,2000,24,4.1539,0.970588
 HouseTwenty,catch22,trees,159,2000,24,4.1539,0.971429
 HouseTwenty,catch22,"trees, DropCorrelated",159,2000,24,4.1539,0.969748
@@ -1016,6 +1208,10 @@ InlineSkate,TSFEL raw+diff,ridge,650,1882,312,3.7521,0.464727
 InlineSkate,TSFEL raw+diff,trees,650,1882,312,3.7521,0.714
 InlineSkate,TSFEL raw+diff,"trees, DropCorrelated",650,1882,312,3.7521,0.71
 InlineSkate,TSFEL raw+diff,"trees, no tie features",650,1882,312,3.7521,0.714182
+InlineSkate,TSFEL raw+diff+shape,ridge,650,1882,408,3.5171,0.461273
+InlineSkate,TSFEL raw+diff+shape,trees,650,1882,408,3.5171,0.704909
+InlineSkate,TSFEL raw+diff+shape,"trees, DropCorrelated",650,1882,408,3.5171,0.680364
+InlineSkate,TSFEL raw+diff+shape,"trees, no tie features",650,1882,408,3.5171,0.705455
 InlineSkate,catch22,ridge,650,1882,24,4.4119,0.333091
 InlineSkate,catch22,trees,650,1882,24,4.4119,0.476909
 InlineSkate,catch22,"trees, DropCorrelated",650,1882,24,4.4119,0.476909
@@ -1037,6 +1233,10 @@ InsectEPGRegularTrain,TSFEL raw+diff,ridge,311,601,312,0.9684,0.997189
 InsectEPGRegularTrain,TSFEL raw+diff,trees,311,601,312,0.9684,1.0
 InsectEPGRegularTrain,TSFEL raw+diff,"trees, DropCorrelated",311,601,312,0.9684,1.0
 InsectEPGRegularTrain,TSFEL raw+diff,"trees, no tie features",311,601,312,0.9684,1.0
+InsectEPGRegularTrain,TSFEL raw+diff+shape,ridge,311,601,408,1.0924,0.999197
+InsectEPGRegularTrain,TSFEL raw+diff+shape,trees,311,601,408,1.0924,1.0
+InsectEPGRegularTrain,TSFEL raw+diff+shape,"trees, DropCorrelated",311,601,408,1.0924,1.0
+InsectEPGRegularTrain,TSFEL raw+diff+shape,"trees, no tie features",311,601,408,1.0924,1.0
 InsectEPGRegularTrain,catch22,ridge,311,601,24,1.3361,0.951004
 InsectEPGRegularTrain,catch22,trees,311,601,24,1.3361,0.992369
 InsectEPGRegularTrain,catch22,"trees, DropCorrelated",311,601,24,1.3361,0.992369
@@ -1058,6 +1258,10 @@ InsectEPGSmallTrain,TSFEL raw+diff,ridge,266,601,312,0.9809,0.9751
 InsectEPGSmallTrain,TSFEL raw+diff,trees,266,601,312,0.9809,1.0
 InsectEPGSmallTrain,TSFEL raw+diff,"trees, DropCorrelated",266,601,312,0.9809,0.994378
 InsectEPGSmallTrain,TSFEL raw+diff,"trees, no tie features",266,601,312,0.9809,1.0
+InsectEPGSmallTrain,TSFEL raw+diff+shape,ridge,266,601,408,1.2679,0.976707
+InsectEPGSmallTrain,TSFEL raw+diff+shape,trees,266,601,408,1.2679,1.0
+InsectEPGSmallTrain,TSFEL raw+diff+shape,"trees, DropCorrelated",266,601,408,1.2679,0.977912
+InsectEPGSmallTrain,TSFEL raw+diff+shape,"trees, no tie features",266,601,408,1.2679,1.0
 InsectEPGSmallTrain,catch22,ridge,266,601,24,1.3151,0.877912
 InsectEPGSmallTrain,catch22,trees,266,601,24,1.3151,0.938153
 InsectEPGSmallTrain,catch22,"trees, DropCorrelated",266,601,24,1.3151,0.934538
@@ -1079,6 +1283,10 @@ InsectWingbeatSound,TSFEL raw+diff,ridge,2200,256,312,0.4548,0.519394
 InsectWingbeatSound,TSFEL raw+diff,trees,2200,256,312,0.4548,0.532677
 InsectWingbeatSound,TSFEL raw+diff,"trees, DropCorrelated",2200,256,312,0.4548,0.547273
 InsectWingbeatSound,TSFEL raw+diff,"trees, no tie features",2200,256,312,0.4548,0.53298
+InsectWingbeatSound,TSFEL raw+diff+shape,ridge,2200,256,408,0.8357,0.641818
+InsectWingbeatSound,TSFEL raw+diff+shape,trees,2200,256,408,0.8357,0.642929
+InsectWingbeatSound,TSFEL raw+diff+shape,"trees, DropCorrelated",2200,256,408,0.8357,0.645606
+InsectWingbeatSound,TSFEL raw+diff+shape,"trees, no tie features",2200,256,408,0.8357,0.640606
 InsectWingbeatSound,catch22,ridge,2200,256,24,0.4293,0.444091
 InsectWingbeatSound,catch22,trees,2200,256,24,0.4293,0.555859
 InsectWingbeatSound,catch22,"trees, DropCorrelated",2200,256,24,0.4293,0.554545
@@ -1100,6 +1308,10 @@ ItalyPowerDemand,TSFEL raw+diff,ridge,1096,24,273,0.1552,0.947813
 ItalyPowerDemand,TSFEL raw+diff,trees,1096,24,273,0.1552,0.933431
 ItalyPowerDemand,TSFEL raw+diff,"trees, DropCorrelated",1096,24,273,0.1552,0.943635
 ItalyPowerDemand,TSFEL raw+diff,"trees, no tie features",1096,24,273,0.1552,0.934208
+ItalyPowerDemand,TSFEL raw+diff+shape,ridge,1096,24,369,0.2214,0.962779
+ItalyPowerDemand,TSFEL raw+diff+shape,trees,1096,24,369,0.2214,0.95345
+ItalyPowerDemand,TSFEL raw+diff+shape,"trees, DropCorrelated",1096,24,369,0.2214,0.956948
+ItalyPowerDemand,TSFEL raw+diff+shape,"trees, no tie features",1096,24,369,0.2214,0.952089
 ItalyPowerDemand,catch22,ridge,1096,24,24,0.0662,0.800583
 ItalyPowerDemand,catch22,trees,1096,24,24,0.0662,0.869193
 ItalyPowerDemand,catch22,"trees, DropCorrelated",1096,24,24,0.0662,0.871137
@@ -1121,6 +1333,10 @@ LargeKitchenAppliances,TSFEL raw+diff,ridge,750,720,312,1.067,0.771733
 LargeKitchenAppliances,TSFEL raw+diff,trees,750,720,312,1.067,0.837067
 LargeKitchenAppliances,TSFEL raw+diff,"trees, DropCorrelated",750,720,312,1.067,0.829867
 LargeKitchenAppliances,TSFEL raw+diff,"trees, no tie features",750,720,312,1.067,0.8328
+LargeKitchenAppliances,TSFEL raw+diff+shape,ridge,750,720,408,1.3012,0.762667
+LargeKitchenAppliances,TSFEL raw+diff+shape,trees,750,720,408,1.3012,0.826133
+LargeKitchenAppliances,TSFEL raw+diff+shape,"trees, DropCorrelated",750,720,408,1.3012,0.818133
+LargeKitchenAppliances,TSFEL raw+diff+shape,"trees, no tie features",750,720,408,1.3012,0.822667
 LargeKitchenAppliances,catch22,ridge,750,720,24,1.7009,0.785867
 LargeKitchenAppliances,catch22,trees,750,720,24,1.7009,0.869867
 LargeKitchenAppliances,catch22,"trees, DropCorrelated",750,720,24,1.7009,0.869333
@@ -1142,6 +1358,10 @@ Lightning2,TSFEL raw+diff,ridge,121,637,312,1.3047,0.659016
 Lightning2,TSFEL raw+diff,trees,121,637,312,1.3047,0.798361
 Lightning2,TSFEL raw+diff,"trees, DropCorrelated",121,637,312,1.3047,0.786885
 Lightning2,TSFEL raw+diff,"trees, no tie features",121,637,312,1.3047,0.783607
+Lightning2,TSFEL raw+diff+shape,ridge,121,637,408,1.6267,0.709836
+Lightning2,TSFEL raw+diff+shape,trees,121,637,408,1.6267,0.821311
+Lightning2,TSFEL raw+diff+shape,"trees, DropCorrelated",121,637,408,1.6267,0.801639
+Lightning2,TSFEL raw+diff+shape,"trees, no tie features",121,637,408,1.6267,0.82459
 Lightning2,catch22,ridge,121,637,24,1.6533,0.686885
 Lightning2,catch22,trees,121,637,24,1.6533,0.793443
 Lightning2,catch22,"trees, DropCorrelated",121,637,24,1.6533,0.790164
@@ -1163,6 +1383,10 @@ Lightning7,TSFEL raw+diff,ridge,143,319,312,0.7693,0.635616
 Lightning7,TSFEL raw+diff,trees,143,319,312,0.7693,0.673973
 Lightning7,TSFEL raw+diff,"trees, DropCorrelated",143,319,312,0.7693,0.671233
 Lightning7,TSFEL raw+diff,"trees, no tie features",143,319,312,0.7693,0.672603
+Lightning7,TSFEL raw+diff+shape,ridge,143,319,408,0.874,0.672603
+Lightning7,TSFEL raw+diff+shape,trees,143,319,408,0.874,0.749315
+Lightning7,TSFEL raw+diff+shape,"trees, DropCorrelated",143,319,408,0.874,0.732877
+Lightning7,TSFEL raw+diff+shape,"trees, no tie features",143,319,408,0.874,0.752055
 Lightning7,catch22,ridge,143,319,24,1.0092,0.580822
 Lightning7,catch22,trees,143,319,24,1.0092,0.661644
 Lightning7,catch22,"trees, DropCorrelated",143,319,24,1.0092,0.672603
@@ -1184,6 +1408,10 @@ Mallat,TSFEL raw+diff,ridge,2400,1024,312,1.6417,0.967463
 Mallat,TSFEL raw+diff,trees,2400,1024,312,1.6417,0.963241
 Mallat,TSFEL raw+diff,"trees, DropCorrelated",2400,1024,312,1.6417,0.9771
 Mallat,TSFEL raw+diff,"trees, no tie features",2400,1024,312,1.6417,0.960554
+Mallat,TSFEL raw+diff+shape,ridge,2400,1024,408,2.8655,0.97177
+Mallat,TSFEL raw+diff+shape,trees,2400,1024,408,2.8655,0.97049
+Mallat,TSFEL raw+diff+shape,"trees, DropCorrelated",2400,1024,408,2.8655,0.982516
+Mallat,TSFEL raw+diff+shape,"trees, no tie features",2400,1024,408,2.8655,0.972026
 Mallat,catch22,ridge,2400,1024,24,1.8447,0.839403
 Mallat,catch22,trees,2400,1024,24,1.8447,0.939019
 Mallat,catch22,"trees, DropCorrelated",2400,1024,24,1.8447,0.939019
@@ -1205,6 +1433,10 @@ Meat,TSFEL raw+diff,ridge,120,448,312,1.1781,0.95
 Meat,TSFEL raw+diff,trees,120,448,312,1.1781,0.933333
 Meat,TSFEL raw+diff,"trees, DropCorrelated",120,448,312,1.1781,0.966667
 Meat,TSFEL raw+diff,"trees, no tie features",120,448,312,1.1781,0.928333
+Meat,TSFEL raw+diff+shape,ridge,120,448,408,0.7673,0.97
+Meat,TSFEL raw+diff+shape,trees,120,448,408,0.7673,0.968333
+Meat,TSFEL raw+diff+shape,"trees, DropCorrelated",120,448,408,0.7673,0.988333
+Meat,TSFEL raw+diff+shape,"trees, no tie features",120,448,408,0.7673,0.973333
 Meat,catch22,ridge,120,448,24,0.8901,0.893333
 Meat,catch22,trees,120,448,24,0.8901,0.933333
 Meat,catch22,"trees, DropCorrelated",120,448,24,0.8901,0.93
@@ -1226,6 +1458,10 @@ MedicalImages,TSFEL raw+diff,ridge,1141,99,312,0.247,0.717895
 MedicalImages,TSFEL raw+diff,trees,1141,99,312,0.247,0.784868
 MedicalImages,TSFEL raw+diff,"trees, DropCorrelated",1141,99,312,0.247,0.787368
 MedicalImages,TSFEL raw+diff,"trees, no tie features",1141,99,312,0.247,0.786711
+MedicalImages,TSFEL raw+diff+shape,ridge,1141,99,408,0.4042,0.715789
+MedicalImages,TSFEL raw+diff+shape,trees,1141,99,408,0.4042,0.794737
+MedicalImages,TSFEL raw+diff+shape,"trees, DropCorrelated",1141,99,408,0.4042,0.796053
+MedicalImages,TSFEL raw+diff+shape,"trees, no tie features",1141,99,408,0.4042,0.795921
 MedicalImages,catch22,ridge,1141,99,24,0.2011,0.582237
 MedicalImages,catch22,trees,1141,99,24,0.2011,0.745
 MedicalImages,catch22,"trees, DropCorrelated",1141,99,24,0.2011,0.748947
@@ -1247,6 +1483,10 @@ MiddlePhalanxOutlineAgeGroup,TSFEL raw+diff,ridge,554,80,312,0.2355,0.705844
 MiddlePhalanxOutlineAgeGroup,TSFEL raw+diff,trees,554,80,312,0.2355,0.720779
 MiddlePhalanxOutlineAgeGroup,TSFEL raw+diff,"trees, DropCorrelated",554,80,312,0.2355,0.714935
 MiddlePhalanxOutlineAgeGroup,TSFEL raw+diff,"trees, no tie features",554,80,312,0.2355,0.713636
+MiddlePhalanxOutlineAgeGroup,TSFEL raw+diff+shape,ridge,554,80,408,0.2644,0.707143
+MiddlePhalanxOutlineAgeGroup,TSFEL raw+diff+shape,trees,554,80,408,0.2644,0.714286
+MiddlePhalanxOutlineAgeGroup,TSFEL raw+diff+shape,"trees, DropCorrelated",554,80,408,0.2644,0.705195
+MiddlePhalanxOutlineAgeGroup,TSFEL raw+diff+shape,"trees, no tie features",554,80,408,0.2644,0.715584
 MiddlePhalanxOutlineAgeGroup,catch22,ridge,554,80,24,0.1609,0.71039
 MiddlePhalanxOutlineAgeGroup,catch22,trees,554,80,24,0.1609,0.695455
 MiddlePhalanxOutlineAgeGroup,catch22,"trees, DropCorrelated",554,80,24,0.1609,0.688312
@@ -1268,6 +1508,10 @@ MiddlePhalanxOutlineCorrect,TSFEL raw+diff,ridge,891,80,312,0.1998,0.805842
 MiddlePhalanxOutlineCorrect,TSFEL raw+diff,trees,891,80,312,0.1998,0.835395
 MiddlePhalanxOutlineCorrect,TSFEL raw+diff,"trees, DropCorrelated",891,80,312,0.1998,0.83677
 MiddlePhalanxOutlineCorrect,TSFEL raw+diff,"trees, no tie features",891,80,312,0.1998,0.82921
+MiddlePhalanxOutlineCorrect,TSFEL raw+diff+shape,ridge,891,80,408,0.2301,0.812715
+MiddlePhalanxOutlineCorrect,TSFEL raw+diff+shape,trees,891,80,408,0.2301,0.846048
+MiddlePhalanxOutlineCorrect,TSFEL raw+diff+shape,"trees, DropCorrelated",891,80,408,0.2301,0.845704
+MiddlePhalanxOutlineCorrect,TSFEL raw+diff+shape,"trees, no tie features",891,80,408,0.2301,0.843986
 MiddlePhalanxOutlineCorrect,catch22,ridge,891,80,24,0.1965,0.747423
 MiddlePhalanxOutlineCorrect,catch22,trees,891,80,24,0.1965,0.790722
 MiddlePhalanxOutlineCorrect,catch22,"trees, DropCorrelated",891,80,24,0.1965,0.790034
@@ -1289,6 +1533,10 @@ MiddlePhalanxTW,TSFEL raw+diff,ridge,553,80,312,0.2428,0.626623
 MiddlePhalanxTW,TSFEL raw+diff,trees,553,80,312,0.2428,0.627273
 MiddlePhalanxTW,TSFEL raw+diff,"trees, DropCorrelated",553,80,312,0.2428,0.625974
 MiddlePhalanxTW,TSFEL raw+diff,"trees, no tie features",553,80,312,0.2428,0.627273
+MiddlePhalanxTW,TSFEL raw+diff+shape,ridge,553,80,408,0.2764,0.627922
+MiddlePhalanxTW,TSFEL raw+diff+shape,trees,553,80,408,0.2764,0.633117
+MiddlePhalanxTW,TSFEL raw+diff+shape,"trees, DropCorrelated",553,80,408,0.2764,0.623377
+MiddlePhalanxTW,TSFEL raw+diff+shape,"trees, no tie features",553,80,408,0.2764,0.635714
 MiddlePhalanxTW,catch22,ridge,553,80,24,0.158,0.625325
 MiddlePhalanxTW,catch22,trees,553,80,24,0.158,0.609091
 MiddlePhalanxTW,catch22,"trees, DropCorrelated",553,80,24,0.158,0.599351
@@ -1310,6 +1558,10 @@ MixedShapesRegularTrain,TSFEL raw+diff,ridge,2925,1024,312,1.58,0.953031
 MixedShapesRegularTrain,TSFEL raw+diff,trees,2925,1024,312,1.58,0.938392
 MixedShapesRegularTrain,TSFEL raw+diff,"trees, DropCorrelated",2925,1024,312,1.58,0.943588
 MixedShapesRegularTrain,TSFEL raw+diff,"trees, no tie features",2925,1024,312,1.58,0.937979
+MixedShapesRegularTrain,TSFEL raw+diff+shape,ridge,2925,1024,408,3.1278,0.964165
+MixedShapesRegularTrain,TSFEL raw+diff+shape,trees,2925,1024,408,3.1278,0.952247
+MixedShapesRegularTrain,TSFEL raw+diff+shape,"trees, DropCorrelated",2925,1024,408,3.1278,0.957196
+MixedShapesRegularTrain,TSFEL raw+diff+shape,"trees, no tie features",2925,1024,408,3.1278,0.952825
 MixedShapesRegularTrain,catch22,ridge,2925,1024,24,2.3593,0.878392
 MixedShapesRegularTrain,catch22,trees,2925,1024,24,2.3593,0.926392
 MixedShapesRegularTrain,catch22,"trees, DropCorrelated",2925,1024,24,2.3593,0.926392
@@ -1331,6 +1583,10 @@ MixedShapesSmallTrain,TSFEL raw+diff,ridge,2525,1024,312,1.5724,0.91666
 MixedShapesSmallTrain,TSFEL raw+diff,trees,2525,1024,312,1.5724,0.90268
 MixedShapesSmallTrain,TSFEL raw+diff,"trees, DropCorrelated",2525,1024,312,1.5724,0.913856
 MixedShapesSmallTrain,TSFEL raw+diff,"trees, no tie features",2525,1024,312,1.5724,0.903258
+MixedShapesSmallTrain,TSFEL raw+diff+shape,ridge,2525,1024,408,3.0155,0.92767
+MixedShapesSmallTrain,TSFEL raw+diff+shape,trees,2525,1024,408,3.0155,0.924866
+MixedShapesSmallTrain,TSFEL raw+diff+shape,"trees, DropCorrelated",2525,1024,408,3.0155,0.932082
+MixedShapesSmallTrain,TSFEL raw+diff+shape,"trees, no tie features",2525,1024,408,3.0155,0.923216
 MixedShapesSmallTrain,catch22,ridge,2525,1024,24,1.9885,0.848495
 MixedShapesSmallTrain,catch22,trees,2525,1024,24,1.9885,0.888124
 MixedShapesSmallTrain,catch22,"trees, DropCorrelated",2525,1024,24,1.9885,0.888124
@@ -1352,6 +1608,10 @@ MoteStrain,TSFEL raw+diff,ridge,1272,84,312,0.2132,0.849521
 MoteStrain,TSFEL raw+diff,trees,1272,84,312,0.2132,0.831949
 MoteStrain,TSFEL raw+diff,"trees, DropCorrelated",1272,84,312,0.2132,0.85016
 MoteStrain,TSFEL raw+diff,"trees, no tie features",1272,84,312,0.2132,0.835783
+MoteStrain,TSFEL raw+diff+shape,ridge,1272,84,408,0.2673,0.850319
+MoteStrain,TSFEL raw+diff+shape,trees,1272,84,408,0.2673,0.869569
+MoteStrain,TSFEL raw+diff+shape,"trees, DropCorrelated",1272,84,408,0.2673,0.883786
+MoteStrain,TSFEL raw+diff+shape,"trees, no tie features",1272,84,408,0.2673,0.866294
 MoteStrain,catch22,ridge,1272,84,24,0.1833,0.838019
 MoteStrain,catch22,trees,1272,84,24,0.1833,0.867971
 MoteStrain,catch22,"trees, DropCorrelated",1272,84,24,0.1833,0.870687
@@ -1373,6 +1633,10 @@ NonInvasiveFetalECGThorax1,TSFEL raw+diff,ridge,3765,750,312,1.1617,0.892875
 NonInvasiveFetalECGThorax1,TSFEL raw+diff,trees,3765,750,312,1.1617,0.905445
 NonInvasiveFetalECGThorax1,TSFEL raw+diff,"trees, DropCorrelated",3765,750,312,1.1617,0.919695
 NonInvasiveFetalECGThorax1,TSFEL raw+diff,"trees, no tie features",3765,750,312,1.1617,0.905191
+NonInvasiveFetalECGThorax1,TSFEL raw+diff+shape,ridge,3765,750,408,2.5098,0.907125
+NonInvasiveFetalECGThorax1,TSFEL raw+diff+shape,trees,3765,750,408,2.5098,0.928397
+NonInvasiveFetalECGThorax1,TSFEL raw+diff+shape,"trees, DropCorrelated",3765,750,408,2.5098,0.934962
+NonInvasiveFetalECGThorax1,TSFEL raw+diff+shape,"trees, no tie features",3765,750,408,2.5098,0.928601
 NonInvasiveFetalECGThorax1,catch22,ridge,3765,750,24,1.5454,0.599949
 NonInvasiveFetalECGThorax1,catch22,trees,3765,750,24,1.5454,0.843919
 NonInvasiveFetalECGThorax1,catch22,"trees, DropCorrelated",3765,750,24,1.5454,0.843919
@@ -1394,6 +1658,10 @@ NonInvasiveFetalECGThorax2,TSFEL raw+diff,ridge,3765,750,312,1.1711,0.88402
 NonInvasiveFetalECGThorax2,TSFEL raw+diff,trees,3765,750,312,1.1711,0.917659
 NonInvasiveFetalECGThorax2,TSFEL raw+diff,"trees, DropCorrelated",3765,750,312,1.1711,0.924326
 NonInvasiveFetalECGThorax2,TSFEL raw+diff,"trees, no tie features",3765,750,312,1.1711,0.918219
+NonInvasiveFetalECGThorax2,TSFEL raw+diff+shape,ridge,3765,750,408,2.3922,0.897812
+NonInvasiveFetalECGThorax2,TSFEL raw+diff+shape,trees,3765,750,408,2.3922,0.937405
+NonInvasiveFetalECGThorax2,TSFEL raw+diff+shape,"trees, DropCorrelated",3765,750,408,2.3922,0.941628
+NonInvasiveFetalECGThorax2,TSFEL raw+diff+shape,"trees, no tie features",3765,750,408,2.3922,0.938473
 NonInvasiveFetalECGThorax2,catch22,ridge,3765,750,24,1.7588,0.690127
 NonInvasiveFetalECGThorax2,catch22,trees,3765,750,24,1.7588,0.877913
 NonInvasiveFetalECGThorax2,catch22,"trees, DropCorrelated",3765,750,24,1.7588,0.877405
@@ -1415,6 +1683,10 @@ OSULeaf,TSFEL raw+diff,ridge,442,427,312,0.7755,0.929752
 OSULeaf,TSFEL raw+diff,trees,442,427,312,0.7755,0.878099
 OSULeaf,TSFEL raw+diff,"trees, DropCorrelated",442,427,312,0.7755,0.907851
 OSULeaf,TSFEL raw+diff,"trees, no tie features",442,427,312,0.7755,0.88719
+OSULeaf,TSFEL raw+diff+shape,ridge,442,427,408,0.6028,0.912397
+OSULeaf,TSFEL raw+diff+shape,trees,442,427,408,0.6028,0.881818
+OSULeaf,TSFEL raw+diff+shape,"trees, DropCorrelated",442,427,408,0.6028,0.904545
+OSULeaf,TSFEL raw+diff+shape,"trees, no tie features",442,427,408,0.6028,0.881405
 OSULeaf,catch22,ridge,442,427,24,1.4189,0.726033
 OSULeaf,catch22,trees,442,427,24,1.4189,0.769421
 OSULeaf,catch22,"trees, DropCorrelated",442,427,24,1.4189,0.769421
@@ -1436,6 +1708,10 @@ OliveOil,TSFEL raw+diff,ridge,60,570,312,1.3029,0.866667
 OliveOil,TSFEL raw+diff,trees,60,570,312,1.3029,0.793333
 OliveOil,TSFEL raw+diff,"trees, DropCorrelated",60,570,312,1.3029,0.826667
 OliveOil,TSFEL raw+diff,"trees, no tie features",60,570,312,1.3029,0.806667
+OliveOil,TSFEL raw+diff+shape,ridge,60,570,408,1.1136,0.893333
+OliveOil,TSFEL raw+diff+shape,trees,60,570,408,1.1136,0.88
+OliveOil,TSFEL raw+diff+shape,"trees, DropCorrelated",60,570,408,1.1136,0.89
+OliveOil,TSFEL raw+diff+shape,"trees, no tie features",60,570,408,1.1136,0.883333
 OliveOil,catch22,ridge,60,570,24,1.3729,0.79
 OliveOil,catch22,trees,60,570,24,1.3729,0.793333
 OliveOil,catch22,"trees, DropCorrelated",60,570,24,1.3729,0.806667
@@ -1457,6 +1733,10 @@ PhalangesOutlinesCorrect,TSFEL raw+diff,ridge,2658,80,312,0.2042,0.802797
 PhalangesOutlinesCorrect,TSFEL raw+diff,trees,2658,80,312,0.2042,0.835198
 PhalangesOutlinesCorrect,TSFEL raw+diff,"trees, DropCorrelated",2658,80,312,0.2042,0.834149
 PhalangesOutlinesCorrect,TSFEL raw+diff,"trees, no tie features",2658,80,312,0.2042,0.833333
+PhalangesOutlinesCorrect,TSFEL raw+diff+shape,ridge,2658,80,408,0.3699,0.815385
+PhalangesOutlinesCorrect,TSFEL raw+diff+shape,trees,2658,80,408,0.3699,0.844872
+PhalangesOutlinesCorrect,TSFEL raw+diff+shape,"trees, DropCorrelated",2658,80,408,0.3699,0.840793
+PhalangesOutlinesCorrect,TSFEL raw+diff+shape,"trees, no tie features",2658,80,408,0.3699,0.842075
 PhalangesOutlinesCorrect,catch22,ridge,2658,80,24,0.2029,0.696154
 PhalangesOutlinesCorrect,catch22,trees,2658,80,24,0.2029,0.793823
 PhalangesOutlinesCorrect,catch22,"trees, DropCorrelated",2658,80,24,0.2029,0.790326
@@ -1478,6 +1758,10 @@ Phoneme,TSFEL raw+diff,ridge,2110,1024,312,1.7063,0.286973
 Phoneme,TSFEL raw+diff,trees,2110,1024,312,1.7063,0.372996
 Phoneme,TSFEL raw+diff,"trees, DropCorrelated",2110,1024,312,1.7063,0.385127
 Phoneme,TSFEL raw+diff,"trees, no tie features",2110,1024,312,1.7063,0.374367
+Phoneme,TSFEL raw+diff+shape,ridge,2110,1024,408,3.4821,0.303217
+Phoneme,TSFEL raw+diff+shape,trees,2110,1024,408,3.4821,0.394462
+Phoneme,TSFEL raw+diff+shape,"trees, DropCorrelated",2110,1024,408,3.4821,0.398629
+Phoneme,TSFEL raw+diff+shape,"trees, no tie features",2110,1024,408,3.4821,0.395306
 Phoneme,catch22,ridge,2110,1024,24,2.3684,0.228059
 Phoneme,catch22,trees,2110,1024,24,2.3684,0.302373
 Phoneme,catch22,"trees, DropCorrelated",2110,1024,24,2.3684,0.300949
@@ -1499,6 +1783,10 @@ PigAirwayPressure,TSFEL raw+diff,ridge,312,2000,312,4.061,0.309615
 PigAirwayPressure,TSFEL raw+diff,trees,312,2000,312,4.061,0.596154
 PigAirwayPressure,TSFEL raw+diff,"trees, DropCorrelated",312,2000,312,4.061,0.61875
 PigAirwayPressure,TSFEL raw+diff,"trees, no tie features",312,2000,312,4.061,0.599519
+PigAirwayPressure,TSFEL raw+diff+shape,ridge,312,2000,408,3.6568,0.207692
+PigAirwayPressure,TSFEL raw+diff+shape,trees,312,2000,408,3.6568,0.541827
+PigAirwayPressure,TSFEL raw+diff+shape,"trees, DropCorrelated",312,2000,408,3.6568,0.499038
+PigAirwayPressure,TSFEL raw+diff+shape,"trees, no tie features",312,2000,408,3.6568,0.547596
 PigAirwayPressure,catch22,ridge,312,2000,24,5.4206,0.123558
 PigAirwayPressure,catch22,trees,312,2000,24,5.4206,0.347596
 PigAirwayPressure,catch22,"trees, DropCorrelated",312,2000,24,5.4206,0.305769
@@ -1520,6 +1808,10 @@ PigArtPressure,TSFEL raw+diff,ridge,312,2000,312,3.5181,0.707692
 PigArtPressure,TSFEL raw+diff,trees,312,2000,312,3.5181,0.911538
 PigArtPressure,TSFEL raw+diff,"trees, DropCorrelated",312,2000,312,3.5181,0.929808
 PigArtPressure,TSFEL raw+diff,"trees, no tie features",312,2000,312,3.5181,0.913942
+PigArtPressure,TSFEL raw+diff+shape,ridge,312,2000,408,4.0472,0.455288
+PigArtPressure,TSFEL raw+diff+shape,trees,312,2000,408,4.0472,0.908173
+PigArtPressure,TSFEL raw+diff+shape,"trees, DropCorrelated",312,2000,408,4.0472,0.913462
+PigArtPressure,TSFEL raw+diff+shape,"trees, no tie features",312,2000,408,4.0472,0.912019
 PigArtPressure,catch22,ridge,312,2000,24,3.9526,0.478846
 PigArtPressure,catch22,trees,312,2000,24,3.9526,0.891346
 PigArtPressure,catch22,"trees, DropCorrelated",312,2000,24,3.9526,0.892788
@@ -1541,6 +1833,10 @@ PigCVP,TSFEL raw+diff,ridge,312,2000,312,4.0487,0.462019
 PigCVP,TSFEL raw+diff,trees,312,2000,312,4.0487,0.790865
 PigCVP,TSFEL raw+diff,"trees, DropCorrelated",312,2000,312,4.0487,0.812981
 PigCVP,TSFEL raw+diff,"trees, no tie features",312,2000,312,4.0487,0.788462
+PigCVP,TSFEL raw+diff+shape,ridge,312,2000,408,3.1426,0.254327
+PigCVP,TSFEL raw+diff+shape,trees,312,2000,408,3.1426,0.765385
+PigCVP,TSFEL raw+diff+shape,"trees, DropCorrelated",312,2000,408,3.1426,0.713462
+PigCVP,TSFEL raw+diff+shape,"trees, no tie features",312,2000,408,3.1426,0.762981
 PigCVP,catch22,ridge,312,2000,24,3.9567,0.283654
 PigCVP,catch22,trees,312,2000,24,3.9567,0.640865
 PigCVP,catch22,"trees, DropCorrelated",312,2000,24,3.9567,0.640865
@@ -1562,6 +1858,10 @@ Plane,TSFEL raw+diff,ridge,210,144,312,0.3346,1.0
 Plane,TSFEL raw+diff,trees,210,144,312,0.3346,0.998095
 Plane,TSFEL raw+diff,"trees, DropCorrelated",210,144,312,0.3346,1.0
 Plane,TSFEL raw+diff,"trees, no tie features",210,144,312,0.3346,0.999048
+Plane,TSFEL raw+diff+shape,ridge,210,144,408,0.4112,1.0
+Plane,TSFEL raw+diff+shape,trees,210,144,408,0.4112,1.0
+Plane,TSFEL raw+diff+shape,"trees, DropCorrelated",210,144,408,0.4112,1.0
+Plane,TSFEL raw+diff+shape,"trees, no tie features",210,144,408,0.4112,1.0
 Plane,catch22,ridge,210,144,24,0.4121,0.967619
 Plane,catch22,trees,210,144,24,0.4121,0.990476
 Plane,catch22,"trees, DropCorrelated",210,144,24,0.4121,0.997143
@@ -1583,6 +1883,10 @@ PowerCons,TSFEL raw+diff,ridge,360,144,312,0.3429,0.943333
 PowerCons,TSFEL raw+diff,trees,360,144,312,0.3429,0.934444
 PowerCons,TSFEL raw+diff,"trees, DropCorrelated",360,144,312,0.3429,0.95
 PowerCons,TSFEL raw+diff,"trees, no tie features",360,144,312,0.3429,0.938333
+PowerCons,TSFEL raw+diff+shape,ridge,360,144,408,0.3234,0.974444
+PowerCons,TSFEL raw+diff+shape,trees,360,144,408,0.3234,0.96
+PowerCons,TSFEL raw+diff+shape,"trees, DropCorrelated",360,144,408,0.3234,0.974444
+PowerCons,TSFEL raw+diff+shape,"trees, no tie features",360,144,408,0.3234,0.962778
 PowerCons,catch22,ridge,360,144,24,0.3257,0.900556
 PowerCons,catch22,trees,360,144,24,0.3257,0.945556
 PowerCons,catch22,"trees, DropCorrelated",360,144,24,0.3257,0.945556
@@ -1604,6 +1908,10 @@ ProximalPhalanxOutlineAgeGroup,TSFEL raw+diff,ridge,605,80,312,0.2175,0.855122
 ProximalPhalanxOutlineAgeGroup,TSFEL raw+diff,trees,605,80,312,0.2175,0.849756
 ProximalPhalanxOutlineAgeGroup,TSFEL raw+diff,"trees, DropCorrelated",605,80,312,0.2175,0.850244
 ProximalPhalanxOutlineAgeGroup,TSFEL raw+diff,"trees, no tie features",605,80,312,0.2175,0.850244
+ProximalPhalanxOutlineAgeGroup,TSFEL raw+diff+shape,ridge,605,80,408,0.2684,0.853171
+ProximalPhalanxOutlineAgeGroup,TSFEL raw+diff+shape,trees,605,80,408,0.2684,0.855122
+ProximalPhalanxOutlineAgeGroup,TSFEL raw+diff+shape,"trees, DropCorrelated",605,80,408,0.2684,0.843415
+ProximalPhalanxOutlineAgeGroup,TSFEL raw+diff+shape,"trees, no tie features",605,80,408,0.2684,0.847317
 ProximalPhalanxOutlineAgeGroup,catch22,ridge,605,80,24,0.1628,0.846341
 ProximalPhalanxOutlineAgeGroup,catch22,trees,605,80,24,0.1628,0.843415
 ProximalPhalanxOutlineAgeGroup,catch22,"trees, DropCorrelated",605,80,24,0.1628,0.832683
@@ -1625,6 +1933,10 @@ ProximalPhalanxOutlineCorrect,TSFEL raw+diff,ridge,891,80,312,0.2862,0.876976
 ProximalPhalanxOutlineCorrect,TSFEL raw+diff,trees,891,80,312,0.2862,0.875945
 ProximalPhalanxOutlineCorrect,TSFEL raw+diff,"trees, DropCorrelated",891,80,312,0.2862,0.87732
 ProximalPhalanxOutlineCorrect,TSFEL raw+diff,"trees, no tie features",891,80,312,0.2862,0.875945
+ProximalPhalanxOutlineCorrect,TSFEL raw+diff+shape,ridge,891,80,408,0.2592,0.879038
+ProximalPhalanxOutlineCorrect,TSFEL raw+diff+shape,trees,891,80,408,0.2592,0.881443
+ProximalPhalanxOutlineCorrect,TSFEL raw+diff+shape,"trees, DropCorrelated",891,80,408,0.2592,0.882131
+ProximalPhalanxOutlineCorrect,TSFEL raw+diff+shape,"trees, no tie features",891,80,408,0.2592,0.880756
 ProximalPhalanxOutlineCorrect,catch22,ridge,891,80,24,0.1909,0.772509
 ProximalPhalanxOutlineCorrect,catch22,trees,891,80,24,0.1909,0.812027
 ProximalPhalanxOutlineCorrect,catch22,"trees, DropCorrelated",891,80,24,0.1909,0.81134
@@ -1646,6 +1958,10 @@ ProximalPhalanxTW,TSFEL raw+diff,ridge,605,80,312,0.2285,0.79122
 ProximalPhalanxTW,TSFEL raw+diff,trees,605,80,312,0.2285,0.818537
 ProximalPhalanxTW,TSFEL raw+diff,"trees, DropCorrelated",605,80,312,0.2285,0.816585
 ProximalPhalanxTW,TSFEL raw+diff,"trees, no tie features",605,80,312,0.2285,0.820976
+ProximalPhalanxTW,TSFEL raw+diff+shape,ridge,605,80,408,0.285,0.792195
+ProximalPhalanxTW,TSFEL raw+diff+shape,trees,605,80,408,0.285,0.814146
+ProximalPhalanxTW,TSFEL raw+diff+shape,"trees, DropCorrelated",605,80,408,0.285,0.813659
+ProximalPhalanxTW,TSFEL raw+diff+shape,"trees, no tie features",605,80,408,0.285,0.816098
 ProximalPhalanxTW,catch22,ridge,605,80,24,0.1767,0.789756
 ProximalPhalanxTW,catch22,trees,605,80,24,0.1767,0.810732
 ProximalPhalanxTW,catch22,"trees, DropCorrelated",605,80,24,0.1767,0.812195
@@ -1667,6 +1983,10 @@ RefrigerationDevices,TSFEL raw+diff,ridge,750,720,312,1.1371,0.679467
 RefrigerationDevices,TSFEL raw+diff,trees,750,720,312,1.1371,0.758133
 RefrigerationDevices,TSFEL raw+diff,"trees, DropCorrelated",750,720,312,1.1371,0.754933
 RefrigerationDevices,TSFEL raw+diff,"trees, no tie features",750,720,312,1.1371,0.750667
+RefrigerationDevices,TSFEL raw+diff+shape,ridge,750,720,408,1.2368,0.675733
+RefrigerationDevices,TSFEL raw+diff+shape,trees,750,720,408,1.2368,0.7416
+RefrigerationDevices,TSFEL raw+diff+shape,"trees, DropCorrelated",750,720,408,1.2368,0.736267
+RefrigerationDevices,TSFEL raw+diff+shape,"trees, no tie features",750,720,408,1.2368,0.74
 RefrigerationDevices,catch22,ridge,750,720,24,1.3844,0.5752
 RefrigerationDevices,catch22,trees,750,720,24,1.3844,0.748533
 RefrigerationDevices,catch22,"trees, DropCorrelated",750,720,24,1.3844,0.747733
@@ -1688,6 +2008,10 @@ Rock,TSFEL raw+diff,ridge,70,2844,312,4.7335,0.758
 Rock,TSFEL raw+diff,trees,70,2844,312,4.7335,0.784
 Rock,TSFEL raw+diff,"trees, DropCorrelated",70,2844,312,4.7335,0.814
 Rock,TSFEL raw+diff,"trees, no tie features",70,2844,312,4.7335,0.774
+Rock,TSFEL raw+diff+shape,ridge,70,2844,408,5.2345,0.832
+Rock,TSFEL raw+diff+shape,trees,70,2844,408,5.2345,0.806
+Rock,TSFEL raw+diff+shape,"trees, DropCorrelated",70,2844,408,5.2345,0.834
+Rock,TSFEL raw+diff+shape,"trees, no tie features",70,2844,408,5.2345,0.804
 Rock,catch22,ridge,70,2844,24,6.3194,0.776
 Rock,catch22,trees,70,2844,24,6.3194,0.732
 Rock,catch22,"trees, DropCorrelated",70,2844,24,6.3194,0.732
@@ -1709,6 +2033,10 @@ ScreenType,TSFEL raw+diff,ridge,750,720,312,1.0647,0.562933
 ScreenType,TSFEL raw+diff,trees,750,720,312,1.0647,0.634933
 ScreenType,TSFEL raw+diff,"trees, DropCorrelated",750,720,312,1.0647,0.646933
 ScreenType,TSFEL raw+diff,"trees, no tie features",750,720,312,1.0647,0.6368
+ScreenType,TSFEL raw+diff+shape,ridge,750,720,408,1.2168,0.5464
+ScreenType,TSFEL raw+diff+shape,trees,750,720,408,1.2168,0.646133
+ScreenType,TSFEL raw+diff+shape,"trees, DropCorrelated",750,720,408,1.2168,0.643467
+ScreenType,TSFEL raw+diff+shape,"trees, no tie features",750,720,408,1.2168,0.650133
 ScreenType,catch22,ridge,750,720,24,1.4767,0.480533
 ScreenType,catch22,trees,750,720,24,1.4767,0.5848
 ScreenType,catch22,"trees, DropCorrelated",750,720,24,1.4767,0.5848
@@ -1730,6 +2058,10 @@ SemgHandGenderCh2,TSFEL raw+diff,ridge,900,1500,312,2.639,0.862833
 SemgHandGenderCh2,TSFEL raw+diff,trees,900,1500,312,2.639,0.9115
 SemgHandGenderCh2,TSFEL raw+diff,"trees, DropCorrelated",900,1500,312,2.639,0.914167
 SemgHandGenderCh2,TSFEL raw+diff,"trees, no tie features",900,1500,312,2.639,0.912333
+SemgHandGenderCh2,TSFEL raw+diff+shape,ridge,900,1500,408,3.0257,0.925667
+SemgHandGenderCh2,TSFEL raw+diff+shape,trees,900,1500,408,3.0257,0.958167
+SemgHandGenderCh2,TSFEL raw+diff+shape,"trees, DropCorrelated",900,1500,408,3.0257,0.970667
+SemgHandGenderCh2,TSFEL raw+diff+shape,"trees, no tie features",900,1500,408,3.0257,0.961833
 SemgHandGenderCh2,catch22,ridge,900,1500,24,3.6999,0.8345
 SemgHandGenderCh2,catch22,trees,900,1500,24,3.6999,0.925333
 SemgHandGenderCh2,catch22,"trees, DropCorrelated",900,1500,24,3.6999,0.921833
@@ -1751,6 +2083,10 @@ SemgHandMovementCh2,TSFEL raw+diff,ridge,900,1500,312,2.6558,0.575556
 SemgHandMovementCh2,TSFEL raw+diff,trees,900,1500,312,2.6558,0.763333
 SemgHandMovementCh2,TSFEL raw+diff,"trees, DropCorrelated",900,1500,312,2.6558,0.803556
 SemgHandMovementCh2,TSFEL raw+diff,"trees, no tie features",900,1500,312,2.6558,0.764667
+SemgHandMovementCh2,TSFEL raw+diff+shape,ridge,900,1500,408,2.6387,0.649778
+SemgHandMovementCh2,TSFEL raw+diff+shape,trees,900,1500,408,2.6387,0.883333
+SemgHandMovementCh2,TSFEL raw+diff+shape,"trees, DropCorrelated",900,1500,408,2.6387,0.904889
+SemgHandMovementCh2,TSFEL raw+diff+shape,"trees, no tie features",900,1500,408,2.6387,0.889556
 SemgHandMovementCh2,catch22,ridge,900,1500,24,3.3925,0.569333
 SemgHandMovementCh2,catch22,trees,900,1500,24,3.3925,0.832667
 SemgHandMovementCh2,catch22,"trees, DropCorrelated",900,1500,24,3.3925,0.819333
@@ -1772,6 +2108,10 @@ SemgHandSubjectCh2,TSFEL raw+diff,ridge,900,1500,312,3.1618,0.800889
 SemgHandSubjectCh2,TSFEL raw+diff,trees,900,1500,312,3.1618,0.86
 SemgHandSubjectCh2,TSFEL raw+diff,"trees, DropCorrelated",900,1500,312,3.1618,0.875778
 SemgHandSubjectCh2,TSFEL raw+diff,"trees, no tie features",900,1500,312,3.1618,0.862222
+SemgHandSubjectCh2,TSFEL raw+diff+shape,ridge,900,1500,408,3.0319,0.908222
+SemgHandSubjectCh2,TSFEL raw+diff+shape,trees,900,1500,408,3.0319,0.945333
+SemgHandSubjectCh2,TSFEL raw+diff+shape,"trees, DropCorrelated",900,1500,408,3.0319,0.955111
+SemgHandSubjectCh2,TSFEL raw+diff+shape,"trees, no tie features",900,1500,408,3.0319,0.947556
 SemgHandSubjectCh2,catch22,ridge,900,1500,24,3.4944,0.758889
 SemgHandSubjectCh2,catch22,trees,900,1500,24,3.4944,0.890667
 SemgHandSubjectCh2,catch22,"trees, DropCorrelated",900,1500,24,3.4944,0.884667
@@ -1793,6 +2133,10 @@ ShapeletSim,TSFEL raw+diff,ridge,200,500,312,0.9799,0.962778
 ShapeletSim,TSFEL raw+diff,trees,200,500,312,0.9799,0.989444
 ShapeletSim,TSFEL raw+diff,"trees, DropCorrelated",200,500,312,0.9799,0.988333
 ShapeletSim,TSFEL raw+diff,"trees, no tie features",200,500,312,0.9799,0.982222
+ShapeletSim,TSFEL raw+diff+shape,ridge,200,500,408,1.0724,0.964444
+ShapeletSim,TSFEL raw+diff+shape,trees,200,500,408,1.0724,0.988889
+ShapeletSim,TSFEL raw+diff+shape,"trees, DropCorrelated",200,500,408,1.0724,0.988889
+ShapeletSim,TSFEL raw+diff+shape,"trees, no tie features",200,500,408,1.0724,0.978333
 ShapeletSim,catch22,ridge,200,500,24,0.884,0.987222
 ShapeletSim,catch22,trees,200,500,24,0.884,1.0
 ShapeletSim,catch22,"trees, DropCorrelated",200,500,24,0.884,0.979444
@@ -1814,6 +2158,10 @@ ShapesAll,TSFEL raw+diff,ridge,1200,512,312,0.7574,0.795667
 ShapesAll,TSFEL raw+diff,trees,1200,512,312,0.7574,0.851
 ShapesAll,TSFEL raw+diff,"trees, DropCorrelated",1200,512,312,0.7574,0.878833
 ShapesAll,TSFEL raw+diff,"trees, no tie features",1200,512,312,0.7574,0.846667
+ShapesAll,TSFEL raw+diff+shape,ridge,1200,512,408,0.896,0.8255
+ShapesAll,TSFEL raw+diff+shape,trees,1200,512,408,0.896,0.873333
+ShapesAll,TSFEL raw+diff+shape,"trees, DropCorrelated",1200,512,408,0.896,0.891
+ShapesAll,TSFEL raw+diff+shape,"trees, no tie features",1200,512,408,0.896,0.874833
 ShapesAll,catch22,ridge,1200,512,24,0.8725,0.504
 ShapesAll,catch22,trees,1200,512,24,0.8725,0.833
 ShapesAll,catch22,"trees, DropCorrelated",1200,512,24,0.8725,0.833
@@ -1835,6 +2183,10 @@ SmallKitchenAppliances,TSFEL raw+diff,ridge,750,720,312,1.0516,0.800267
 SmallKitchenAppliances,TSFEL raw+diff,trees,750,720,312,1.0516,0.816267
 SmallKitchenAppliances,TSFEL raw+diff,"trees, DropCorrelated",750,720,312,1.0516,0.82
 SmallKitchenAppliances,TSFEL raw+diff,"trees, no tie features",750,720,312,1.0516,0.809333
+SmallKitchenAppliances,TSFEL raw+diff+shape,ridge,750,720,408,1.2016,0.800533
+SmallKitchenAppliances,TSFEL raw+diff+shape,trees,750,720,408,1.2016,0.834133
+SmallKitchenAppliances,TSFEL raw+diff+shape,"trees, DropCorrelated",750,720,408,1.2016,0.838133
+SmallKitchenAppliances,TSFEL raw+diff+shape,"trees, no tie features",750,720,408,1.2016,0.832
 SmallKitchenAppliances,catch22,ridge,750,720,24,1.5178,0.8024
 SmallKitchenAppliances,catch22,trees,750,720,24,1.5178,0.8304
 SmallKitchenAppliances,catch22,"trees, DropCorrelated",750,720,24,1.5178,0.8304
@@ -1856,6 +2208,10 @@ SmoothSubspace,TSFEL raw+diff,ridge,300,15,264,0.1622,0.941333
 SmoothSubspace,TSFEL raw+diff,trees,300,15,264,0.1622,0.934
 SmoothSubspace,TSFEL raw+diff,"trees, DropCorrelated",300,15,264,0.1622,0.963333
 SmoothSubspace,TSFEL raw+diff,"trees, no tie features",300,15,264,0.1622,0.934667
+SmoothSubspace,TSFEL raw+diff+shape,ridge,300,15,360,0.1645,0.968
+SmoothSubspace,TSFEL raw+diff+shape,trees,300,15,360,0.1645,0.967333
+SmoothSubspace,TSFEL raw+diff+shape,"trees, DropCorrelated",300,15,360,0.1645,0.983333
+SmoothSubspace,TSFEL raw+diff+shape,"trees, no tie features",300,15,360,0.1645,0.967333
 SmoothSubspace,catch22,ridge,300,15,24,0.0474,0.884
 SmoothSubspace,catch22,trees,300,15,24,0.0474,0.918
 SmoothSubspace,catch22,"trees, DropCorrelated",300,15,24,0.0474,0.916667
@@ -1877,6 +2233,10 @@ SonyAIBORobotSurface1,TSFEL raw+diff,ridge,621,70,312,0.216,0.929617
 SonyAIBORobotSurface1,TSFEL raw+diff,trees,621,70,312,0.216,0.935108
 SonyAIBORobotSurface1,TSFEL raw+diff,"trees, DropCorrelated",621,70,312,0.216,0.949584
 SonyAIBORobotSurface1,TSFEL raw+diff,"trees, no tie features",621,70,312,0.216,0.935607
+SonyAIBORobotSurface1,TSFEL raw+diff+shape,ridge,621,70,408,0.2496,0.937937
+SonyAIBORobotSurface1,TSFEL raw+diff+shape,trees,621,70,408,0.2496,0.941597
+SonyAIBORobotSurface1,TSFEL raw+diff+shape,"trees, DropCorrelated",621,70,408,0.2496,0.96223
+SonyAIBORobotSurface1,TSFEL raw+diff+shape,"trees, no tie features",621,70,408,0.2496,0.941764
 SonyAIBORobotSurface1,catch22,ridge,621,70,24,0.1635,0.884859
 SonyAIBORobotSurface1,catch22,trees,621,70,24,0.1635,0.893844
 SonyAIBORobotSurface1,catch22,"trees, DropCorrelated",621,70,24,0.1635,0.897837
@@ -1898,6 +2258,10 @@ SonyAIBORobotSurface2,TSFEL raw+diff,ridge,980,65,312,0.1755,0.93893
 SonyAIBORobotSurface2,TSFEL raw+diff,trees,980,65,312,0.1755,0.934208
 SonyAIBORobotSurface2,TSFEL raw+diff,"trees, DropCorrelated",980,65,312,0.1755,0.941553
 SonyAIBORobotSurface2,TSFEL raw+diff,"trees, no tie features",980,65,312,0.1755,0.933263
+SonyAIBORobotSurface2,TSFEL raw+diff+shape,ridge,980,65,408,0.2123,0.944281
+SonyAIBORobotSurface2,TSFEL raw+diff+shape,trees,980,65,408,0.2123,0.939244
+SonyAIBORobotSurface2,TSFEL raw+diff+shape,"trees, DropCorrelated",980,65,408,0.2123,0.944281
+SonyAIBORobotSurface2,TSFEL raw+diff+shape,"trees, no tie features",980,65,408,0.2123,0.940399
 SonyAIBORobotSurface2,catch22,ridge,980,65,24,0.1544,0.871459
 SonyAIBORobotSurface2,catch22,trees,980,65,24,0.1544,0.906086
 SonyAIBORobotSurface2,catch22,"trees, DropCorrelated",980,65,24,0.1544,0.909969
@@ -1919,6 +2283,10 @@ StarLightCurves,TSFEL raw+diff,ridge,9236,1024,312,1.4037,0.975291
 StarLightCurves,TSFEL raw+diff,trees,9236,1024,312,1.4037,0.978885
 StarLightCurves,TSFEL raw+diff,"trees, DropCorrelated",9236,1024,312,1.4037,0.979966
 StarLightCurves,TSFEL raw+diff,"trees, no tie features",9236,1024,312,1.4037,0.978837
+StarLightCurves,TSFEL raw+diff+shape,ridge,9236,1024,408,1.7358,0.978145
+StarLightCurves,TSFEL raw+diff+shape,trees,9236,1024,408,1.7358,0.979444
+StarLightCurves,TSFEL raw+diff+shape,"trees, DropCorrelated",9236,1024,408,1.7358,0.980148
+StarLightCurves,TSFEL raw+diff+shape,"trees, no tie features",9236,1024,408,1.7358,0.979383
 StarLightCurves,catch22,ridge,9236,1024,24,1.6892,0.941489
 StarLightCurves,catch22,trees,9236,1024,24,1.6892,0.968516
 StarLightCurves,catch22,"trees, DropCorrelated",9236,1024,24,1.6892,0.967788
@@ -1940,6 +2308,10 @@ Strawberry,TSFEL raw+diff,ridge,983,235,312,0.3754,0.95027
 Strawberry,TSFEL raw+diff,trees,983,235,312,0.3754,0.948919
 Strawberry,TSFEL raw+diff,"trees, DropCorrelated",983,235,312,0.3754,0.952432
 Strawberry,TSFEL raw+diff,"trees, no tie features",983,235,312,0.3754,0.949189
+Strawberry,TSFEL raw+diff+shape,ridge,983,235,408,0.412,0.967027
+Strawberry,TSFEL raw+diff+shape,trees,983,235,408,0.412,0.962432
+Strawberry,TSFEL raw+diff+shape,"trees, DropCorrelated",983,235,408,0.412,0.963243
+Strawberry,TSFEL raw+diff+shape,"trees, no tie features",983,235,408,0.412,0.961892
 Strawberry,catch22,ridge,983,235,24,0.3801,0.867838
 Strawberry,catch22,trees,983,235,24,0.3801,0.941081
 Strawberry,catch22,"trees, DropCorrelated",983,235,24,0.3801,0.941081
@@ -1961,6 +2333,10 @@ SwedishLeaf,TSFEL raw+diff,ridge,1125,128,312,0.2693,0.91696
 SwedishLeaf,TSFEL raw+diff,trees,1125,128,312,0.2693,0.94992
 SwedishLeaf,TSFEL raw+diff,"trees, DropCorrelated",1125,128,312,0.2693,0.95872
 SwedishLeaf,TSFEL raw+diff,"trees, no tie features",1125,128,312,0.2693,0.95056
+SwedishLeaf,TSFEL raw+diff+shape,ridge,1125,128,408,0.3519,0.92976
+SwedishLeaf,TSFEL raw+diff+shape,trees,1125,128,408,0.3519,0.95504
+SwedishLeaf,TSFEL raw+diff+shape,"trees, DropCorrelated",1125,128,408,0.3519,0.96384
+SwedishLeaf,TSFEL raw+diff+shape,"trees, no tie features",1125,128,408,0.3519,0.95712
 SwedishLeaf,catch22,ridge,1125,128,24,0.2099,0.692
 SwedishLeaf,catch22,trees,1125,128,24,0.2099,0.89584
 SwedishLeaf,catch22,"trees, DropCorrelated",1125,128,24,0.2099,0.89824
@@ -1982,6 +2358,10 @@ Symbols,TSFEL raw+diff,ridge,1020,398,312,0.6456,0.946131
 Symbols,TSFEL raw+diff,trees,1020,398,312,0.6456,0.963417
 Symbols,TSFEL raw+diff,"trees, DropCorrelated",1020,398,312,0.6456,0.965628
 Symbols,TSFEL raw+diff,"trees, no tie features",1020,398,312,0.6456,0.963317
+Symbols,TSFEL raw+diff+shape,ridge,1020,398,408,0.8516,0.941106
+Symbols,TSFEL raw+diff+shape,trees,1020,398,408,0.8516,0.964322
+Symbols,TSFEL raw+diff+shape,"trees, DropCorrelated",1020,398,408,0.8516,0.96392
+Symbols,TSFEL raw+diff+shape,"trees, no tie features",1020,398,408,0.8516,0.965829
 Symbols,catch22,ridge,1020,398,24,0.7299,0.899598
 Symbols,catch22,trees,1020,398,24,0.7299,0.960905
 Symbols,catch22,"trees, DropCorrelated",1020,398,24,0.7299,0.956784
@@ -2003,6 +2383,10 @@ SyntheticControl,TSFEL raw+diff,ridge,600,60,309,0.2031,0.965
 SyntheticControl,TSFEL raw+diff,trees,600,60,309,0.2031,0.985333
 SyntheticControl,TSFEL raw+diff,"trees, DropCorrelated",600,60,309,0.2031,0.992667
 SyntheticControl,TSFEL raw+diff,"trees, no tie features",600,60,309,0.2031,0.984
+SyntheticControl,TSFEL raw+diff+shape,ridge,600,60,405,0.2833,0.985333
+SyntheticControl,TSFEL raw+diff+shape,trees,600,60,405,0.2833,0.989333
+SyntheticControl,TSFEL raw+diff+shape,"trees, DropCorrelated",600,60,405,0.2833,0.994333
+SyntheticControl,TSFEL raw+diff+shape,"trees, no tie features",600,60,405,0.2833,0.989333
 SyntheticControl,catch22,ridge,600,60,24,0.1179,0.913667
 SyntheticControl,catch22,trees,600,60,24,0.1179,0.980333
 SyntheticControl,catch22,"trees, DropCorrelated",600,60,24,0.1179,0.973333
@@ -2024,6 +2408,10 @@ ToeSegmentation1,TSFEL raw+diff,ridge,268,277,312,0.507,0.871491
 ToeSegmentation1,TSFEL raw+diff,trees,268,277,312,0.507,0.887281
 ToeSegmentation1,TSFEL raw+diff,"trees, DropCorrelated",268,277,312,0.507,0.897368
 ToeSegmentation1,TSFEL raw+diff,"trees, no tie features",268,277,312,0.507,0.885965
+ToeSegmentation1,TSFEL raw+diff+shape,ridge,268,277,408,0.5356,0.860526
+ToeSegmentation1,TSFEL raw+diff+shape,trees,268,277,408,0.5356,0.878947
+ToeSegmentation1,TSFEL raw+diff+shape,"trees, DropCorrelated",268,277,408,0.5356,0.890789
+ToeSegmentation1,TSFEL raw+diff+shape,"trees, no tie features",268,277,408,0.5356,0.880702
 ToeSegmentation1,catch22,ridge,268,277,24,0.5769,0.730263
 ToeSegmentation1,catch22,trees,268,277,24,0.5769,0.825439
 ToeSegmentation1,catch22,"trees, DropCorrelated",268,277,24,0.5769,0.825439
@@ -2045,6 +2433,10 @@ ToeSegmentation2,TSFEL raw+diff,ridge,166,343,312,0.598,0.834615
 ToeSegmentation2,TSFEL raw+diff,trees,166,343,312,0.598,0.873846
 ToeSegmentation2,TSFEL raw+diff,"trees, DropCorrelated",166,343,312,0.598,0.870769
 ToeSegmentation2,TSFEL raw+diff,"trees, no tie features",166,343,312,0.598,0.873846
+ToeSegmentation2,TSFEL raw+diff+shape,ridge,166,343,408,0.6839,0.807692
+ToeSegmentation2,TSFEL raw+diff+shape,trees,166,343,408,0.6839,0.881538
+ToeSegmentation2,TSFEL raw+diff+shape,"trees, DropCorrelated",166,343,408,0.6839,0.866154
+ToeSegmentation2,TSFEL raw+diff+shape,"trees, no tie features",166,343,408,0.6839,0.876154
 ToeSegmentation2,catch22,ridge,166,343,24,0.6052,0.832308
 ToeSegmentation2,catch22,trees,166,343,24,0.6052,0.86
 ToeSegmentation2,catch22,"trees, DropCorrelated",166,343,24,0.6052,0.86
@@ -2066,6 +2458,10 @@ Trace,TSFEL raw+diff,ridge,200,275,312,0.5026,1.0
 Trace,TSFEL raw+diff,trees,200,275,312,0.5026,1.0
 Trace,TSFEL raw+diff,"trees, DropCorrelated",200,275,312,0.5026,1.0
 Trace,TSFEL raw+diff,"trees, no tie features",200,275,312,0.5026,1.0
+Trace,TSFEL raw+diff+shape,ridge,200,275,408,0.4902,1.0
+Trace,TSFEL raw+diff+shape,trees,200,275,408,0.4902,1.0
+Trace,TSFEL raw+diff+shape,"trees, DropCorrelated",200,275,408,0.4902,1.0
+Trace,TSFEL raw+diff+shape,"trees, no tie features",200,275,408,0.4902,1.0
 Trace,catch22,ridge,200,275,24,0.5776,0.995
 Trace,catch22,trees,200,275,24,0.5776,0.999
 Trace,catch22,"trees, DropCorrelated",200,275,24,0.5776,0.999
@@ -2087,6 +2483,10 @@ TwoLeadECG,TSFEL raw+diff,ridge,1162,82,312,0.2009,0.973749
 TwoLeadECG,TSFEL raw+diff,trees,1162,82,312,0.2009,0.927919
 TwoLeadECG,TSFEL raw+diff,"trees, DropCorrelated",1162,82,312,0.2009,0.955312
 TwoLeadECG,TSFEL raw+diff,"trees, no tie features",1162,82,312,0.2009,0.910272
+TwoLeadECG,TSFEL raw+diff+shape,ridge,1162,82,408,0.2601,0.971203
+TwoLeadECG,TSFEL raw+diff+shape,trees,1162,82,408,0.2601,0.926427
+TwoLeadECG,TSFEL raw+diff+shape,"trees, DropCorrelated",1162,82,408,0.2601,0.956892
+TwoLeadECG,TSFEL raw+diff+shape,"trees, no tie features",1162,82,408,0.2601,0.912379
 TwoLeadECG,catch22,ridge,1162,82,24,0.1684,0.826953
 TwoLeadECG,catch22,trees,1162,82,24,0.1684,0.822212
 TwoLeadECG,catch22,"trees, DropCorrelated",1162,82,24,0.1684,0.829412
@@ -2108,6 +2508,10 @@ TwoPatterns,TSFEL raw+diff,ridge,5000,128,312,0.2971,0.780025
 TwoPatterns,TSFEL raw+diff,trees,5000,128,312,0.2971,0.75725
 TwoPatterns,TSFEL raw+diff,"trees, DropCorrelated",5000,128,312,0.2971,0.766775
 TwoPatterns,TSFEL raw+diff,"trees, no tie features",5000,128,312,0.2971,0.759275
+TwoPatterns,TSFEL raw+diff+shape,ridge,5000,128,408,0.3162,0.9997
+TwoPatterns,TSFEL raw+diff+shape,trees,5000,128,408,0.3162,0.997775
+TwoPatterns,TSFEL raw+diff+shape,"trees, DropCorrelated",5000,128,408,0.3162,0.9979
+TwoPatterns,TSFEL raw+diff+shape,"trees, no tie features",5000,128,408,0.3162,0.99775
 TwoPatterns,catch22,ridge,5000,128,24,0.213,0.788625
 TwoPatterns,catch22,trees,5000,128,24,0.213,0.854925
 TwoPatterns,catch22,"trees, DropCorrelated",5000,128,24,0.213,0.85825
@@ -2129,6 +2533,10 @@ UMD,TSFEL raw+diff,ridge,180,150,312,0.3508,0.894444
 UMD,TSFEL raw+diff,trees,180,150,312,0.3508,0.922222
 UMD,TSFEL raw+diff,"trees, DropCorrelated",180,150,312,0.3508,0.958333
 UMD,TSFEL raw+diff,"trees, no tie features",180,150,312,0.3508,0.913194
+UMD,TSFEL raw+diff+shape,ridge,180,150,408,0.4408,0.948611
+UMD,TSFEL raw+diff+shape,trees,180,150,408,0.4408,0.954861
+UMD,TSFEL raw+diff+shape,"trees, DropCorrelated",180,150,408,0.4408,0.961806
+UMD,TSFEL raw+diff+shape,"trees, no tie features",180,150,408,0.4408,0.963194
 UMD,catch22,ridge,180,150,24,0.2973,0.76875
 UMD,catch22,trees,180,150,24,0.2973,0.909722
 UMD,catch22,"trees, DropCorrelated",180,150,24,0.2973,0.878472
@@ -2150,6 +2558,10 @@ UWaveGestureLibraryAll,TSFEL raw+diff,ridge,4478,945,312,1.351,0.864657
 UWaveGestureLibraryAll,TSFEL raw+diff,trees,4478,945,312,1.351,0.832049
 UWaveGestureLibraryAll,TSFEL raw+diff,"trees, DropCorrelated",4478,945,312,1.351,0.856896
 UWaveGestureLibraryAll,TSFEL raw+diff,"trees, no tie features",4478,945,312,1.351,0.82627
+UWaveGestureLibraryAll,TSFEL raw+diff+shape,ridge,4478,945,408,1.5509,0.944584
+UWaveGestureLibraryAll,TSFEL raw+diff+shape,trees,4478,945,408,1.5509,0.961669
+UWaveGestureLibraryAll,TSFEL raw+diff+shape,"trees, DropCorrelated",4478,945,408,1.5509,0.964796
+UWaveGestureLibraryAll,TSFEL raw+diff+shape,"trees, no tie features",4478,945,408,1.5509,0.960218
 UWaveGestureLibraryAll,catch22,ridge,4478,945,24,1.6602,0.670659
 UWaveGestureLibraryAll,catch22,trees,4478,945,24,1.6602,0.816918
 UWaveGestureLibraryAll,catch22,"trees, DropCorrelated",4478,945,24,1.6602,0.816918
@@ -2171,6 +2583,10 @@ UWaveGestureLibraryX,TSFEL raw+diff,ridge,4478,315,312,0.476,0.788889
 UWaveGestureLibraryX,TSFEL raw+diff,trees,4478,315,312,0.476,0.779341
 UWaveGestureLibraryX,TSFEL raw+diff,"trees, DropCorrelated",4478,315,312,0.476,0.804858
 UWaveGestureLibraryX,TSFEL raw+diff,"trees, no tie features",4478,315,312,0.476,0.763735
+UWaveGestureLibraryX,TSFEL raw+diff+shape,ridge,4478,315,408,0.6235,0.821831
+UWaveGestureLibraryX,TSFEL raw+diff+shape,trees,4478,315,408,0.6235,0.8323
+UWaveGestureLibraryX,TSFEL raw+diff+shape,"trees, DropCorrelated",4478,315,408,0.6235,0.845394
+UWaveGestureLibraryX,TSFEL raw+diff+shape,"trees, no tie features",4478,315,408,0.6235,0.82172
 UWaveGestureLibraryX,catch22,ridge,4478,315,24,0.613,0.6256
 UWaveGestureLibraryX,catch22,trees,4478,315,24,0.613,0.771357
 UWaveGestureLibraryX,catch22,"trees, DropCorrelated",4478,315,24,0.613,0.771357
@@ -2192,6 +2608,10 @@ UWaveGestureLibraryY,TSFEL raw+diff,ridge,4478,315,312,0.4802,0.695059
 UWaveGestureLibraryY,TSFEL raw+diff,trees,4478,315,312,0.4802,0.712898
 UWaveGestureLibraryY,TSFEL raw+diff,"trees, DropCorrelated",4478,315,312,0.4802,0.738303
 UWaveGestureLibraryY,TSFEL raw+diff,"trees, no tie features",4478,315,312,0.4802,0.707286
+UWaveGestureLibraryY,TSFEL raw+diff+shape,ridge,4478,315,408,0.6464,0.73057
+UWaveGestureLibraryY,TSFEL raw+diff+shape,trees,4478,315,408,0.6464,0.78244
+UWaveGestureLibraryY,TSFEL raw+diff+shape,"trees, DropCorrelated",4478,315,408,0.6464,0.790983
+UWaveGestureLibraryY,TSFEL raw+diff+shape,"trees, no tie features",4478,315,408,0.6464,0.779062
 UWaveGestureLibraryY,catch22,ridge,4478,315,24,0.6346,0.541904
 UWaveGestureLibraryY,catch22,trees,4478,315,24,0.6346,0.709017
 UWaveGestureLibraryY,catch22,"trees, DropCorrelated",4478,315,24,0.6346,0.709017
@@ -2213,6 +2633,10 @@ UWaveGestureLibraryZ,TSFEL raw+diff,ridge,4478,315,312,0.482,0.719765
 UWaveGestureLibraryZ,TSFEL raw+diff,trees,4478,315,312,0.482,0.736097
 UWaveGestureLibraryZ,TSFEL raw+diff,"trees, DropCorrelated",4478,315,312,0.482,0.758626
 UWaveGestureLibraryZ,TSFEL raw+diff,"trees, no tie features",4478,315,312,0.482,0.723032
+UWaveGestureLibraryZ,TSFEL raw+diff+shape,ridge,4478,315,408,0.5751,0.737661
+UWaveGestureLibraryZ,TSFEL raw+diff+shape,trees,4478,315,408,0.5751,0.779369
+UWaveGestureLibraryZ,TSFEL raw+diff+shape,"trees, DropCorrelated",4478,315,408,0.5751,0.790815
+UWaveGestureLibraryZ,TSFEL raw+diff+shape,"trees, no tie features",4478,315,408,0.5751,0.768509
 UWaveGestureLibraryZ,catch22,ridge,4478,315,24,0.6382,0.596706
 UWaveGestureLibraryZ,catch22,trees,4478,315,24,0.6382,0.711055
 UWaveGestureLibraryZ,catch22,"trees, DropCorrelated",4478,315,24,0.6382,0.710302
@@ -2234,6 +2658,10 @@ Wafer,TSFEL raw+diff,ridge,7164,152,312,0.2743,0.999854
 Wafer,TSFEL raw+diff,trees,7164,152,312,0.2743,1.0
 Wafer,TSFEL raw+diff,"trees, DropCorrelated",7164,152,312,0.2743,1.0
 Wafer,TSFEL raw+diff,"trees, no tie features",7164,152,312,0.2743,1.0
+Wafer,TSFEL raw+diff+shape,ridge,7164,152,408,0.3434,0.999465
+Wafer,TSFEL raw+diff+shape,trees,7164,152,408,0.3434,1.0
+Wafer,TSFEL raw+diff+shape,"trees, DropCorrelated",7164,152,408,0.3434,0.999984
+Wafer,TSFEL raw+diff+shape,"trees, no tie features",7164,152,408,0.3434,1.0
 Wafer,catch22,ridge,7164,152,24,0.2827,0.991402
 Wafer,catch22,trees,7164,152,24,0.2827,0.997794
 Wafer,catch22,"trees, DropCorrelated",7164,152,24,0.2827,0.997988
@@ -2255,6 +2683,10 @@ Wine,TSFEL raw+diff,ridge,111,234,312,0.5114,0.785185
 Wine,TSFEL raw+diff,trees,111,234,312,0.5114,0.814815
 Wine,TSFEL raw+diff,"trees, DropCorrelated",111,234,312,0.5114,0.781481
 Wine,TSFEL raw+diff,"trees, no tie features",111,234,312,0.5114,0.809259
+Wine,TSFEL raw+diff+shape,ridge,111,234,408,0.5482,0.840741
+Wine,TSFEL raw+diff+shape,trees,111,234,408,0.5482,0.846296
+Wine,TSFEL raw+diff+shape,"trees, DropCorrelated",111,234,408,0.5482,0.824074
+Wine,TSFEL raw+diff+shape,"trees, no tie features",111,234,408,0.5482,0.838889
 Wine,catch22,ridge,111,234,24,0.3552,0.677778
 Wine,catch22,trees,111,234,24,0.3552,0.801852
 Wine,catch22,"trees, DropCorrelated",111,234,24,0.3552,0.803704
@@ -2276,6 +2708,10 @@ WordSynonyms,TSFEL raw+diff,ridge,905,270,312,0.4298,0.492163
 WordSynonyms,TSFEL raw+diff,trees,905,270,312,0.4298,0.579781
 WordSynonyms,TSFEL raw+diff,"trees, DropCorrelated",905,270,312,0.4298,0.611285
 WordSynonyms,TSFEL raw+diff,"trees, no tie features",905,270,312,0.4298,0.583072
+WordSynonyms,TSFEL raw+diff+shape,ridge,905,270,408,0.5482,0.579937
+WordSynonyms,TSFEL raw+diff+shape,trees,905,270,408,0.5482,0.669436
+WordSynonyms,TSFEL raw+diff+shape,"trees, DropCorrelated",905,270,408,0.5482,0.689342
+WordSynonyms,TSFEL raw+diff+shape,"trees, no tie features",905,270,408,0.5482,0.671317
 WordSynonyms,catch22,ridge,905,270,24,0.5699,0.338871
 WordSynonyms,catch22,trees,905,270,24,0.5699,0.56442
 WordSynonyms,catch22,"trees, DropCorrelated",905,270,24,0.5699,0.567085
@@ -2297,6 +2733,10 @@ Worms,TSFEL raw+diff,ridge,258,900,312,1.3825,0.672727
 Worms,TSFEL raw+diff,trees,258,900,312,1.3825,0.762338
 Worms,TSFEL raw+diff,"trees, DropCorrelated",258,900,312,1.3825,0.780519
 Worms,TSFEL raw+diff,"trees, no tie features",258,900,312,1.3825,0.745455
+Worms,TSFEL raw+diff+shape,ridge,258,900,408,1.4884,0.667532
+Worms,TSFEL raw+diff+shape,trees,258,900,408,1.4884,0.753247
+Worms,TSFEL raw+diff+shape,"trees, DropCorrelated",258,900,408,1.4884,0.764935
+Worms,TSFEL raw+diff+shape,"trees, no tie features",258,900,408,1.4884,0.744156
 Worms,catch22,ridge,258,900,24,1.7089,0.616883
 Worms,catch22,trees,258,900,24,1.7089,0.722078
 Worms,catch22,"trees, DropCorrelated",258,900,24,1.7089,0.722078
@@ -2318,6 +2758,10 @@ WormsTwoClass,TSFEL raw+diff,ridge,258,900,312,1.3341,0.749351
 WormsTwoClass,TSFEL raw+diff,trees,258,900,312,1.3341,0.809091
 WormsTwoClass,TSFEL raw+diff,"trees, DropCorrelated",258,900,312,1.3341,0.809091
 WormsTwoClass,TSFEL raw+diff,"trees, no tie features",258,900,312,1.3341,0.806494
+WormsTwoClass,TSFEL raw+diff+shape,ridge,258,900,408,1.7893,0.749351
+WormsTwoClass,TSFEL raw+diff+shape,trees,258,900,408,1.7893,0.802597
+WormsTwoClass,TSFEL raw+diff+shape,"trees, DropCorrelated",258,900,408,1.7893,0.798701
+WormsTwoClass,TSFEL raw+diff+shape,"trees, no tie features",258,900,408,1.7893,0.809091
 WormsTwoClass,catch22,ridge,258,900,24,1.6374,0.737662
 WormsTwoClass,catch22,trees,258,900,24,1.6374,0.790909
 WormsTwoClass,catch22,"trees, DropCorrelated",258,900,24,1.6374,0.790909
@@ -2339,6 +2783,10 @@ Yoga,TSFEL raw+diff,ridge,3300,426,312,0.6157,0.8212
 Yoga,TSFEL raw+diff,trees,3300,426,312,0.6157,0.880167
 Yoga,TSFEL raw+diff,"trees, DropCorrelated",3300,426,312,0.6157,0.888233
 Yoga,TSFEL raw+diff,"trees, no tie features",3300,426,312,0.6157,0.8596
+Yoga,TSFEL raw+diff+shape,ridge,3300,426,408,0.7502,0.855467
+Yoga,TSFEL raw+diff+shape,trees,3300,426,408,0.7502,0.8962
+Yoga,TSFEL raw+diff+shape,"trees, DropCorrelated",3300,426,408,0.7502,0.901467
+Yoga,TSFEL raw+diff+shape,"trees, no tie features",3300,426,408,0.7502,0.879767
 Yoga,catch22,ridge,3300,426,24,0.7558,0.666467
 Yoga,catch22,trees,3300,426,24,0.7558,0.819033
 Yoga,catch22,"trees, DropCorrelated",3300,426,24,0.7558,0.819033

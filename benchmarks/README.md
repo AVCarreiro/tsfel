@@ -48,6 +48,10 @@ benchmarks/results` for your own. `ucr.py --speed` only measures the speed.
   TSFEL's entropy alone separates the classes of FordA, which says nothing about the engines. The model
   "trees, no tie features" leaves them out of every feature set.
 
+- **TSFEL raw+diff+shape**: the default features and the `shape` domain, on the signal and on its differences. The features
+  and settings were chosen on 40 of the datasets and confirmed on 56 others. Report the result on those 56 (1.5 points
+  above tsfresh) next to the one on all 112 (1.3 points).
+
 ## Multichannel data
 
 ```
