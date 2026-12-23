@@ -37,6 +37,12 @@ def tsfel_diff(X):
     return tsfel.TSFELTransformer(fs=100, representations=("raw", "diff")).fit_transform(X.transpose(0, 2, 1))
 
 
+def tsfel_shape(X):
+    domains = ["statistical", "temporal", "spectral", "shape"]
+    transformer = tsfel.TSFELTransformer(domains, fs=100, representations=("raw", "diff"))
+    return transformer.fit_transform(X.transpose(0, 2, 1))
+
+
 def catch24(X):
     import pycatch22
 
@@ -72,6 +78,8 @@ FEATURE_SETS = {
     "TSFEL, DropCorrelated": (tsfel_default, "tsfel", True),
     "TSFEL raw+diff": (tsfel_diff, "tsfel", False),
     "TSFEL raw+diff, DropCorrelated": (tsfel_diff, "tsfel", True),
+    "TSFEL raw+diff+shape": (tsfel_shape, "tsfel", False),
+    "TSFEL raw+diff+shape, DropCorrelated": (tsfel_shape, "tsfel", True),
     "catch22 + mean, std": (catch24, "pycatch22", False),
     "tsfresh efficient": (tsfresh_efficient, "tsfresh", False),
     "tsfresh efficient, DropCorrelated": (tsfresh_efficient, "tsfresh", True),

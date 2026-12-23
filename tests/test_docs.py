@@ -28,7 +28,7 @@ def test_examples(page, section):
     namespace = {}
     blocks = [block for block in python_blocks(page, section) if "from tsfresh import" not in block]
     if page == "get_started.rst":
-        blocks = blocks[:3]  # the other sections need downloads and folders
+        blocks = blocks[:4]  # the other sections need downloads and folders
     assert blocks
     for block in blocks:
         exec(block, namespace)

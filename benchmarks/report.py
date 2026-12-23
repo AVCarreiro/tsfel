@@ -62,6 +62,8 @@ def main():
         ("TSFEL raw+diff", "TSFEL"),
         ("TSFEL", "tsfresh"),
         ("TSFEL raw+diff", "tsfresh"),
+        ("TSFEL raw+diff+shape", "TSFEL raw+diff"),
+        ("TSFEL raw+diff+shape", "tsfresh"),
         ("TSFEL", "catch22"),
         ("TSFEL raw+diff", "catch22 raw+diff"),
         ("catch22 raw+diff", "catch22"),
@@ -73,10 +75,11 @@ def main():
         print(f"\n{model}, {len(table)} datasets\n{summary(table).round(4).to_string()}\n")
         print(compare(table, present).round(4).to_string(index=False))
 
-    print("\nBest of each: TSFEL raw+diff after DropCorrelated against tsfresh with all features")
+    print("\nBest of each: TSFEL after DropCorrelated against tsfresh with all features")
     dropped, plain = accuracy_table(results, "trees, DropCorrelated"), accuracy_table(results, "trees")
-    best = pd.DataFrame({"TSFEL": dropped["TSFEL raw+diff"], "tsfresh": plain["tsfresh"]})
-    print(compare(best, [("TSFEL", "tsfresh")]).round(4).to_string(index=False))
+    ours = [name for name in ("TSFEL raw+diff", "TSFEL raw+diff+shape") if name in dropped]
+    best = dropped[ours].assign(tsfresh=plain["tsfresh"])
+    print(compare(best, [(name, "tsfresh") for name in ours]).round(4).to_string(index=False))
 
     cost = results.drop_duplicates(["dataset", "features"])
     cost = cost[cost.dataset.isin(accuracy_table(results, "trees").index)]

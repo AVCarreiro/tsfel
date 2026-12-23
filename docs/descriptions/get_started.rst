@@ -176,6 +176,28 @@ The features to drop are learned from the training data only, so cross-validatio
 
 If you need a smaller set of features, for example to interpret a model, add ``tsfel.SelectRelevant()`` before the model. It keeps the features that are related to ``y``.
 
+Which settings to use
+---------------------
+
+Two questions decide the settings:
+
+- **Does each window hold one event that starts at about the same place?** Heartbeats, gestures and machine cycles do. Add the *shape* domain, which tells when things happen. A window cut from a continuous signal, such as walking, starts at any moment and gains nothing from it.
+- **Does the signal have one channel or several?** The features of the differences, ``representations=("raw", "diff")``, helped on single-channel signals. They made no clear difference on multichannel ones, where they double the number of features.
+
+In both cases, ``DropCorrelated`` before the model removes redundant features.
+
+.. code:: python
+
+    # One event per window, one channel
+    events = tsfel.TSFELTransformer(
+        ["statistical", "temporal", "spectral", "shape"], fs=100, representations=("raw", "diff")
+    )
+
+    # Windows of a continuous signal with several channels
+    continuous = tsfel.TSFELTransformer(fs=100)
+
+The advice comes from the benchmark in ``benchmarks/README.md``. Compare both settings on your own data, with cross-validation.
+
 Tables with many series
 -----------------------
 

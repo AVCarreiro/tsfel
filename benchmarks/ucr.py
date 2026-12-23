@@ -22,7 +22,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from joblib import Parallel, delayed, effective_n_jobs
-from run import catch24, tsfel_default, tsfel_diff, tsfresh_efficient, tsfresh_table
+from run import catch24, tsfel_default, tsfel_diff, tsfel_shape, tsfresh_efficient, tsfresh_table
 from sklearn.ensemble import ExtraTreesClassifier
 from sklearn.linear_model import RidgeClassifierCV
 from sklearn.metrics import accuracy_score, f1_score
@@ -60,6 +60,7 @@ def tsfel_released(X, python):
 FEATURE_SETS = {
     "TSFEL": (tsfel_default, "tsfel", 500),
     "TSFEL raw+diff": (tsfel_diff, "tsfel", 500),
+    "TSFEL raw+diff+shape": (tsfel_shape, "tsfel", 500),
     "catch22": (catch24, "pycatch22", 500),
     "catch22 raw+diff": (catch24_diff, "pycatch22", 500),
     "tsfresh": (tsfresh_efficient, "tsfresh", 100),
@@ -91,8 +92,11 @@ def tie_columns(name, X):
         names = [column.split("__", 1)[1] for column in tsfresh_table(X[:2]).columns]
         return [i for i, feature in enumerate(names) if any(word in feature for word in TIES)]
     if name.startswith("TSFEL"):
-        representations = ("raw", "diff") if name == "TSFEL raw+diff" else ("raw",)
-        transformer = tsfel.TSFELTransformer(fs=100, representations=representations).fit(X[:2].transpose(0, 2, 1))
+        representations = ("raw", "diff") if name.startswith("TSFEL raw+diff") else ("raw",)
+        domains = ["statistical", "temporal", "spectral", *(["shape"] if name.endswith("shape") else [])]
+        transformer = tsfel.TSFELTransformer(domains, fs=100, representations=representations).fit(
+            X[:2].transpose(0, 2, 1)
+        )
         return [i for i, feature in enumerate(transformer.get_feature_names_out()) if feature.endswith("_Entropy")]
     return []
 
