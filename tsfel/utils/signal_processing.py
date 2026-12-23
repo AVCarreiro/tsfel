@@ -156,7 +156,7 @@ def correlated_features(
     Union[List[str], Tuple[List[str], pd.DataFrame]]:
         - A list of names of highly correlated features.
         - If `drop_correlated` is True, a tuple containing the list of dropped feature names and a new DataFrame without
-         those features. The input DataFrame is not modified.
+          those features. The input DataFrame is not modified.
     """
 
     corr_matrix = features.corr(method=method).abs()
