@@ -1,0 +1,81 @@
+datasets,family,library,variant,accuracy,gain,low,high
+choice,clean,TSFEL,axes,0.89,,,
+choice,clean,TSFEL,axes + direction-free,0.888333,-0.001667,-0.014499,0.011101
+choice,clean,TSFEL,axes + magnitude,0.885833,-0.004167,-0.017252,0.009521
+choice,clean,TSFEL,"axes, turned in training",0.893333,0.003333,-0.012306,0.021819
+choice,clean,TSFEL,direction-free,0.874167,-0.015833,-0.043032,0.0107
+choice,clean,"TSFEL, axes + direction-free","minus TSFEL, axes, turned in training",,-0.005,-0.024475,0.012423
+choice,rate,TSFEL,axes,0.862083,,,
+choice,rate,TSFEL,axes + direction-free,0.860833,-0.00125,-0.019192,0.013522
+choice,rate,TSFEL,axes + magnitude,0.854167,-0.007917,-0.021206,0.004785
+choice,rate,TSFEL,"axes, turned in training",0.854167,-0.007917,-0.024061,0.007267
+choice,rate,TSFEL,direction-free,0.82125,-0.040833,-0.07077,-0.014195
+choice,rate,"TSFEL, axes + direction-free","minus TSFEL, axes, turned in training",,0.006667,-0.00791,0.019645
+choice,noise,TSFEL,axes,0.85125,,,
+choice,noise,TSFEL,axes + direction-free,0.810833,-0.040417,-0.056264,-0.02472
+choice,noise,TSFEL,axes + magnitude,0.835833,-0.015417,-0.026423,-0.0035
+choice,noise,TSFEL,"axes, turned in training",0.81875,-0.0325,-0.049547,-0.014283
+choice,noise,TSFEL,direction-free,0.739583,-0.111667,-0.135816,-0.086499
+choice,noise,"TSFEL, axes + direction-free","minus TSFEL, axes, turned in training",,-0.007917,-0.028013,0.009829
+choice,gaps,TSFEL,axes,0.8425,,,
+choice,gaps,TSFEL,axes + direction-free,0.84125,-0.00125,-0.020714,0.016899
+choice,gaps,TSFEL,axes + magnitude,0.835833,-0.006667,-0.022513,0.007862
+choice,gaps,TSFEL,"axes, turned in training",0.841667,-0.000833,-0.01955,0.01787
+choice,gaps,TSFEL,direction-free,0.8125,-0.03,-0.059162,-0.001975
+choice,gaps,"TSFEL, axes + direction-free","minus TSFEL, axes, turned in training",,-0.000417,-0.01796,0.015066
+choice,orientation,TSFEL,axes,0.6425,,,
+choice,orientation,TSFEL,axes + direction-free,0.743333,0.100833,0.074551,0.130111
+choice,orientation,TSFEL,axes + magnitude,0.701667,0.059167,0.043335,0.075677
+choice,orientation,TSFEL,"axes, turned in training",0.78,0.1375,0.107688,0.171351
+choice,orientation,TSFEL,direction-free,0.874167,0.231667,0.188695,0.279782
+choice,orientation,"TSFEL, axes + direction-free","minus TSFEL, axes, turned in training",,-0.036667,-0.064544,-0.014454
+confirmation,clean,TSFEL,axes,0.736667,,,
+confirmation,clean,TSFEL,axes + direction-free,0.758333,0.021667,0.004855,0.03734
+confirmation,clean,TSFEL,axes + magnitude,0.7475,0.010833,0.000662,0.022318
+confirmation,clean,TSFEL,"axes, turned in training",0.744167,0.0075,-0.008683,0.024338
+confirmation,clean,TSFEL,direction-free,0.695833,-0.040833,-0.070942,-0.008136
+confirmation,clean,catch22,axes,0.724167,,,
+confirmation,clean,catch22,axes + direction-free,0.743333,0.019167,-0.000148,0.041332
+confirmation,clean,tsfresh,axes,0.75,,,
+confirmation,clean,tsfresh,axes + direction-free,0.754167,0.004167,-0.010532,0.018415
+confirmation,clean,"TSFEL, axes + direction-free","minus TSFEL, axes, turned in training",,0.014167,-0.004119,0.032629
+confirmation,clean,"TSFEL, axes + direction-free","minus tsfresh, axes + direction-free",,0.004167,-0.010326,0.018427
+confirmation,clean,"TSFEL, axes + direction-free","minus catch22, axes + direction-free",,0.015,-0.008807,0.037418
+confirmation,rate,TSFEL,axes,0.732917,,,
+confirmation,rate,TSFEL,axes + direction-free,0.75,0.017083,0.005228,0.029532
+confirmation,rate,TSFEL,axes + magnitude,0.739583,0.006667,-0.002434,0.015625
+confirmation,rate,TSFEL,"axes, turned in training",0.720417,-0.0125,-0.032,0.003755
+confirmation,rate,TSFEL,direction-free,0.682917,-0.05,-0.081038,-0.018279
+confirmation,rate,"TSFEL, axes + direction-free","minus TSFEL, axes, turned in training",,0.029583,0.008793,0.055465
+confirmation,noise,TSFEL,axes,0.606667,,,
+confirmation,noise,TSFEL,axes + direction-free,0.600417,-0.00625,-0.018331,0.006084
+confirmation,noise,TSFEL,axes + magnitude,0.580833,-0.025833,-0.035051,-0.016738
+confirmation,noise,TSFEL,"axes, turned in training",0.546667,-0.06,-0.085692,-0.037831
+confirmation,noise,TSFEL,direction-free,0.49,-0.116667,-0.150318,-0.085261
+confirmation,noise,"TSFEL, axes + direction-free","minus TSFEL, axes, turned in training",,0.05375,0.036094,0.072723
+confirmation,gaps,TSFEL,axes,0.705,,,
+confirmation,gaps,TSFEL,axes + direction-free,0.725833,0.020833,0.008692,0.033882
+confirmation,gaps,TSFEL,axes + magnitude,0.707917,0.002917,-0.00638,0.013006
+confirmation,gaps,TSFEL,"axes, turned in training",0.7125,0.0075,-0.010001,0.025442
+confirmation,gaps,TSFEL,direction-free,0.670417,-0.034583,-0.065852,0.000149
+confirmation,gaps,"TSFEL, axes + direction-free","minus TSFEL, axes, turned in training",,0.013333,-0.002906,0.03016
+confirmation,orientation,TSFEL,axes,0.567917,,,
+confirmation,orientation,TSFEL,axes + direction-free,0.617917,0.05,0.029913,0.069829
+confirmation,orientation,TSFEL,axes + magnitude,0.58625,0.018333,0.004129,0.032053
+confirmation,orientation,TSFEL,"axes, turned in training",0.639583,0.071667,0.037324,0.107484
+confirmation,orientation,TSFEL,direction-free,0.699583,0.131667,0.086776,0.176263
+confirmation,orientation,catch22,axes,0.57625,,,
+confirmation,orientation,catch22,axes + direction-free,0.650833,0.074583,0.058668,0.09243
+confirmation,orientation,tsfresh,axes,0.5825,,,
+confirmation,orientation,tsfresh,axes + direction-free,0.634583,0.052083,0.03289,0.072005
+confirmation,orientation,"TSFEL, axes + direction-free","minus TSFEL, axes, turned in training",,-0.021667,-0.052367,0.005548
+confirmation,orientation,"TSFEL, axes + direction-free","minus tsfresh, axes + direction-free",,-0.016667,-0.041355,0.008116
+confirmation,orientation,"TSFEL, axes + direction-free","minus catch22, axes + direction-free",,-0.032917,-0.059982,-0.008642
+DSADS,same position,TSFEL,axes,0.759539,,,
+DSADS,same position,TSFEL,axes + direction-free,0.784868,0.025329,0.012331,0.039803
+DSADS,same position,TSFEL,axes + magnitude,0.774507,0.014967,0.006743,0.023684
+DSADS,same position,TSFEL,direction-free,0.740954,-0.018586,-0.038331,0.000498
+DSADS,position,TSFEL,axes,0.349507,,,
+DSADS,position,TSFEL,axes + direction-free,0.383429,0.033923,0.030592,0.03816
+DSADS,position,TSFEL,axes + magnitude,0.371752,0.022245,0.018832,0.025123
+DSADS,position,TSFEL,direction-free,0.390831,0.041324,0.030798,0.051193
