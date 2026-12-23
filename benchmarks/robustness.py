@@ -210,10 +210,11 @@ def models_of(name):
 # Datasets
 
 
-def activities(dataset, sets, arguments, parallel):
-    X, y, _ = ucr.load_activities(dataset, arguments.data)
+def sample(dataset, folder):
+    """The windows, classes, people, positions of the test windows, folds, and the test windows by condition."""
+    X, y, _ = ucr.load_activities(dataset, folder)
     # load_activities returns the folds, not the people, so sample the people in the same way
-    folder = Path(arguments.data or Path.home() / ".cache" / "tsfel-benchmark") / dataset
+    folder = Path(folder or Path.home() / ".cache" / "tsfel-benchmark") / dataset
     person = np.loadtxt(folder / f"{dataset}_subject_id.csv", dtype=int)
     if len(person) > ucr.HAR_WINDOWS:
         person = person[np.sort(np.random.default_rng(0).choice(len(person), ucr.HAR_WINDOWS, replace=False))]
@@ -221,11 +222,14 @@ def activities(dataset, sets, arguments, parallel):
     chosen = np.sort(rng.choice(len(y), N_WINDOWS, replace=False))
     X, y, person = X[chosen], y[chosen], person[chosen]
     test = np.sort(rng.choice(N_WINDOWS, N_TEST, replace=False))
-    folds, fs = list(GroupKFold(5).split(X, y, person)), RATES[dataset]
     scale = X.std(axis=(0, 2))
     changed = {c: change(X[test], c, scale, person[test]) for c in CONDITIONS}
+    return X, y, person, test, list(GroupKFold(5).split(X, y, person)), changed
 
-    rows = []
+
+def activities(dataset, sets, arguments, parallel):
+    X, y, person, test, folds, changed = sample(dataset, arguments.data)
+    fs = RATES[dataset]
     for name in sets:
         path = arguments.results / f"{dataset}__{name.replace(' ', '_')}.csv"
         if path.exists():
