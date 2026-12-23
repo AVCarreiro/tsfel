@@ -5,6 +5,7 @@ import os
 import sys
 import types
 import unittest
+import warnings
 from pathlib import Path
 from unittest import mock
 
@@ -267,6 +268,48 @@ class TestCalcFeatures(unittest.TestCase):
                         self.assertIn(f"{unit}/s", stderr.getvalue())
                     else:
                         self.assertNotIn("Extracting features", stderr.getvalue())
+
+    def test_missing_values(self):
+        # A missing value gives NaN for its own window and channel only, and one warning
+        clean = np.random.default_rng(0).standard_normal((3, 200, 2))
+        damaged = clean.copy()
+        damaged[1, 50, 0] = np.nan
+        damaged[2, 10, 1] = np.inf
+        expected = time_series_features_extractor(settings6, list(clean), fs=100, verbose=0, n_jobs=None)
+        first = expected.columns.str.startswith("0_")
+        expected.loc[1, first] = np.nan
+        expected.loc[2, ~first] = np.nan
+
+        for jobs in (None, 2):
+            with self.subTest(n_jobs=jobs):
+                with self.assertWarnsRegex(UserWarning, "missing or infinite values") as caught:
+                    features = time_series_features_extractor(settings6, list(damaged), fs=100, verbose=0, n_jobs=jobs)
+                self.assertEqual(sum("missing or infinite" in str(w.message) for w in caught.warnings), 1)
+                pd.testing.assert_frame_equal(features, expected)
+
+    def test_missing_values_in_single_window(self):
+        window = data_new.values[:200].copy()
+        window[5, 0] = np.nan
+        for extract in (time_series_features_extractor, calc_window_features):
+            with self.subTest(extract=extract.__name__):
+                with self.assertWarnsRegex(UserWarning, "missing or infinite values") as caught:
+                    features = extract(settings2, window, resample_rate, verbose=0)
+                self.assertEqual(caught.filename, __file__)
+                np.testing.assert_array_equal(features.isna().all(), features.columns.str.startswith("0_"))
+
+    def test_missing_values_in_personal_features(self):
+        # Personal features may handle missing values themselves, so they receive the signal as it is
+        def nan_mean(signal):
+            return np.nanmean(signal)
+
+        config = {"statistical": {"Nan mean": {"function": "nan_mean", "parameters": "", "use": "yes"}}}
+        with (
+            mock.patch.object(tsfel_features, "nan_mean", nan_mean, create=True),
+            warnings.catch_warnings(),
+        ):
+            warnings.simplefilter("error")
+            features = calc_window_features(config, np.array([1.0, np.nan, 3.0]), 100, verbose=0)
+        self.assertEqual(features.iloc[0, 0], 2)
 
 
 if __name__ == "__main__":

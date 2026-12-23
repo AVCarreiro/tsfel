@@ -35,6 +35,93 @@ def _in_notebook():
     return type(ipython.get_ipython()).__name__ in ("ZMQInteractiveShell", "Shell")
 
 
+# Why a feature was not computed
+_MISSING_VALUES = "missing values"
+
+
+def _empty_result(func, parameters, n_samples):
+    """Return the result of a feature with every value replaced by NaN.
+
+    The number of values and their names come from running the feature on noise.
+
+    Parameters
+    ----------
+    func : callable
+        The feature function.
+    parameters : dict
+        The parameters of the feature.
+    n_samples : int
+        The length of the window.
+
+    Returns
+    -------
+    float, tuple or dict
+        NaN in the shape of the feature's result.
+    """
+    noise = np.random.default_rng(0).standard_normal(n_samples)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        result = func(noise, **parameters)
+
+    if isinstance(result, tuple):
+        return (np.nan,) * len(result)
+    if isinstance(result, dict):
+        return {"names": result["names"], "values": np.full(len(result["values"]), np.nan)}
+    return np.nan
+
+
+def _evaluate_feature(func, signal, parameters, feat, skipped):
+    """Compute a feature, or return NaN if the signal has missing or infinite values.
+
+    With such values, some features raise an error and others return a misleading number.
+    Personal features receive the signal as it is, because they may handle these values themselves.
+
+    Parameters
+    ----------
+    func : callable
+        The feature function.
+    signal : np.ndarray
+        One channel of a window.
+    parameters : dict
+        The parameters of the feature.
+    feat : str
+        The name of the feature in the configuration.
+    skipped : dict
+        Maps a reason to the features that were not computed because of it. Updated in place.
+
+    Returns
+    -------
+    float, tuple or dict
+        The result of the feature.
+    """
+    is_builtin = getattr(func, "__module__", None) == tsfel_features.__name__
+
+    if is_builtin and not np.isfinite(signal).all():
+        skipped.setdefault(_MISSING_VALUES, set()).add(feat)
+        return _empty_result(func, parameters, len(signal))
+
+    result = func(signal, **parameters)
+    if isinstance(result, tuple) and np.isnan(result[0]):
+        return (0.0,) * len(result)
+    return result
+
+
+def _warn_skipped(skipped):
+    """Give one warning for all the features that were not computed.
+
+    Parameters
+    ----------
+    skipped : dict
+        Maps a reason to the features that were not computed because of it.
+    """
+    if _MISSING_VALUES in skipped:
+        warnings.warn(
+            "Some windows contain missing or infinite values. The TSFEL features of the affected channels are NaN "
+            "in those windows. Interpolate or drop these samples to compute them.",
+            stacklevel=3,
+        )
+
+
 def dataset_features_extractor(main_directory, feat_dict, verbose=1, **kwargs):
     r"""Extracts features from a dataset.
 
@@ -217,21 +304,22 @@ def _calc_features(timeseries, config, fs, **kwargs):
 
     Returns
     -------
-    pd.DataFrame
-        A DataFrame containing the extracted features.
+    tuple of (pd.DataFrame, dict)
+        A DataFrame containing the extracted features, and the features that were not computed.
     """
     features_path = kwargs.get("features_path", None)
     names = kwargs.get("header_names", None)
-    feat_val = calc_window_features(
+    skipped = {}
+    feat_val = _calc_window_features(
         config,
         timeseries,
         fs,
+        skipped,
         features_path=features_path,
         header_names=names,
     )
-    feat_val.reset_index(drop=True)
 
-    return feat_val
+    return feat_val, skipped
 
 
 def time_series_features_extractor(
@@ -280,6 +368,7 @@ def time_series_features_extractor(
         A DataFrame containing the extracted features, where:
         - Columns represent the names of the features.
         - Rows contain the feature values for each signal window.
+        - Features of windows with missing or infinite values are NaN.
     """
     features_path = kwargs.get("features_path", None)
     names = kwargs.get("header_names", None)
@@ -320,6 +409,7 @@ def time_series_features_extractor(
         )
 
     features_final = pd.DataFrame()
+    skipped = {}
 
     if isinstance(timeseries, list) and isinstance(timeseries[0], numbers.Real):
         timeseries = np.array(timeseries)
@@ -347,10 +437,12 @@ def time_series_features_extractor(
                 timeseries,
             )
 
-            for feat in tqdm(
+            for feat, window_skipped in tqdm(
                 features, total=len(timeseries), desc="Extracting features", unit="window", disable=verbose != 1
             ):
                 features_final = pd.concat([features_final, feat], axis=0)
+                for reason, feats in window_skipped.items():
+                    skipped.setdefault(reason, set()).update(feats)
 
             pool.close()
             pool.join()
@@ -360,10 +452,11 @@ def time_series_features_extractor(
                 features_final = pd.concat(
                     [
                         features_final,
-                        calc_window_features(
+                        _calc_window_features(
                             config,
                             feat,
                             fs,
+                            skipped,
                             features_path=features_path,
                             header_names=names,
                         ),
@@ -376,15 +469,18 @@ def time_series_features_extractor(
             )
     # single window
     else:
-        features_final = calc_window_features(
+        features_final = _calc_window_features(
             config,
             timeseries,
             fs,
+            skipped,
             verbose=verbose,
             features_path=features_path,
             header_names=names,
             single_window=True,
         )
+
+    _warn_skipped(skipped)
 
     # Assuring the same feature extraction order
     features_final = features_final.reindex(sorted(features_final.columns), axis=1)
@@ -428,6 +524,16 @@ def calc_window_features(
     pd.DataFrame
         A DataFrame containing the extracted features.
     """
+    skipped = {}
+    features = _calc_window_features(config, window, fs, skipped, verbose, single_window, **kwargs)
+    _warn_skipped(skipped)
+
+    return features
+
+
+def _calc_window_features(config, window, fs, skipped, verbose=1, single_window=False, **kwargs):
+    """Same as :func:`calc_window_features`, but adds the features that were not computed to
+    ``skipped`` instead of giving a warning."""
     features_path = kwargs.get("features_path", None)
     header_names = kwargs.get("header_names", None)
 
@@ -492,12 +598,11 @@ def calc_window_features(
                 # Eval feature results
                 for ax in range(len(header_names)):
                     sig_ax = window if single_axis else window[:, ax]
-                    eval_result_ax = feature_funcs[func_total](sig_ax, **parameters_total)
+                    eval_result_ax = _evaluate_feature(
+                        feature_funcs[func_total], sig_ax, parameters_total, feat, skipped
+                    )
                     # Function returns more than one element
                     if isinstance(eval_result_ax, tuple):
-                        eval_result_ax = (
-                            np.zeros(len(eval_result_ax)) if np.isnan(eval_result_ax[0]) else eval_result_ax
-                        )
                         for rr, value in enumerate(eval_result_ax):
                             feature_results.append(value)
                             feature_names.append(f"{header_names[ax]}_{feat}_{rr}")
@@ -505,7 +610,6 @@ def calc_window_features(
                     elif isinstance(eval_result_ax, dict):
                         names = eval_result_ax["names"]
                         values = eval_result_ax["values"]
-                        eval_result_ax = np.zeros(len(values)) if np.isnan(values[0]) else eval_result_ax
                         for name, value in zip(names, values, strict=True):
                             feature_results.append(value)
                             feature_names.append(f"{header_names[ax]}_{feat}_{name}")
