@@ -230,6 +230,27 @@ Signals that arrive in pieces
         for start, row in features.iterrows():
             print(f"Window from sample {start}: mean {row['0_Mean']:.3f}")
 
+Small labelled datasets
+-----------------------
+
+`TabPFN <https://github.com/PriorLabs/TabPFN>`_ is a pretrained model for small tables, and it works well on extracted features. On 17 regression datasets with 65 to 567 training series, this pipeline had a lower error than extra trees on 16, by 7% on average. Compare both on your data, because on the remaining one its error was much higher. It needs ``pip install tabpfn`` and downloads its weights on first use. Check the licence of the weights: those of version 2 are open, those of later versions may not allow commercial use.
+
+.. code:: python
+
+    from sklearn.feature_selection import SelectKBest, f_regression
+    from sklearn.pipeline import make_pipeline
+    from tabpfn import TabPFNRegressor
+    from tabpfn.constants import ModelVersion
+
+    model = make_pipeline(
+        tsfel.TSFELTransformer(
+            ["statistical", "temporal", "spectral", "shape"], fs=100, representations=("raw", "diff")
+        ),
+        tsfel.DropCorrelated(),
+        SelectKBest(f_regression, k=200),
+        TabPFNRegressor.create_default_for_version(ModelVersion.V2, device="cpu"),
+    )
+
 Missing values and short windows
 --------------------------------
 
