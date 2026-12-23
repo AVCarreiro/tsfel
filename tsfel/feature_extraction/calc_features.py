@@ -7,6 +7,8 @@ import os
 import pathlib
 import sys
 import warnings
+from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures.process import BrokenProcessPool
 from functools import partial
 from pathlib import Path
 
@@ -234,6 +236,40 @@ def _calc_features(timeseries, config, fs, **kwargs):
     return feat_val
 
 
+def _map_in_processes(func, items, n_processes):
+    """Apply a function to every item in worker processes, and yield the results in order.
+
+    ``multiprocessing.Pool`` replaces a worker that stops, so workers that can never start, as in a
+    script without a main guard, are restarted forever. ``ProcessPoolExecutor`` raises instead.
+
+    Parameters
+    ----------
+    func : callable
+        The function to apply. It must be picklable.
+    items : list
+        The inputs of the function.
+    n_processes : int
+        The number of worker processes.
+
+    Yields
+    ------
+    object
+        The result for each item.
+    """
+    if sys.platform == "win32":
+        # ProcessPoolExecutor does not accept more on Windows
+        n_processes = min(n_processes, 61)
+
+    try:
+        with ProcessPoolExecutor(n_processes, mp_context=mp.get_context("spawn")) as pool:
+            yield from pool.map(func, items)
+    except BrokenProcessPool as error:
+        raise RuntimeError(
+            "The worker processes stopped unexpectedly. In a script, call TSFEL inside "
+            "`if __name__ == '__main__':`, or pass n_jobs=None to extract without worker processes."
+        ) from error
+
+
 def time_series_features_extractor(
     config,
     timeseries,
@@ -333,10 +369,7 @@ def time_series_features_extractor(
             # Determine number of processes
             cpu_count = mp.cpu_count() if n_jobs == -1 else n_jobs
 
-            ctx = mp.get_context("spawn")
-            pool = ctx.Pool(cpu_count)
-
-            features = pool.imap(
+            features = _map_in_processes(
                 partial(
                     _calc_features,
                     config=config,
@@ -345,15 +378,13 @@ def time_series_features_extractor(
                     header_names=names,
                 ),
                 timeseries,
+                cpu_count,
             )
 
             for feat in tqdm(
                 features, total=len(timeseries), desc="Extracting features", unit="window", disable=verbose != 1
             ):
                 features_final = pd.concat([features_final, feat], axis=0)
-
-            pool.close()
-            pool.join()
 
         elif n_jobs is None:
             for feat in tqdm(timeseries, desc="Extracting features", unit="window", disable=verbose != 1):
