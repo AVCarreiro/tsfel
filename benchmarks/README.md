@@ -70,3 +70,8 @@ Give each archive its own `--results` folder. Our mean scores are in `uea_result
 - `uci_har.py` compares with the 561 features that the authors of UCI HAR designed. It needs the
   [original dataset](https://archive.ics.uci.edu/dataset/240) and the features that `ucr.py --archive har --features`
   saves.
+
+## Other conditions in the test data
+
+`robustness.py` measures how much accuracy is lost when the test data have another sampling rate, noise, gaps, or a sensor
+that is turned or worn elsewhere. The protocol and results are in [ROBUSTNESS.md](ROBUSTNESS.md).

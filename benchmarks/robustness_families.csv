@@ -1,0 +1,101 @@
+family,method,accuracy,low,high
+clean,MiniRocket,0.73875,0.706445,0.768958
+clean,TSFEL,0.813333,0.785358,0.84
+clean,TSFEL raw+diff+shape,0.824583,0.800275,0.849527
+clean,"TSFEL raw+diff+shape, ridge",0.817083,0.790737,0.843684
+clean,"TSFEL, ridge",0.8125,0.783187,0.84179
+clean,catch22,0.798333,0.773842,0.822448
+clean,"catch22, ridge",0.75375,0.725762,0.782661
+clean,tsfresh,0.8225,0.794115,0.850948
+clean,"tsfresh, ridge",0.806667,0.778745,0.833995
+rate,MiniRocket,0.7225,0.691335,0.750796
+rate,TSFEL,0.7975,0.761336,0.828748
+rate,TSFEL raw+diff+shape,0.795,0.767834,0.820931
+rate,"TSFEL raw+diff+shape, ridge",0.73375,0.702939,0.761235
+rate,"TSFEL, ridge",0.672708,0.639527,0.70501
+rate,catch22,0.778542,0.75166,0.805527
+rate,"catch22, ridge",0.719583,0.691246,0.747588
+rate,tsfresh,0.802083,0.770684,0.831201
+rate,"tsfresh, ridge",0.450833,0.426173,0.474506
+noise,MiniRocket,0.5975,0.569355,0.625526
+noise,TSFEL,0.728958,0.693104,0.765718
+noise,TSFEL raw+diff+shape,0.68125,0.648123,0.714267
+noise,"TSFEL raw+diff+shape, ridge",0.527292,0.492834,0.560277
+noise,"TSFEL, ridge",0.525417,0.488669,0.559722
+noise,catch22,0.685208,0.65512,0.715782
+noise,"catch22, ridge",0.643958,0.618835,0.669024
+noise,tsfresh,0.676667,0.642488,0.71099
+noise,"tsfresh, ridge",0.613125,0.583041,0.642381
+gaps,MiniRocket,0.669375,0.642511,0.697166
+gaps,TSFEL,0.77375,0.744221,0.801755
+gaps,TSFEL raw+diff+shape,0.787083,0.760194,0.812604
+gaps,"TSFEL raw+diff+shape, ridge",0.573333,0.544002,0.601062
+gaps,"TSFEL, ridge",0.715417,0.682261,0.746563
+gaps,catch22,0.740625,0.713602,0.765701
+gaps,"catch22, ridge",0.640625,0.616688,0.665855
+gaps,tsfresh,0.78375,0.752867,0.812366
+gaps,"tsfresh, ridge",0.739167,0.713732,0.766651
+orientation,MiniRocket,0.553125,0.523447,0.581893
+orientation,TSFEL,0.605208,0.573346,0.635734
+orientation,TSFEL raw+diff+shape,0.65375,0.627385,0.680966
+orientation,"TSFEL raw+diff+shape, ridge",0.615208,0.589015,0.642459
+orientation,"TSFEL, ridge",0.595417,0.566071,0.626393
+orientation,catch22,0.648542,0.622719,0.673056
+orientation,"catch22, ridge",0.555208,0.527451,0.583219
+orientation,tsfresh,0.64,0.61139,0.668593
+orientation,"tsfresh, ridge",0.584167,0.555325,0.614249
+"rate, native",TSFEL,0.754792,0.718075,0.788019
+"rate, native",TSFEL raw+diff+shape,0.791875,0.765333,0.818907
+"rate, native","TSFEL raw+diff+shape, ridge",0.549167,0.522972,0.576783
+"rate, native","TSFEL, rate not told",0.735625,0.698314,0.769655
+"rate, native","TSFEL, rate not told, ridge",0.351875,0.32239,0.382769
+"rate, native","TSFEL, ridge",0.427292,0.393607,0.460183
+"rate, native",catch22,0.70375,0.678218,0.730385
+"rate, native","catch22, ridge",0.652708,0.625468,0.681674
+"rate, native",tsfresh,0.787917,0.760913,0.815179
+"rate, native","tsfresh, ridge",0.540417,0.513085,0.568058
+"position, clean",MiniRocket,0.736842,0.693906,0.771546
+"position, clean",TSFEL,0.759539,0.724342,0.790625
+"position, clean",TSFEL raw+diff+shape,0.80148,0.763483,0.834054
+"position, clean","TSFEL raw+diff+shape, ridge",0.761513,0.727627,0.790625
+"position, clean","TSFEL, ridge",0.766118,0.733384,0.79639
+"position, clean",catch22,0.772204,0.73618,0.803947
+"position, clean","catch22, ridge",0.712993,0.689803,0.732899
+"position, clean",tsfresh,0.780428,0.743898,0.817763
+"position, clean","tsfresh, ridge",0.760855,0.728783,0.786349
+position,MiniRocket,0.298808,0.273556,0.322
+position,TSFEL,0.349507,0.331661,0.368341
+position,TSFEL raw+diff+shape,0.381044,0.36217,0.398562
+position,"TSFEL raw+diff+shape, ridge",0.342023,0.325247,0.356908
+position,"TSFEL, ridge",0.290296,0.27516,0.306538
+position,catch22,0.368832,0.350205,0.384952
+position,"catch22, ridge",0.241324,0.226109,0.260243
+position,tsfresh,0.318586,0.305673,0.330389
+position,"tsfresh, ridge",0.26838,0.255837,0.282117
+"position, trained on four",MiniRocket,0.41727,0.375987,0.452303
+"position, trained on four",TSFEL,0.608882,0.572356,0.646715
+"position, trained on four",TSFEL raw+diff+shape,0.607566,0.5722,0.636024
+"position, trained on four","TSFEL raw+diff+shape, ridge",0.507072,0.471053,0.532076
+"position, trained on four","TSFEL, ridge",0.503783,0.470058,0.532895
+"position, trained on four",catch22,0.56875,0.536349,0.594079
+"position, trained on four","catch22, ridge",0.431086,0.411016,0.449511
+"position, trained on four",tsfresh,0.577961,0.544737,0.608561
+"position, trained on four","tsfresh, ridge",0.496546,0.460358,0.525004
+mean of five,MiniRocket,0.568262,0.54666,0.588473
+mean of five,TSFEL,0.650985,0.62856,0.67204
+mean of five,TSFEL raw+diff+shape,0.659626,0.640688,0.678358
+mean of five,"TSFEL raw+diff+shape, ridge",0.558321,0.53759,0.57795
+mean of five,"TSFEL, ridge",0.559851,0.537688,0.581554
+mean of five,catch22,0.64435,0.624709,0.663451
+mean of five,"catch22, ridge",0.56014,0.541529,0.578567
+mean of five,tsfresh,0.644217,0.623195,0.665082
+mean of five,"tsfresh, ridge",0.531134,0.513072,0.549709
+drop from clean,MiniRocket,0.170107,0.158566,0.181878
+drop from clean,TSFEL,0.15159,0.141724,0.161911
+drop from clean,TSFEL raw+diff+shape,0.160337,0.149687,0.171151
+drop from clean,"TSFEL raw+diff+shape, ridge",0.247648,0.235999,0.259908
+drop from clean,"TSFEL, ridge",0.243373,0.231589,0.254541
+drop from clean,catch22,0.148758,0.140128,0.15802
+drop from clean,"catch22, ridge",0.185459,0.174511,0.196219
+drop from clean,tsfresh,0.169868,0.158761,0.181449
+drop from clean,"tsfresh, ridge",0.26637,0.253975,0.279017

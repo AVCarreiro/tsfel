@@ -104,6 +104,43 @@ def change(X, condition, scale, person):
 # Features
 
 
+class PandasWithMemory:
+    """pandas for tsfresh, with a qcut that remembers its results.
+
+    change_quantiles cuts every window four times into the same bins, which takes half of the time of tsfresh. The
+    features stay exactly the same.
+    """
+
+    def __init__(self):
+        self.memory = {}
+
+    def __getattr__(self, name):
+        return getattr(pd, name)
+
+    def qcut(self, x, q, labels=None):
+        if labels is not False:
+            return pd.qcut(x, q, labels=labels)
+        key = (x.tobytes(), x.dtype.str, tuple(q))
+        if key not in self.memory:
+            if len(self.memory) > 200:
+                self.memory.clear()
+            try:
+                self.memory[key] = pd.qcut(x, q, labels=labels)
+            except ValueError as error:
+                self.memory[key] = error
+        if isinstance(self.memory[key], ValueError):
+            raise self.memory[key]
+        return self.memory[key]
+
+
+def tsfresh_features(X):
+    from tsfresh.feature_extraction import feature_calculators
+
+    if not isinstance(feature_calculators.pd, PandasWithMemory):
+        feature_calculators.pd = PandasWithMemory()
+    return tsfresh_table(X).to_numpy(dtype=float)
+
+
 def tsfel_features(X, name, fs, train_fs, example):
     """Features of windows at fs, in the columns that the training data at train_fs have."""
     shape = name.endswith("shape")
@@ -118,7 +155,7 @@ def block_features(name, X, fs, train_fs, example):
     warnings.filterwarnings("ignore")
     if name.startswith("TSFEL"):
         return tsfel_features(X, name, fs, train_fs, example)
-    return catch24(X) if name == "catch22" else tsfresh_table(X).to_numpy(dtype=float)
+    return catch24(X) if name == "catch22" else tsfresh_features(X)
 
 
 def features(path, name, X, fs, train_fs, example, parallel):
@@ -267,17 +304,19 @@ def positions(sets, arguments, parallel):
         sources = [[i] for i in range(5)] + [[j for j in range(5) if j != i] for i in range(5)]
         tasks = [(m, s, train, held) for m in models_of(name) for s in sources for train, held in folds]
         function = predict_minirocket if name == "MiniRocket" else predict
-        calls = []
-        for model, source, train, held in tasks:
-            targets = range(5) if len(source) == 1 else [i for i in range(5) if i not in source]
-            # As many training windows from four positions as from one
-            pieces = np.array_split(np.random.default_rng(0).permutation(train), len(source))
-            table = np.concatenate([tables[i][piece] for i, piece in zip(source, pieces, strict=True)])
-            extra = [] if name == "MiniRocket" else [model]
-            calls.append(
-                delayed(function)(table, y[np.concatenate(pieces)], [tables[i][held] for i in targets], *extra)
-            )
-        results = parallel(calls)
+
+        def calls(
+            name=name, tables=tables, tasks=tasks, function=function
+        ):  # one at a time, because the tables take a lot of memory
+            for model, source, train, held in tasks:
+                targets = range(5) if len(source) == 1 else [i for i in range(5) if i not in source]
+                # As many training windows from four positions as from one
+                pieces = np.array_split(np.random.default_rng(0).permutation(train), len(source))
+                table = np.concatenate([tables[i][piece] for i, piece in zip(source, pieces, strict=True)])
+                tests, extra = [tables[i][held] for i in targets], [] if name == "MiniRocket" else [model]
+                yield delayed(function)(table, y[np.concatenate(pieces)], tests, *extra)
+
+        results = parallel(calls())
         rows = []
         for (model, source, _, held), result in zip(tasks, results, strict=True):
             targets = range(5) if len(source) == 1 else [i for i in range(5) if i not in source]
@@ -312,7 +351,7 @@ def main():
     parser.add_argument("--features", type=Path, default=Path.home() / ".cache" / "tsfel-benchmark" / "features")
     arguments = parser.parse_args()
     warnings.filterwarnings("ignore")
-    with Parallel(arguments.jobs) as parallel:
+    with Parallel(arguments.jobs, pre_dispatch="n_jobs") as parallel:
         for dataset in arguments.datasets:
             if dataset == "DSADS":
                 positions(arguments.sets, arguments, parallel)
