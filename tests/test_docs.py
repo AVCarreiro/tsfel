@@ -22,6 +22,7 @@ def python_blocks(page, section=None):
         ("get_started.rst", "Use TSFEL in a scikit-learn pipeline\n"),
         ("from_tsfresh.rst", None),
         ("feature_catalog.rst", None),
+        ("direction_free.rst", None),
     ],
 )
 def test_examples(page, section):

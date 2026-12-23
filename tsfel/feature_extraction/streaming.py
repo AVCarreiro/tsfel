@@ -29,7 +29,12 @@ class StreamingExtractor:
         Names of the channels. None means the columns of the first piece if it is a DataFrame, and otherwise
         the position of the channel.
     representations : str or sequence of str, default=("raw",)
-        ``"raw"`` for the features of the signal, ``"diff"`` for the features of its differences, or both.
+        One or more of ``"raw"`` for the features of the signal, ``"diff"`` for the features of its differences, and
+        ``"direction_free"`` for the features of signals that do not depend on the angle at which a motion sensor is
+        worn. The last one needs ``triads``, see :ref:`direction_free`.
+    triads : dict or None, default=None
+        The three channels of each motion sensor, for the ``"direction_free"`` representation, such as
+        ``{"acc": ["acc_x", "acc_y", "acc_z"]}``. The first sensor must be an accelerometer whose signal includes gravity.
     stable_names : bool, default=False
         Whether to name the spectrogram and wavelet features by position instead of by frequency.
 
@@ -59,6 +64,7 @@ class StreamingExtractor:
         step=None,
         channel_names=None,
         representations=("raw",),
+        triads=None,
         stable_names=False,
     ):
         if isinstance(window_size, bool) or not isinstance(window_size, (int, np.integer)) or window_size < 1:
@@ -71,6 +77,7 @@ class StreamingExtractor:
             raise ValueError("The overlap leaves no samples between windows. Choose a lower one.")
         self.channel_names = channel_names
         self.representations = representations
+        self.triads = triads
         self.stable_names = stable_names
         self.reset()
 
@@ -127,6 +134,7 @@ class StreamingExtractor:
             fs=self.fs,
             header_names=self._names,
             representations=self.representations,
+            triads=self.triads,
             stable_names=self.stable_names,
             n_jobs=None,
             verbose=0,

@@ -184,6 +184,8 @@ Two questions decide the settings:
 - **Does each window hold one event that starts at about the same place?** Heartbeats, gestures and machine cycles do. Add the *shape* domain, which tells when things happen. A window cut from a continuous signal, such as walking, starts at any moment and gains nothing from it.
 - **Does the signal have one channel or several?** The features of the differences, ``representations=("raw", "diff")``, helped on single-channel signals. They made no clear difference on multichannel ones, where they double the number of features.
 
+If a motion sensor may be worn at another angle than in the training data, see :ref:`direction_free`.
+
 In both cases, ``DropCorrelated`` before the model removes redundant features.
 
 .. code:: python

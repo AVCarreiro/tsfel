@@ -364,6 +364,7 @@ def time_series_features_extractor(
     *,
     step=None,
     representations=("raw",),
+    triads=None,
     stable_names=False,
     **kwargs,
 ):
@@ -401,6 +402,15 @@ def time_series_features_extractor(
         - ``"diff"``: The differences between consecutive samples. The names of these features have ``diff``
           after the channel name, such as ``0_diff_Mean``. Differences often improve classification, and they
           do not depend on the offset of the signal.
+        - ``"direction_free"``: Three signals per motion sensor that do not change when the sensor is worn at another
+          angle: the magnitude, the part along gravity and the size of the part across gravity. Needs ``triads``. The
+          guide :ref:`direction_free` has the definitions and the limits.
+    triads : dict or None, optional, default=None
+        The three axes of each motion sensor, for the ``"direction_free"`` representation. The keys are the names of the
+        sensors, which start the names of the features, and the values are the names of three channels, such as
+        ``{"acc": ["acc_x", "acc_y", "acc_z"], "gyr": ["gyr_x", "gyr_y", "gyr_z"]}``. Channels without a name are numbered
+        from 0. The first sensor must be an accelerometer whose signal includes gravity. The others must be fixed to it,
+        with their axes in the same directions.
     stable_names : bool, optional, default=False
         Whether to name the spectrogram and wavelet features by position, such as ``0_Wavelet energy_3``, instead of
         by frequency, such as ``0_Wavelet energy_6.25Hz``. Names by position do not depend on ``fs``. The same
@@ -438,9 +448,14 @@ def time_series_features_extractor(
     n_jobs = kwargs.get("n_jobs", n_jobs_default)
 
     representations = (representations,) if isinstance(representations, str) else tuple(representations)
-    unknown = [r for r in representations if r not in ("raw", "diff")]
+    unknown = [r for r in representations if r not in ("raw", "diff", "direction_free")]
     if unknown or not representations or len(set(representations)) < len(representations):
-        raise ValueError(f"representations must be 'raw', 'diff' or both, without repetition. Got {representations}.")
+        raise ValueError(
+            "representations must be one or more of 'raw', 'diff' and 'direction_free', without repetition. "
+            f"Got {representations}."
+        )
+    if triads is not None and "direction_free" not in representations:
+        warnings.warn("triads has no effect without 'direction_free' in representations.", stacklevel=2)
     if step is not None and window_size is None:
         raise ValueError("step needs a window_size.")
 
@@ -489,9 +504,11 @@ def time_series_features_extractor(
     skipped = {}
     tables = []
     for representation in representations:
-        signals, stacked = timeseries, None
+        signals, stacked, channels = timeseries, None, names
         if representation == "diff":
             signals = [_difference(w) for w in timeseries] if isinstance(timeseries, list) else _difference(timeseries)
+        elif representation == "direction_free":
+            signals, channels = _direction_free_signals(timeseries, triads, names)
         elif unsplit is not None:
             stacked = _stack_windows(unsplit, len(timeseries), window_size, overlap, step)
         tables.append(
@@ -502,10 +519,10 @@ def time_series_features_extractor(
                 n_jobs=n_jobs,
                 verbose=verbose,
                 features_path=features_path,
-                names=names,
+                names=channels,
                 stacked=stacked,
                 skipped=skipped,
-                naming=_Naming("" if representation == "raw" else f"{representation}_", stable_names),
+                naming=_Naming("diff_" if representation == "diff" else "", stable_names),
             )
         )
     _warn_skipped(skipped)
@@ -586,6 +603,8 @@ def table_features_extractor(
     values = [column_value] if isinstance(column_value, str) else column_value
     if column_kind is not None and (values is None or len(values) != 1):
         raise ValueError("A long table, with column_kind, needs the name of one column in column_value.")
+    if column_kind is not None and "direction_free" in np.atleast_1d(kwargs.get("representations", "raw")):
+        raise ValueError("The 'direction_free' representation needs a wide table, with one column per channel.")
     if values is None:
         values = [column for column in table.columns if column not in (column_id, column_sort)]
     used = [column_id, column_sort, column_kind, *values]
@@ -650,6 +669,89 @@ def _difference(window):
     if len(window) < 2:
         raise ValueError("The differences of a window need at least 2 samples.")
     return np.diff(np.asarray(window).astype(float), axis=0)
+
+
+def _direction_free_signals(timeseries, triads, names):
+    """The direction-free signals of one window, or of a list of windows, and their names.
+
+    Parameters
+    ----------
+    timeseries : list, np.ndarray, pd.DataFrame, pd.Series
+        One window, or a list of windows.
+    triads : dict
+        The names of the three channels of each sensor. The first sensor measures acceleration with gravity.
+    names : list or None
+        Names of the channels. None means their positions.
+
+    Returns
+    -------
+    tuple of (list or np.ndarray, list of str)
+        The signals in the shape of the input, with three channels per sensor, and the names of these channels.
+    """
+    if not isinstance(triads, dict) or not triads:
+        raise ValueError(
+            "The 'direction_free' representation needs triads, a dictionary with the three axes of each sensor, "
+            "such as {'acc': ['acc_x', 'acc_y', 'acc_z']}."
+        )
+    windows = timeseries if isinstance(timeseries, list) else [timeseries]
+    n_channels = 1 if np.ndim(windows[0]) == 1 else np.shape(windows[0])[1]
+    names = list(range(n_channels)) if names is None else list(names)
+
+    columns = []
+    for sensor, axes in triads.items():
+        axes = [axes] if isinstance(axes, str) else list(axes)
+        if len(axes) != 3 or len(set(axes)) != 3:
+            raise ValueError(f"The sensor {sensor!r} needs three different channels in triads. Got {axes}.")
+        missing = [axis for axis in axes if axis not in names]
+        if missing:
+            raise ValueError(f"The signal has no channels {missing} for the sensor {sensor!r}. It has {names}.")
+        columns.append([names.index(axis) for axis in axes])
+    new_names = [f"{sensor}_{part}" for sensor in triads for part in ("magnitude", "vertical", "horizontal")]
+    repeated = sorted({name for name in new_names if name in names or new_names.count(name) > 1})
+    if repeated:
+        raise ValueError(f"The names {repeated} are already taken. Choose other names for the sensors in triads.")
+
+    signals, shares = [], []
+    for window in windows:
+        signal, share = _direction_free(np.asarray(window).astype(float)[:, columns])
+        signals.append(signal)
+        shares.append(share)
+    shares = [share for share in shares if np.isfinite(share)]
+    if shares and np.median(shares) < 0.2:
+        warnings.warn(
+            f"The mean of the accelerometer {next(iter(triads))!r} is close to zero, as if gravity had been removed. "
+            "The vertical and horizontal signals then have no meaning. The first sensor in triads must be an "
+            "accelerometer whose signal includes gravity.",
+            stacklevel=3,
+        )
+    return (signals if isinstance(timeseries, list) else signals[0]), new_names
+
+
+def _direction_free(window):
+    """Signals that stay the same when all sensors are turned together.
+
+    Parameters
+    ----------
+    window : np.ndarray
+        Samples of shape (samples, sensors, 3). The first sensor measures acceleration with gravity.
+
+    Returns
+    -------
+    tuple of (np.ndarray, float)
+        The magnitude, vertical part and horizontal size of each sensor, of shape (samples, 3 * sensors), and the size
+        of the mean acceleration as a share of the mean magnitude, which is close to 1 for a sensor at rest.
+    """
+    with np.errstate(invalid="ignore", over="ignore"):  # missing and infinite values
+        gravity = window[:, 0].mean(axis=0)
+        size = np.linalg.norm(gravity)
+        # The mean acceleration points up, against gravity. Without any acceleration there is no vertical.
+        up = np.zeros(3) if size == 0 else gravity / size
+        magnitude = np.linalg.norm(window, axis=2)
+        vertical = window @ up
+        horizontal = np.linalg.norm(window - vertical[..., None] * up, axis=2)
+        mean_magnitude = magnitude[:, 0].mean()
+        share = size / mean_magnitude if mean_magnitude > 0 else np.nan
+    return np.stack([magnitude, vertical, horizontal], axis=2).reshape(len(window), -1), share
 
 
 def _extract_table(config, timeseries, fs, *, n_jobs, verbose, features_path, names, stacked, skipped, naming):

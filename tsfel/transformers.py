@@ -51,8 +51,12 @@ class TSFELTransformer(_AllowsMissingValues, TransformerMixin, BaseEstimator):
     fs : float or None, default=None
         Sampling frequency of the signals. None means the one in the configuration.
     representations : str or sequence of str, default=("raw",)
-        ``"raw"`` for the features of the signal, ``"diff"`` for the features of its differences,
-        or both.
+        One or more of ``"raw"`` for the features of the signal, ``"diff"`` for the features of its differences, and
+        ``"direction_free"`` for the features of signals that do not depend on the angle at which a motion sensor is
+        worn. The last one needs ``triads``, see :ref:`direction_free`.
+    triads : dict or None, default=None
+        The three channels of each motion sensor, for the ``"direction_free"`` representation, such as
+        ``{"acc": ["acc_x", "acc_y", "acc_z"]}``. The first sensor must be an accelerometer whose signal includes gravity.
     stable_names : bool, default=False
         Whether to name the spectrogram and wavelet features by position instead of by frequency.
     channel_names : list of str or None, default=None
@@ -103,6 +107,7 @@ class TSFELTransformer(_AllowsMissingValues, TransformerMixin, BaseEstimator):
         *,
         fs=None,
         representations=("raw",),
+        triads=None,
         stable_names=False,
         channel_names=None,
         n_jobs=None,
@@ -111,6 +116,7 @@ class TSFELTransformer(_AllowsMissingValues, TransformerMixin, BaseEstimator):
         self.config = config
         self.fs = fs
         self.representations = representations
+        self.triads = triads
         self.stable_names = stable_names
         self.channel_names = channel_names
         self.n_jobs = n_jobs
@@ -211,6 +217,7 @@ class TSFELTransformer(_AllowsMissingValues, TransformerMixin, BaseEstimator):
             fs=self.fs,
             header_names=self._channels,
             representations=self.representations,
+            triads=self.triads,
             stable_names=self.stable_names,
             n_jobs=self.n_jobs,
             verbose=verbose,

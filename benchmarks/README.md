@@ -75,4 +75,5 @@ Give each archive its own `--results` folder. Our mean scores are in `uea_result
 
 `robustness.py` measures how much accuracy is lost when the test data have another sampling rate, noise, gaps, or a sensor
 that is turned or worn elsewhere. The protocol and results are in [ROBUSTNESS.md](ROBUSTNESS.md).
-`orientation.py` tests signals that a turned sensor leaves unchanged, see [ORIENTATION.md](ORIENTATION.md).
+`orientation.py` tests signals that a turned sensor leaves unchanged, see [ORIENTATION.md](ORIENTATION.md). TSFEL has them as
+`representations=("raw", "direction_free")`.

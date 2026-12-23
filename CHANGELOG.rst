@@ -13,6 +13,7 @@ Version 0.3.1 (unreleased)
     - ``StreamingExtractor`` extracts features from a signal that arrives in pieces, with the same results as for the whole signal
     - The extractors and ``TSFELTransformer`` accept Polars and Arrow tables and columns
     - ``time_series_features_extractor`` accepts ``representations=("raw", "diff")`` to also extract the features of the signal's differences
+    - ``representations`` also accepts ``"direction_free"``, for motion sensors that may be worn at another angle. It extracts the features of the magnitude of the signal, its part along gravity and the size of its part across gravity. It is off by default and needs ``triads``, the three axes of each sensor. The new guide has the definitions and the limits
     - ``time_series_features_extractor`` and ``signal_window_splitter`` accept ``step``, the number of samples between windows, as an alternative to ``overlap`` (`#171 <https://github.com/fraunhoferportugal/tsfel/issues/171>`_)
     - ``time_series_features_extractor`` accepts ``stable_names=True`` to name spectrogram and wavelet features by position, so that names do not depend on ``fs``
 
