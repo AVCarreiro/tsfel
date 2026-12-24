@@ -63,22 +63,33 @@ def download(name, folder):
     return paths
 
 
-def read(path):
-    """A random sample of the windows of a .ts file, and their classes."""
+def data_lines(path):
     with open(path, encoding="utf-8", errors="replace") as file:
         for line in file:
             if line.strip().lower() == "@data":
                 break
-        lines = [line.strip() for line in file if line.strip()]
-    if len(lines) > WINDOWS:
-        chosen = np.sort(np.random.default_rng(0).choice(len(lines), WINDOWS, replace=False))
-        lines = [lines[i] for i in chosen]
-    rows = [line.replace("?", "nan").split(":") for line in lines]
-    windows = [[np.array(channel.split(","), dtype=float) for channel in row[:-1]] for row in rows]
-    lengths = {len(channel) for window in windows for channel in window}
-    if len(lengths) > 1:
+        yield from (line for line in file if line.strip())
+
+
+def read(path):
+    """A random sample of the windows of a .ts file, and their classes. The file is never in memory as a whole."""
+    count = sum(1 for _ in data_lines(path))
+    generator = np.random.default_rng(0)
+    chosen = set(generator.choice(count, WINDOWS, replace=False).tolist() if count > WINDOWS else range(count))
+    windows, classes, channels = [], [], None
+    for i, line in enumerate(data_lines(path)):
+        if i not in chosen:
+            continue
+        *row, label = line.strip().replace("?", "nan").split(":")
+        if channels is None:
+            channels = range(len(row))
+            if len(row) > CHANNELS:
+                channels = np.sort(np.random.default_rng(0).choice(len(row), CHANNELS, replace=False))
+        windows.append([np.array(row[c].split(","), dtype=float) for c in channels])
+        classes.append(label.strip())
+    if len({len(channel) for window in windows for channel in window}) > 1:
         raise ValueError("windows of unequal length")
-    return np.array(windows), np.array([row[-1].strip() for row in rows])
+    return np.array(windows), np.array(classes)
 
 
 def fill(X):
@@ -96,8 +107,6 @@ def load(name, folder):
     if X.shape[1] < 2 or X.shape[1:] != X_test.shape[1:]:
         raise ValueError(f"one channel, or windows of unequal shape: {X.shape[1:]} and {X_test.shape[1:]}")
     n_train, X, y = len(y), np.concatenate([X, X_test]), np.concatenate([y, y_test])
-    if X.shape[1] > CHANNELS:
-        X = X[:, np.sort(np.random.default_rng(0).choice(X.shape[1], CHANNELS, replace=False))]
     return fill(X), y, (np.arange(n_train), np.arange(n_train, len(y)))
 
 
