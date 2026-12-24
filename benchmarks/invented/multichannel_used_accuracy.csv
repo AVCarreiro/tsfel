@@ -1,0 +1,291 @@
+dataset,features,split,accuracy,macro_f1
+ArticularyWordRecognition,TSFEL + invented,0,0.986667,0.986485
+ArticularyWordRecognition,TSFEL + invented,1,0.99,0.989988
+ArticularyWordRecognition,TSFEL + invented,2,0.993333,0.993322
+ArticularyWordRecognition,TSFEL + invented,3,0.983333,0.983275
+ArticularyWordRecognition,TSFEL + invented,4,0.993333,0.993322
+ArticularyWordRecognition,TSFEL + invented,5,0.99,0.989948
+ArticularyWordRecognition,TSFEL + invented,6,0.98,0.97993
+ArticularyWordRecognition,TSFEL + invented,7,0.993333,0.993322
+ArticularyWordRecognition,TSFEL + invented,8,0.996667,0.996661
+ArticularyWordRecognition,TSFEL + invented,9,0.986667,0.986502
+AtrialFibrillation,TSFEL + invented,0,0.333333,0.333333
+AtrialFibrillation,TSFEL + invented,1,0.2,0.184127
+AtrialFibrillation,TSFEL + invented,2,0.066667,0.060606
+AtrialFibrillation,TSFEL + invented,3,0.266667,0.277778
+AtrialFibrillation,TSFEL + invented,4,0.2,0.19943
+AtrialFibrillation,TSFEL + invented,5,0.333333,0.359707
+AtrialFibrillation,TSFEL + invented,6,0.2,0.185897
+AtrialFibrillation,TSFEL + invented,7,0.4,0.386364
+AtrialFibrillation,TSFEL + invented,8,0.266667,0.277778
+AtrialFibrillation,TSFEL + invented,9,0.2,0.187879
+BasicMotions,TSFEL,0,1.0,1.0
+BasicMotions,TSFEL,1,1.0,1.0
+BasicMotions,TSFEL,2,1.0,1.0
+BasicMotions,TSFEL,3,1.0,1.0
+BasicMotions,TSFEL,4,1.0,1.0
+BasicMotions,TSFEL,5,1.0,1.0
+BasicMotions,TSFEL,6,1.0,1.0
+BasicMotions,TSFEL,7,1.0,1.0
+BasicMotions,TSFEL,8,1.0,1.0
+BasicMotions,TSFEL,9,1.0,1.0
+BasicMotions,TSFEL + invented,0,1.0,1.0
+BasicMotions,TSFEL + invented,1,1.0,1.0
+BasicMotions,TSFEL + invented,2,1.0,1.0
+BasicMotions,TSFEL + invented,3,1.0,1.0
+BasicMotions,TSFEL + invented,4,1.0,1.0
+BasicMotions,TSFEL + invented,5,0.975,0.974937
+BasicMotions,TSFEL + invented,6,1.0,1.0
+BasicMotions,TSFEL + invented,7,0.975,0.974937
+BasicMotions,TSFEL + invented,8,0.975,0.974937
+BasicMotions,TSFEL + invented,9,0.975,0.974937
+Cricket,TSFEL + invented,0,0.986111,0.986014
+Cricket,TSFEL + invented,1,1.0,1.0
+Cricket,TSFEL + invented,2,1.0,1.0
+Cricket,TSFEL + invented,3,1.0,1.0
+Cricket,TSFEL + invented,4,0.986111,0.986014
+Cricket,TSFEL + invented,5,1.0,1.0
+Cricket,TSFEL + invented,6,1.0,1.0
+Cricket,TSFEL + invented,7,1.0,1.0
+Cricket,TSFEL + invented,8,1.0,1.0
+Cricket,TSFEL + invented,9,1.0,1.0
+ERing,TSFEL,0,0.977778,0.97788
+ERing,TSFEL,1,0.962963,0.962943
+ERing,TSFEL,2,0.97037,0.970541
+ERing,TSFEL,3,0.974074,0.973982
+ERing,TSFEL,4,0.966667,0.966342
+ERing,TSFEL,5,0.97037,0.970168
+ERing,TSFEL,6,0.988889,0.988888
+ERing,TSFEL,7,0.951852,0.951955
+ERing,TSFEL,8,0.981481,0.981272
+ERing,TSFEL,9,0.977778,0.977818
+ERing,TSFEL + invented,0,0.981481,0.981596
+ERing,TSFEL + invented,1,0.981481,0.981474
+ERing,TSFEL + invented,2,0.988889,0.988845
+ERing,TSFEL + invented,3,0.981481,0.981471
+ERing,TSFEL + invented,4,0.981481,0.98152
+ERing,TSFEL + invented,5,0.985185,0.985259
+ERing,TSFEL + invented,6,0.981481,0.981522
+ERing,TSFEL + invented,7,0.959259,0.959194
+ERing,TSFEL + invented,8,0.992593,0.992631
+ERing,TSFEL + invented,9,0.992593,0.992592
+EigenWorms,TSFEL + invented,0,0.931298,0.918946
+EigenWorms,TSFEL + invented,1,0.900763,0.882996
+EigenWorms,TSFEL + invented,2,0.908397,0.895139
+EigenWorms,TSFEL + invented,3,0.900763,0.876324
+EigenWorms,TSFEL + invented,4,0.908397,0.902074
+EigenWorms,TSFEL + invented,5,0.862595,0.803984
+EigenWorms,TSFEL + invented,6,0.908397,0.89664
+EigenWorms,TSFEL + invented,7,0.877863,0.841726
+EigenWorms,TSFEL + invented,8,0.900763,0.878776
+EigenWorms,TSFEL + invented,9,0.900763,0.876649
+Epilepsy,TSFEL + invented,0,1.0,1.0
+Epilepsy,TSFEL + invented,1,1.0,1.0
+Epilepsy,TSFEL + invented,2,1.0,1.0
+Epilepsy,TSFEL + invented,3,1.0,1.0
+Epilepsy,TSFEL + invented,4,1.0,1.0
+Epilepsy,TSFEL + invented,5,1.0,1.0
+Epilepsy,TSFEL + invented,6,1.0,1.0
+Epilepsy,TSFEL + invented,7,1.0,1.0
+Epilepsy,TSFEL + invented,8,1.0,1.0
+Epilepsy,TSFEL + invented,9,1.0,1.0
+EthanolConcentration,TSFEL + invented,0,0.505703,0.501864
+EthanolConcentration,TSFEL + invented,1,0.467681,0.465459
+EthanolConcentration,TSFEL + invented,2,0.570342,0.563664
+EthanolConcentration,TSFEL + invented,3,0.490494,0.490968
+EthanolConcentration,TSFEL + invented,4,0.486692,0.485463
+EthanolConcentration,TSFEL + invented,5,0.494297,0.4804
+EthanolConcentration,TSFEL + invented,6,0.467681,0.467254
+EthanolConcentration,TSFEL + invented,7,0.509506,0.505913
+EthanolConcentration,TSFEL + invented,8,0.562738,0.558702
+EthanolConcentration,TSFEL + invented,9,0.505703,0.491198
+FingerMovements,TSFEL + invented,0,0.47,0.469523
+FingerMovements,TSFEL + invented,1,0.54,0.537037
+FingerMovements,TSFEL + invented,2,0.5,0.5
+FingerMovements,TSFEL + invented,3,0.54,0.539816
+FingerMovements,TSFEL + invented,4,0.54,0.539263
+FingerMovements,TSFEL + invented,5,0.49,0.487489
+FingerMovements,TSFEL + invented,6,0.52,0.519231
+FingerMovements,TSFEL + invented,7,0.48,0.476651
+FingerMovements,TSFEL + invented,8,0.46,0.459135
+FingerMovements,TSFEL + invented,9,0.54,0.539816
+HandMovementDirection,TSFEL + invented,0,0.378378,0.337871
+HandMovementDirection,TSFEL + invented,1,0.378378,0.300164
+HandMovementDirection,TSFEL + invented,2,0.391892,0.346619
+HandMovementDirection,TSFEL + invented,3,0.310811,0.23594
+HandMovementDirection,TSFEL + invented,4,0.418919,0.388038
+HandMovementDirection,TSFEL + invented,5,0.364865,0.307831
+HandMovementDirection,TSFEL + invented,6,0.351351,0.318726
+HandMovementDirection,TSFEL + invented,7,0.297297,0.236864
+HandMovementDirection,TSFEL + invented,8,0.378378,0.326544
+HandMovementDirection,TSFEL + invented,9,0.405405,0.369048
+Handwriting,TSFEL + invented,0,0.436471,0.398882
+Handwriting,TSFEL + invented,1,0.464706,0.444723
+Handwriting,TSFEL + invented,2,0.421176,0.405354
+Handwriting,TSFEL + invented,3,0.482353,0.468987
+Handwriting,TSFEL + invented,4,0.464706,0.438875
+Handwriting,TSFEL + invented,5,0.456471,0.442799
+Handwriting,TSFEL + invented,6,0.438824,0.428989
+Handwriting,TSFEL + invented,7,0.454118,0.434802
+Handwriting,TSFEL + invented,8,0.487059,0.477892
+Handwriting,TSFEL + invented,9,0.454118,0.42511
+Heartbeat,TSFEL + invented,0,0.731707,0.470384
+Heartbeat,TSFEL + invented,1,0.726829,0.494362
+Heartbeat,TSFEL + invented,2,0.712195,0.446732
+Heartbeat,TSFEL + invented,3,0.75122,0.583881
+Heartbeat,TSFEL + invented,4,0.731707,0.541685
+Heartbeat,TSFEL + invented,5,0.721951,0.451125
+Heartbeat,TSFEL + invented,6,0.736585,0.523994
+Heartbeat,TSFEL + invented,7,0.736585,0.48693
+Heartbeat,TSFEL + invented,8,0.721951,0.419263
+Heartbeat,TSFEL + invented,9,0.741463,0.489643
+LSST,TSFEL + invented,0,0.6618,0.411588
+LSST,TSFEL + invented,1,0.658962,0.407552
+LSST,TSFEL + invented,2,0.659773,0.445964
+LSST,TSFEL + invented,3,0.651663,0.379972
+LSST,TSFEL + invented,4,0.64923,0.383154
+LSST,TSFEL + invented,5,0.658556,0.399549
+LSST,TSFEL + invented,6,0.659773,0.426385
+LSST,TSFEL + invented,7,0.65369,0.420228
+LSST,TSFEL + invented,8,0.656123,0.426664
+LSST,TSFEL + invented,9,0.64923,0.393318
+Libras,TSFEL + invented,0,0.911111,0.910256
+Libras,TSFEL + invented,1,0.894444,0.89296
+Libras,TSFEL + invented,2,0.927778,0.926472
+Libras,TSFEL + invented,3,0.938889,0.937454
+Libras,TSFEL + invented,4,0.933333,0.932141
+Libras,TSFEL + invented,5,0.888889,0.883041
+Libras,TSFEL + invented,6,0.944444,0.944425
+Libras,TSFEL + invented,7,0.922222,0.920796
+Libras,TSFEL + invented,8,0.922222,0.921474
+Libras,TSFEL + invented,9,0.933333,0.932169
+MotorImagery,TSFEL + invented,0,0.52,0.5
+MotorImagery,TSFEL + invented,1,0.49,0.487489
+MotorImagery,TSFEL + invented,2,0.45,0.449945
+MotorImagery,TSFEL + invented,3,0.51,0.509559
+MotorImagery,TSFEL + invented,4,0.52,0.515152
+MotorImagery,TSFEL + invented,5,0.45,0.443263
+MotorImagery,TSFEL + invented,6,0.52,0.518266
+MotorImagery,TSFEL + invented,7,0.49,0.483753
+MotorImagery,TSFEL + invented,8,0.55,0.549595
+MotorImagery,TSFEL + invented,9,0.46,0.456522
+NATOPS,TSFEL,0,0.877778,0.876318
+NATOPS,TSFEL,1,0.855556,0.855515
+NATOPS,TSFEL,2,0.777778,0.778728
+NATOPS,TSFEL,3,0.838889,0.837437
+NATOPS,TSFEL,4,0.85,0.849624
+NATOPS,TSFEL,5,0.844444,0.843124
+NATOPS,TSFEL,6,0.838889,0.827776
+NATOPS,TSFEL,7,0.85,0.848172
+NATOPS,TSFEL,8,0.872222,0.872188
+NATOPS,TSFEL,9,0.866667,0.865887
+NATOPS,TSFEL + invented,0,0.872222,0.870697
+NATOPS,TSFEL + invented,1,0.838889,0.838887
+NATOPS,TSFEL + invented,2,0.822222,0.82221
+NATOPS,TSFEL + invented,3,0.877778,0.877629
+NATOPS,TSFEL + invented,4,0.866667,0.866772
+NATOPS,TSFEL + invented,5,0.838889,0.84007
+NATOPS,TSFEL + invented,6,0.844444,0.837498
+NATOPS,TSFEL + invented,7,0.877778,0.876835
+NATOPS,TSFEL + invented,8,0.861111,0.86213
+NATOPS,TSFEL + invented,9,0.833333,0.831407
+PenDigits,TSFEL + invented,0,0.973128,0.973275
+PenDigits,TSFEL + invented,1,0.996284,0.996244
+PenDigits,TSFEL + invented,2,0.996284,0.996289
+PenDigits,TSFEL + invented,3,0.99514,0.995088
+PenDigits,TSFEL + invented,4,0.994854,0.994804
+PenDigits,TSFEL + invented,5,0.992281,0.99233
+PenDigits,TSFEL + invented,6,0.995426,0.99538
+PenDigits,TSFEL + invented,7,0.995426,0.995446
+PenDigits,TSFEL + invented,8,0.995712,0.99568
+PenDigits,TSFEL + invented,9,0.993711,0.993726
+PhonemeSpectra,TSFEL + invented,0,0.331942,0.325135
+PhonemeSpectra,TSFEL + invented,1,0.317924,0.30855
+PhonemeSpectra,TSFEL + invented,2,0.334029,0.327065
+PhonemeSpectra,TSFEL + invented,3,0.33731,0.328433
+PhonemeSpectra,TSFEL + invented,4,0.33045,0.32426
+PhonemeSpectra,TSFEL + invented,5,0.33224,0.324592
+PhonemeSpectra,TSFEL + invented,6,0.326573,0.321779
+PhonemeSpectra,TSFEL + invented,7,0.334626,0.327775
+PhonemeSpectra,TSFEL + invented,8,0.328064,0.319845
+PhonemeSpectra,TSFEL + invented,9,0.329556,0.322637
+RacketSports,TSFEL,0,0.875,0.884469
+RacketSports,TSFEL,1,0.888158,0.896094
+RacketSports,TSFEL,2,0.875,0.884265
+RacketSports,TSFEL,3,0.875,0.883226
+RacketSports,TSFEL,4,0.927632,0.933696
+RacketSports,TSFEL,5,0.861842,0.871403
+RacketSports,TSFEL,6,0.875,0.882275
+RacketSports,TSFEL,7,0.875,0.883856
+RacketSports,TSFEL,8,0.894737,0.901032
+RacketSports,TSFEL,9,0.868421,0.87554
+RacketSports,TSFEL + invented,0,0.888158,0.896082
+RacketSports,TSFEL + invented,1,0.934211,0.939327
+RacketSports,TSFEL + invented,2,0.881579,0.891443
+RacketSports,TSFEL + invented,3,0.881579,0.887224
+RacketSports,TSFEL + invented,4,0.921053,0.926306
+RacketSports,TSFEL + invented,5,0.881579,0.8898
+RacketSports,TSFEL + invented,6,0.888158,0.894516
+RacketSports,TSFEL + invented,7,0.888158,0.895604
+RacketSports,TSFEL + invented,8,0.881579,0.890099
+RacketSports,TSFEL + invented,9,0.881579,0.890278
+SelfRegulationSCP1,TSFEL + invented,0,0.866894,0.866739
+SelfRegulationSCP1,TSFEL + invented,1,0.890785,0.89057
+SelfRegulationSCP1,TSFEL + invented,2,0.90785,0.907742
+SelfRegulationSCP1,TSFEL + invented,3,0.901024,0.900728
+SelfRegulationSCP1,TSFEL + invented,4,0.90785,0.907418
+SelfRegulationSCP1,TSFEL + invented,5,0.921502,0.921498
+SelfRegulationSCP1,TSFEL + invented,6,0.890785,0.890774
+SelfRegulationSCP1,TSFEL + invented,7,0.883959,0.883469
+SelfRegulationSCP1,TSFEL + invented,8,0.897611,0.897514
+SelfRegulationSCP1,TSFEL + invented,9,0.897611,0.897514
+SelfRegulationSCP2,TSFEL + invented,0,0.616667,0.603334
+SelfRegulationSCP2,TSFEL + invented,1,0.622222,0.621802
+SelfRegulationSCP2,TSFEL + invented,2,0.577778,0.577726
+SelfRegulationSCP2,TSFEL + invented,3,0.588889,0.588432
+SelfRegulationSCP2,TSFEL + invented,4,0.588889,0.588838
+SelfRegulationSCP2,TSFEL + invented,5,0.583333,0.576417
+SelfRegulationSCP2,TSFEL + invented,6,0.616667,0.614657
+SelfRegulationSCP2,TSFEL + invented,7,0.644444,0.644049
+SelfRegulationSCP2,TSFEL + invented,8,0.594444,0.594432
+SelfRegulationSCP2,TSFEL + invented,9,0.588889,0.588889
+StandWalkJump,TSFEL + invented,0,0.6,0.596633
+StandWalkJump,TSFEL + invented,1,0.4,0.395286
+StandWalkJump,TSFEL + invented,2,0.466667,0.4633
+StandWalkJump,TSFEL + invented,3,0.4,0.357143
+StandWalkJump,TSFEL + invented,4,0.666667,0.655556
+StandWalkJump,TSFEL + invented,5,0.533333,0.543434
+StandWalkJump,TSFEL + invented,6,0.533333,0.507937
+StandWalkJump,TSFEL + invented,7,0.333333,0.292929
+StandWalkJump,TSFEL + invented,8,0.4,0.387302
+StandWalkJump,TSFEL + invented,9,0.2,0.184127
+UWaveGestureLibrary,TSFEL + invented,0,0.915625,0.915525
+UWaveGestureLibrary,TSFEL + invented,1,0.928125,0.928456
+UWaveGestureLibrary,TSFEL + invented,2,0.9125,0.912154
+UWaveGestureLibrary,TSFEL + invented,3,0.934375,0.934356
+UWaveGestureLibrary,TSFEL + invented,4,0.90625,0.906224
+UWaveGestureLibrary,TSFEL + invented,5,0.909375,0.909155
+UWaveGestureLibrary,TSFEL + invented,6,0.9375,0.93718
+UWaveGestureLibrary,TSFEL + invented,7,0.9375,0.937425
+UWaveGestureLibrary,TSFEL + invented,8,0.890625,0.888765
+UWaveGestureLibrary,TSFEL + invented,9,0.934375,0.93368
+UCIActivity,TSFEL + invented,0,0.938075,0.93696
+UCIActivity,TSFEL + invented,1,0.963885,0.966893
+UCIActivity,TSFEL + invented,2,0.950995,0.952483
+UCIActivity,TSFEL + invented,3,0.951137,0.94955
+UCIActivity,TSFEL + invented,4,0.898783,0.898198
+WISDM,TSFEL + invented,0,0.937611,0.885212
+WISDM,TSFEL + invented,1,0.795282,0.476395
+WISDM,TSFEL + invented,2,0.980365,0.95425
+WISDM,TSFEL + invented,3,0.834381,0.642431
+WISDM,TSFEL + invented,4,0.869711,0.685527
+WISDM2,TSFEL + invented,0,0.557083,0.400994
+WISDM2,TSFEL + invented,1,0.78875,0.53135
+WISDM2,TSFEL + invented,2,0.75,0.513381
+WISDM2,TSFEL + invented,3,0.765,0.517562
+WISDM2,TSFEL + invented,4,0.834167,0.544411
+USCActivity,TSFEL + invented,0,0.7584,0.727162
+USCActivity,TSFEL + invented,1,0.702119,0.686669
+USCActivity,TSFEL + invented,2,0.785315,0.774088
+USCActivity,TSFEL + invented,3,0.757612,0.710058
+USCActivity,TSFEL + invented,4,0.702138,0.653874

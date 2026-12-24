@@ -123,7 +123,7 @@ def tables(X):
 
 def workers(features):
     """Processes that fit in memory, as each needs several copies of the features."""
-    return int(max(1, min(4, 1.2e9 // features.nbytes)))
+    return int(max(1, min(4, 2.6e9 // features.nbytes)))
 
 
 def run(name, folder):

@@ -32,7 +32,7 @@ Mean accuracy. "TSFEL" is raw+diff+shape after `DropCorrelated`, with extremely 
 - Much of the gain does not depend on the exact formulas. In the search, 12 candidates picked at random gained about 0.8 points,
   and the best sets about 1.0 (small training sets).
 - The gate accuracies were used to drop one formula, so the 84.9% is slightly optimistic. The 89.8% is more so.
-- Only single-channel data and classification were tested.
+- Only classification was tested. This final test has single-channel data only; for more channels see below.
 - `final_accuracy.csv` holds the scores of the test, and its `ms_per_window` were measured while other work ran. Alone on one
   core, the invented features take 0.2 ms for a window of 500 samples, on top of 1.2 ms.
 
@@ -40,3 +40,26 @@ Mean accuracy. "TSFEL" is raw+diff+shape after `DropCorrelated`, with extremely 
 
 `features.py` has the eight formulas (125 values per signal), `candidates.csv` all 89 with their sentences, `gate_accuracy.csv` the
 gate with each formula left out, and `ucr_accuracy.csv` the final set on the 112 UCR datasets.
+
+## Multichannel data
+
+[PLAN_MULTICHANNEL.md](PLAN_MULTICHANNEL.md) was committed before any score. The same eight features are computed for each channel alone.
+
+```
+python benchmarks/invented/multichannel.py --output benchmarks/invented/multichannel_accuracy.csv --report   # our numbers
+```
+
+| Datasets | TSFEL | TSFEL + invented | MiniRocket |
+| --- | --- | --- | --- |
+| 35 untouched ones, the core of the Multiverse collection | 74.8% | 76.0% | 76.3% (77.0% on unscaled windows) |
+| 23 UEA datasets, used before in this project | 71.5% | 72.6% | 72.5% |
+| 4 activity datasets, used before in this project | 82.1% | 82.6% | 75.7% |
+
+- **The gain holds**: 1.3 points on the untouched datasets (95% interval 0.3 to 2.4), with 21 wins, 3 ties and 11 losses,
+  p = 0.023. With one average per family it is 1.2 points, p = 0.049. This is weaker evidence than on single-channel data.
+- It is uneven. CounterMovementJump alone gains 13.7 points. The untouched datasets have only one split each, and some
+  of the test sets are very small (7 windows in KIMORE-PR-C).
+- **MiniRocket**: no clear difference in either direction on the untouched datasets (p = 0.33, and 0.83 on unscaled windows).
+- The plan expected 35 datasets, and all 35 ran. The four activity datasets are also in the collection's core and were left out as already used.
+- `multichannel_used_accuracy.csv` has the scores of the new set on the data used before. The other columns of that part of the table
+  are in `uea_results.csv` and `har_results.csv`.
