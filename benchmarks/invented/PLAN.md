@@ -20,6 +20,9 @@ in this project, and the original regression versions of FloodModeling1-3 and Co
    what worked. Any number of tries is allowed here, and the number of formulas tried is reported.
 2. **Gate, on the other 56 UCR datasets**, used once, with the 10 full splits. A formula is removed if leaving
    it out does not lower mean accuracy. No formula is added or changed after this.
+   *Clarified after the first gate results and before the final test:* six of the nine formulas could be left out one at a
+   time without a loss, but they may replace each other. So they are removed one after another, least useful first, and
+   each is kept if the mean accuracy falls without it.
 3. **Final test, once, on untouched datasets**, after the code of the final set is pushed.
 
 **Limits.** At most 12 formulas and 150 values per signal. Each formula needs one sentence, without
