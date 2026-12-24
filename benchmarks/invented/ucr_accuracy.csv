@@ -1,0 +1,113 @@
+half,dataset,accuracy
+gate,ACSF1,0.822
+gate,Adiac,0.825064
+gate,BME,1.0
+gate,BirdChicken,0.955
+gate,CBF,0.997556
+gate,Coffee,1.0
+gate,CricketX,0.796154
+gate,DistalPhalanxTW,0.755396
+gate,ECGFiveDays,0.953659
+gate,EOGVerticalSignal,0.754144
+gate,EthanolLevel,0.6088
+gate,FaceFour,0.936364
+gate,FacesUCR,0.923415
+gate,FiftyWords,0.764176
+gate,FreezerSmallTrain,0.956386
+gate,GunPointAgeSpan,0.991139
+gate,GunPointMaleVersusFemale,0.998418
+gate,Haptics,0.536039
+gate,Herring,0.625
+gate,HouseTwenty,0.955462
+gate,InlineSkate,0.674909
+gate,InsectEPGRegularTrain,0.995984
+gate,InsectWingbeatSound,0.653081
+gate,LargeKitchenAppliances,0.877867
+gate,Lightning2,0.852459
+gate,Mallat,0.985032
+gate,Meat,0.991667
+gate,MedicalImages,0.809211
+gate,MiddlePhalanxOutlineAgeGroup,0.707143
+gate,MiddlePhalanxOutlineCorrect,0.846392
+gate,MiddlePhalanxTW,0.628571
+gate,MixedShapesRegularTrain,0.960536
+gate,MixedShapesSmallTrain,0.935711
+gate,PhalangesOutlinesCorrect,0.845338
+gate,Phoneme,0.41403
+gate,PigAirwayPressure,0.533654
+gate,PigCVP,0.823077
+gate,ProximalPhalanxOutlineAgeGroup,0.853171
+gate,ProximalPhalanxOutlineCorrect,0.8811
+gate,ProximalPhalanxTW,0.816098
+gate,RefrigerationDevices,0.762933
+gate,Rock,0.826
+gate,SemgHandMovementCh2,0.902222
+gate,ShapeletSim,0.992778
+gate,SonyAIBORobotSurface1,0.953078
+gate,StarLightCurves,0.980112
+gate,SyntheticControl,0.994333
+gate,TwoLeadECG,0.987445
+gate,TwoPatterns,0.999375
+gate,UMD,0.993056
+gate,UWaveGestureLibraryX,0.84986
+gate,UWaveGestureLibraryY,0.796008
+gate,Wine,0.848148
+gate,WordSynonyms,0.699843
+gate,WormsTwoClass,0.801299
+gate,Yoga,0.912033
+invented on,ArrowHead,0.855429
+invented on,Beef,0.7
+invented on,BeetleFly,0.88
+invented on,Car,0.893333
+invented on,Chinatown,0.969971
+invented on,ChlorineConcentration,0.71974
+invented on,CinCECGTorso,0.991449
+invented on,Computers,0.8216
+invented on,CricketY,0.776667
+invented on,CricketZ,0.799744
+invented on,Crop,0.764893
+invented on,DiatomSizeReduction,0.937582
+invented on,DistalPhalanxOutlineAgeGroup,0.823741
+invented on,DistalPhalanxOutlineCorrect,0.835507
+invented on,ECG200,0.893
+invented on,ECG5000,0.944111
+invented on,EOGHorizontalSignal,0.797514
+invented on,Earthquakes,0.792806
+invented on,ElectricDevices,0.876748
+invented on,FaceAll,0.951124
+invented on,Fish,0.931429
+invented on,FordA,0.998864
+invented on,FordB,0.915556
+invented on,FreezerRegularTrain,0.998386
+invented on,GunPoint,0.992667
+invented on,GunPointOldVersusYoung,1.0
+invented on,Ham,0.76381
+invented on,HandOutlines,0.906757
+invented on,InsectEPGSmallTrain,0.967068
+invented on,ItalyPowerDemand,0.957726
+invented on,Lightning7,0.757534
+invented on,MoteStrain,0.902316
+invented on,NonInvasiveFetalECGThorax1,0.940051
+invented on,NonInvasiveFetalECGThorax2,0.945445
+invented on,OSULeaf,0.930992
+invented on,OliveOil,0.893333
+invented on,PigArtPressure,0.934135
+invented on,Plane,1.0
+invented on,PowerCons,0.976111
+invented on,ScreenType,0.684
+invented on,SemgHandGenderCh2,0.9675
+invented on,SemgHandSubjectCh2,0.953333
+invented on,ShapesAll,0.911167
+invented on,SmallKitchenAppliances,0.848267
+invented on,SmoothSubspace,0.988
+invented on,SonyAIBORobotSurface2,0.947534
+invented on,Strawberry,0.965946
+invented on,SwedishLeaf,0.96608
+invented on,Symbols,0.977085
+invented on,ToeSegmentation1,0.916228
+invented on,ToeSegmentation2,0.905385
+invented on,Trace,1.0
+invented on,UWaveGestureLibraryAll,0.969375
+invented on,UWaveGestureLibraryZ,0.798716
+invented on,Wafer,0.999951
+invented on,Worms,0.764935
