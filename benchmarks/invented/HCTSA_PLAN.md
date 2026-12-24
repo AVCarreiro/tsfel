@@ -25,3 +25,20 @@ two-sided Wilcoxon test. If the whole interval lies within 0.3 points of zero, t
 better. Otherwise the test cannot tell.
 
 **Secondary results.** Each set against TSFEL, `hctsa, as shipped` against `move pairs`, and the eight with and without the swap.
+
+## Result
+
+Added after the run. **The test cannot tell which of the two is better.** `move pairs` is 0.26 points ahead of `hctsa, same gaps`
+(95% interval -0.01 to 0.55, p = 0.18), with 19 wins and 15 losses.
+
+| Added to TSFEL (78.9%) | Mean accuracy | Gain over TSFEL (95% interval) | p |
+| --- | --- | --- | --- |
+| move pairs | 79.4% | 0.55 (0.22 to 0.89) | 0.016 |
+| hctsa, same gaps | 79.1% | 0.28 (0.03 to 0.55) | 0.08 |
+| hctsa, as shipped | 79.1% | 0.28 (0.09 to 0.50) | 0.018 |
+| all eight, hctsa in the place of move pairs | 79.9% | 1.03 (0.62 to 1.46) | 0.0001 |
+| all eight | 80.1% | 1.2 (0.7 to 1.8) | 0.0001 |
+
+The p values are not corrected for the number of tests. With one average per family of related datasets the lead of `move pairs`
+is 0.17 points (-0.09 to 0.46, p = 0.64). `hctsa_accuracy.csv` has the scores of every split. On the two datasets checked beforehand
+the published scores were reproduced. One download failed during the run, which was then continued.
