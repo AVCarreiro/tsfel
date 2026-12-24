@@ -33,3 +33,14 @@ detected, so an unclear result does not show that there is no gain.
 
 **Secondary**: the same on the related set and on both together, with one average per family. The same comparison against a
 **plain correlation** control: the correlation between channels, with the same summaries and the same way of joining. And MiniRocket.
+
+## Settings, chosen before the final test
+
+Added on 24 December 2026, after development and before any score on the main or related set. The code is `channels.py` and
+`channel_test.py`.
+
+- All six ideas are kept: 56 values for a signal, plus three for each channel. Pairs are summarised by their mean, highest and lowest value.
+- The values are added once to the table of TSFEL and the eight, after `DropCorrelated`, and the correlation control in the same way.
+  A second forest with a vote, copies of the columns and separate values for each pair of channels were worse or no better.
+- Development scores on 60 of the 62 datasets (the two slowest, MindReading and Skoda, had not finished when the setting was fixed):
+  the six features gained 0.6 points and the plain correlation 0.4 points, so a large advantage over plain correlation is not expected.
