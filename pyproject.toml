@@ -140,6 +140,7 @@ skip_covered = true
 # --- Linting and formatting (run through pre-commit) ------------------------
 
 [tool.ruff]
+extend-exclude = ["benchmarks/taskfeatures/second_try"]  # code of the AI model, kept as it was written
 line-length = 120
 
 [tool.ruff.lint]
