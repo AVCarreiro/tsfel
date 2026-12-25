@@ -99,8 +99,8 @@ Over both tests (18 tasks), written once minus generic is +1.15 (+0.80 to +1.54)
 
 ## Limits of the second test
 
-- The version with feedback is also a second attempt by an AI that had seen the first. A second attempt without scores was not tested, so we cannot say how
-  much of the gain comes from the scores themselves.
+- The version with feedback is also a second attempt by an AI that had seen the first. The third test below separates the two, and
+  finds the same gain for a further attempt without scores.
 - Most gains are small. Murmur is still the only large one.
 - For survival, MiniRocket is far ahead of every feature set (66.1 against at most 58.4), so the features miss something there.
 - The intervals cover other people, not other tasks, and the same AI wrote everything.
@@ -110,3 +110,56 @@ Over both tests (18 tasks), written once minus generic is +1.15 (+0.80 to +1.54)
 - `age` has 648 people and `survival` 610, against "up to 584" and "about 900" in the plan. Only the people with a high-resolution ECG can be used for `survival`.
 - `birth` has 550 people instead of 552. The other two have no window with at least half of the signal.
 - An error on flat signals in `once_new.py` was corrected before `survival` was scored.
+
+# Third test: is it really the feedback?
+
+[PLAN_SECOND_TRY.md](PLAN_SECOND_TRY.md) compares two more rounds with scores against two more rounds without any result, on all 18 tasks. Each of the 90 rounds
+was written by a new Claude that saw one text file and was not told that there were two versions. The code is in `second_try/`. It was published before the test
+people were scored, once.
+
+```
+python benchmarks/taskfeatures/second_try.py test --data FOLDER --work FOLDER --output predictions.csv
+python benchmarks/taskfeatures/second_try.py report --output predictions.csv
+```
+
+| Task | TSFEL + eight | First round | Second try, no scores | With scores | Scores minus second try |
+| --- | --- | --- | --- | --- | --- |
+| rhythm | 90.6 | 92.2 | 92.3 | 91.9 | -0.38 (-0.67 to -0.09) |
+| heart | 87.5 | 88.5 | 89.7 | 89.8 | +0.11 (-0.12 to +0.34) |
+| murmur | 74.3 | 78.1 | 85.7 | 85.6 | -0.12 (-2.39 to +2.00) |
+| parkinson | 79.0 | 79.4 | 80.2 | 80.2 | +0.01 (-0.90 to +0.92) |
+| voice | 62.7 | 63.0 | 65.2 | 66.6 | +1.45 (-0.69 to +4.05) |
+| gait | 70.4 | 69.7 | 69.7 | 71.6 | +1.87 (+0.06 to +3.99) |
+| dementia | 65.5 | 65.6 | 66.2 | 66.5 | +0.31 (-1.33 to +2.28) |
+| sleep | 92.2 | 92.4 | 92.8 | 92.6 | -0.24 (-0.40 to -0.09) |
+| age | 81.4 | 82.2 | 83.3 | 83.1 | -0.21 (-0.63 to +0.27) |
+| birth | 69.7 | 69.6 | 70.2 | 68.4 | -1.79 (-3.52 to -0.32) |
+| brugada | 84.8 | 85.5 | 86.8 | 87.0 | +0.15 (-1.39 to +1.53) |
+| balance | 93.1 | 93.5 | 93.6 | 93.9 | +0.28 (-0.64 to +1.22) |
+| retina | 77.2 | 77.2 | 77.3 | 77.0 | -0.36 (-1.39 to +0.64) |
+| survival | 55.2 | 56.4 | 57.7 | 58.9 | +1.18 (-0.44 to +2.86) |
+| tremor | 68.6 | 68.8 | 70.1 | 69.7 | -0.38 (-2.00 to +1.08) |
+| gesture | 86.8 | 86.9 | 87.1 | 87.3 | +0.13 (-0.18 to +0.43) |
+| pulse | 84.6 | 86.5 | 88.1 | 88.2 | +0.06 (-1.04 to +1.00) |
+| stress | 86.5 | 86.4 | 86.7 | 86.6 | -0.12 (-0.51 to +0.26) |
+| **Mean** | 78.3 | 79.0 | 80.2 | 80.3 | **+0.11 (-0.19 to +0.41)** |
+
+1. **Do the scores matter? Not that we can see.** Both versions gain about the same over the first round: +1.27 with scores (+0.91 to +1.63) and +1.17
+   without (+0.83 to +1.51).
+2. **How much could we have missed?** About 0.4 points, below the 0.5 that the plan calls too small to justify the loop.
+
+By the rule of the plan, the designer should ask for a critical second look by default, without sending scores. This changes how we read the first two tests:
+the gain there was probably due to the further attempt, not to the feedback. Both versions of this test are above the baseline, by +1.83 without scores
+(+1.36 to +2.33) and +1.94 with them (+1.45 to +2.44).
+
+## Limits of the third test
+
+- The further rounds also add features, 24 instead of 8. This test does not separate more features from better ones.
+- Murmur again gains most, +7.6 without scores. Without murmur, the second try gains 0.8 on average over the first round.
+- For rhythm, sleep and birth the version with scores is worse, and for gait it is better. That is more than the one result in 18 that chance alone would give, but
+  the intervals do not cover the difference between two attempts by the same AI.
+- Feedback here means scores, confused classes and the use of each value. Feedback with signals (`share="signals"`) was not tested.
+- The test people were already scored in the earlier tests, for other features. The writers may know the public datasets.
+- Each writer made two tool calls, enough to read its text and save its answer, so none ran code or searched for more.
+
+There were no deviations from the plan. All code was accepted at the first attempt, so no repairs were needed.
