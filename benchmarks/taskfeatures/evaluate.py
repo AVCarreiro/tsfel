@@ -83,7 +83,11 @@ def table(folder, task, part, name, search):
         return np.vstack(blocks(written, X, 100, task, fs, name))
     path = folder / f"{task}_{part}_{name}.npy"
     if not path.exists():
-        function = {"tsfel": tsfel_shape, "eight": lambda X: np.hstack([v for j in range(X.shape[1]) for v in invented(X[:, j : j + 1]).values()]), "generic": catch24}[name]
+        function = {
+            "tsfel": tsfel_shape,
+            "eight": lambda X: np.hstack([v for j in range(X.shape[1]) for v in invented(X[:, j : j + 1]).values()]),
+            "generic": catch24,
+        }[name]
         np.save(path, np.vstack(blocks(function, X, 100)))
     return np.load(path)
 
@@ -114,7 +118,9 @@ def minirocket(train, y, test, classes):
     total = 0
     for seed in range(SEEDS):
         transform = MiniRocket(random_state=seed, n_jobs=4).fit(train)
-        model = make_pipeline(StandardScaler(), RidgeClassifierCV(np.logspace(-3, 3, 10))).fit(transform.transform(train), y)
+        model = make_pipeline(StandardScaler(), RidgeClassifierCV(np.logspace(-3, 3, 10))).fit(
+            transform.transform(train), y
+        )
         values = model.decision_function(transform.transform(test))
         total = total + (np.stack([-values, values], axis=1) if values.ndim == 1 else values)
     return total / SEEDS
@@ -146,9 +152,9 @@ def cross_validate(folder, task, name, search=None):
     return auroc(y, values, classes), confusion_matrix(y, classes[values.argmax(axis=1)]), classes, use * X.shape[1]
 
 
-def final(folder, search, output):
+def final(folder, search, output, tasks):
     done = pd.read_csv(output) if output.exists() else pd.DataFrame(columns=["task", "features"])
-    for task in TASKS:
+    for task in tasks:
         (X, y, _, _), (X_test, y_test, person, _) = load(folder, task, "train"), load(folder, task, "test")
         classes = np.unique(y)
         for name in ["baseline", "generic", "once", "feedback", *DRAWN, "MiniRocket"]:
@@ -157,7 +163,9 @@ def final(folder, search, output):
             if name == "MiniRocket":
                 values = minirocket(X, y, X_test, classes)
             else:
-                values, _ = forest(features(folder, task, "train", name, search), y, features(folder, task, "test", name, search))
+                values, _ = forest(
+                    features(folder, task, "train", name, search), y, features(folder, task, "test", name, search)
+                )
             values, truth, people = by_person(task, values, y_test, person)
             rows = pd.DataFrame(values.round(5), columns=[f"p{i}" for i in range(len(classes))])
             rows = rows.assign(task=task, features=name, person=people, truth=np.searchsorted(classes, truth))
@@ -197,7 +205,13 @@ def report(output):
     observed = scores.xs(0, level=1)
     observed = observed.reindex([task for task in TASKS if task in observed.index])
     print(observed.round(1).to_string(), "\n", observed.mean().round(2).to_string())
-    pairs = [("once", "generic"), ("feedback", "once"), ("generic", "baseline"), ("once", "baseline"), ("feedback", "baseline")]
+    pairs = [
+        ("once", "generic"),
+        ("feedback", "once"),
+        ("generic", "baseline"),
+        ("once", "baseline"),
+        ("feedback", "baseline"),
+    ]
     pairs += [("feedback", "generic"), ("once", "drawn"), ("once", "MiniRocket")]
     for a, b in pairs:
         gap = (scores[a] - scores[b]).unstack(0)
@@ -219,7 +233,7 @@ def main():
     arguments = parser.parse_args()
     warnings.filterwarnings("ignore")
     if arguments.mode == "test":
-        final(arguments.data, arguments.search, arguments.output)
+        final(arguments.data, arguments.search, arguments.output, arguments.tasks)
     if arguments.mode != "cv":
         return report(arguments.output)
     for task in arguments.tasks:

@@ -64,7 +64,11 @@ def rhythm():
     base = PHYSIONET + "ecg-arrhythmia/1.0.0/"
     codes = {"426783006": "sinus", "427084000": "tachycardia", "164889003": "fibrillation", "164890007": "flutter"}
     folders = text(base + "RECORDS").split()
-    names = [f + name for f, t in zip(folders, each(lambda f: text(base + f + "RECORDS"), folders), strict=True) for name in t.split()]
+    names = [
+        f + name
+        for f, t in zip(folders, each(lambda f: text(base + f + "RECORDS"), folders), strict=True)
+        for name in t.split()
+    ]
     names = np.random.default_rng(0).permutation(names)[:16000]  # enough for 700 people of each class
 
     def label(name):
@@ -91,7 +95,9 @@ def heart():
     statements = pd.read_csv(io.StringIO(text(base + "scp_statements.csv")), index_col=0)
     superclass = statements.diagnostic_class.dropna().to_dict()
     table = pd.read_csv(io.StringIO(text(base + "ptbxl_database.csv")))
-    found = table.scp_codes.map(lambda codes: {superclass[c] for c in re.findall(r"'(\w+/?\w*)':", codes) if c in superclass})
+    found = table.scp_codes.map(
+        lambda codes: {superclass[c] for c in re.findall(r"'(\w+/?\w*)':", codes) if c in superclass}
+    )
     table = table[found.map(len) == 1].assign(y=found.map(lambda classes: min(classes, default="")))
     table = table.sample(frac=1, random_state=0).drop_duplicates("patient_id")
 
@@ -122,14 +128,19 @@ def parkinson():
     base = PHYSIONET + "parkinsons-disease-smartwatch/1.0.0/"
     files = re.findall(r"movement/timeseries/(\d+)_(\w+)_LeftWrist\.txt", text(base + "SHA256SUMS.txt"))
     conditions = dict(
-        each(lambda p: (p, re.search(r'"condition": "([^"]*)"', text(f"{base}patients/patient_{p}.json"))[1]), sorted({p for p, _ in files}))
+        each(
+            lambda p: (p, re.search(r'"condition": "([^"]*)"', text(f"{base}patients/patient_{p}.json"))[1]),
+            sorted({p for p, _ in files}),
+        )
     )
 
     def read(item):
         person, exercise = item
         sizes = []
         for side in ("Left", "Right"):
-            raw = np.loadtxt(io.StringIO(text(f"{base}movement/timeseries/{person}_{exercise}_{side}Wrist.txt")), delimiter=",")
+            raw = np.loadtxt(
+                io.StringIO(text(f"{base}movement/timeseries/{person}_{exercise}_{side}Wrist.txt")), delimiter=","
+            )
             sizes += [np.linalg.norm(raw[:, 1:4], axis=1), np.linalg.norm(raw[:, 4:7], axis=1)]
         signal = np.stack([size[-950:] for size in sizes])  # the first half second has the start signal
         y = {"Healthy": "healthy", "Parkinson's": "parkinson"}.get(conditions[person], "other")
@@ -195,8 +206,15 @@ def sleep():
 
     base = PHYSIONET + "sleep-edfx/1.0.0/"
     names = re.findall(r"sleep-cassette/(SC4\w+)-(PSG|Hypnogram)\.edf", text(base + "SHA256SUMS.txt"))
-    nights = pd.DataFrame(names, columns=["name", "kind"]).assign(night=lambda t: t.name.str[:6], person=lambda t: t.name.str[3:5])
-    nights = nights.pivot(index=["person", "night"], columns="kind", values="name").dropna().reset_index().drop_duplicates("person")
+    nights = pd.DataFrame(names, columns=["name", "kind"]).assign(
+        night=lambda t: t.name.str[:6], person=lambda t: t.name.str[3:5]
+    )
+    nights = (
+        nights.pivot(index=["person", "night"], columns="kind", values="name")
+        .dropna()
+        .reset_index()
+        .drop_duplicates("person")
+    )
     stages = {"W": "wake", "1": "N1", "2": "N2", "3": "N3", "4": "N3", "R": "REM"}
 
     def read(row):
@@ -214,10 +232,17 @@ def sleep():
             for k in range(int(length) // 30)
         ]
         asleep = [start for start, stage in epochs if stage != "wake"]
-        epochs = [e for e in epochs if min(asleep) - 1800 <= e[0] <= max(asleep) + 1800 and (e[0] + 30) * 100 <= signal.shape[1]]
+        epochs = [
+            e
+            for e in epochs
+            if min(asleep) - 1800 <= e[0] <= max(asleep) + 1800 and (e[0] + 30) * 100 <= signal.shape[1]
+        ]
         table = pd.DataFrame(epochs, columns=["start", "y"])
         table = table.groupby("y", group_keys=False)[["start", "y"]].apply(lambda t: t.iloc[spread(len(t), 8)])
-        return [(signal[:, s * 100 : (s + 30) * 100], y, row.person) for s, y in table.itertuples(index=False)]
+        return [
+            (signal[:, s * 100 : (s + 30) * 100].astype(np.float32), y, row.person)
+            for s, y in table.itertuples(index=False)
+        ]
 
     return sum(each(read, nights.itertuples(), 6), []), 100
 
@@ -243,13 +268,21 @@ def main():
     for task in arguments.tasks or TASKS:
         found, fs = TASKS[task]()
         found.sort(key=lambda window: str(window[2]))  # a stable order, whatever order the downloads finished in
-        X, y, person = np.stack([w[0] for w in found]).astype(np.float32), np.array([w[1] for w in found]), np.array([str(w[2]) for w in found])
+        X, y, person = (
+            np.stack([w[0] for w in found]).astype(np.float32),
+            np.array([w[1] for w in found]),
+            np.array([str(w[2]) for w in found]),
+        )
         usable = np.isfinite(X).all(axis=(1, 2)) & (np.ptp(X, axis=-1) > 0).all(axis=1)
         X, y, person = X[usable], y[usable], person[usable]
         test = split_people(y, person)
         for part, rows in (("train", ~test), ("test", test)):
             np.savez(arguments.data / f"{task}_{part}.npz", X=X[rows], y=y[rows], person=person[rows], fs=fs)
-        counts = pd.DataFrame({"y": y, "person": person}).groupby("y").agg(windows=("y", "size"), people=("person", "nunique"))
+        counts = (
+            pd.DataFrame({"y": y, "person": person})
+            .groupby("y")
+            .agg(windows=("y", "size"), people=("person", "nunique"))
+        )
         print(f"{task}: {X.shape}, {len(set(person))} people, {(~usable).sum()} unusable windows\n{counts}", flush=True)
 
 

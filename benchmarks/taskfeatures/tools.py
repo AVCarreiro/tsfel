@@ -9,7 +9,9 @@ TINY = 1e-12
 def band(signal, fs, low, high):
     """Band-pass filter without delay. With low = 0 it is a low-pass filter."""
     high = min(high, 0.49 * fs)
-    sos = butter(2, high, "low", fs=fs, output="sos") if low == 0 else butter(2, (low, high), "band", fs=fs, output="sos")
+    sos = (
+        butter(2, high, "low", fs=fs, output="sos") if low == 0 else butter(2, (low, high), "band", fs=fs, output="sos")
+    )
     return sosfiltfilt(sos, signal)
 
 
