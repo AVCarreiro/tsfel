@@ -49,7 +49,9 @@ def main():
         answer["names"] = names
     except Exception as error:
         lines = [frame for frame in traceback.extract_tb(error.__traceback__) if frame.filename == "features.py"]
-        place = f" in line {lines[-1].lineno}" if lines else ""
+        # The text of the line helps more than its number, because the code of earlier rounds stands before it
+        source = header["code"].splitlines()
+        place = f" in line {lines[-1].lineno} (`{source[lines[-1].lineno - 1].strip()}`)" if lines else ""
         answer["error"] = f"{type(error).__name__}{place}, window {window}, channel {channel}: {error}"[:500]
     answer["seconds"] = time.perf_counter() - start
     answer["shape"] = values.shape

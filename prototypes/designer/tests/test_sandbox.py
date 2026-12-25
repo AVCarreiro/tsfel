@@ -70,7 +70,7 @@ def test_same_numbers_as_without_a_sandbox(X, sandbox, n_jobs):
 
 @pytest.mark.parametrize("sandbox", SANDBOXES)
 def test_errors_reach_the_user(X, sandbox):
-    with pytest.raises(CodeError, match="IndexError in line 2, window 0, channel 0"):
+    with pytest.raises(CodeError, match=r"IndexError in line 2 \(`return signal\[1000\]`\), window 0, channel 0"):
         sandbox().extract(tsfel.FeatureSet("def a(signal):\n    return signal[1000]\n"), X, 100)
 
 

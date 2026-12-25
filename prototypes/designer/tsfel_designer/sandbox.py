@@ -231,12 +231,20 @@ class DockerSandbox(_Sandbox):
         self._image()  # once, before several threads need it
         return super().extract(features, X, fs, channel_names)
 
+    def tag(self):
+        """The name of the image for the installed versions of Python, NumPy and SciPy."""
+        python = f"{sys.version_info.major}.{sys.version_info.minor}"
+        return self.image or f"tsfel-sandbox:py{python}-np{np.__version__}-sp{scipy.__version__}"
+
     def _image(self):
         if self.image is None:
-            python = f"{sys.version_info.major}.{sys.version_info.minor}"
-            tag = f"tsfel-sandbox:py{python}-np{np.__version__}-sp{scipy.__version__}"
+            tag = self.tag()
             if _docker("image", "inspect", tag).returncode:
-                recipe = f"FROM python:{python}-slim\nRUN pip install --no-cache-dir numpy=={np.__version__} scipy=={scipy.__version__}\n"
+                python = f"{sys.version_info.major}.{sys.version_info.minor}"
+                recipe = (
+                    f"FROM python:{python}-slim\n"
+                    f"RUN pip install --no-cache-dir numpy=={np.__version__} scipy=={scipy.__version__}\n"
+                )
                 print(f"Building the Docker image {tag}, which is needed once.")
                 built = _docker("build", "--tag", tag, "-", input=recipe)
                 if built.returncode:

@@ -8,6 +8,16 @@ pip install "tsfel @ git+https://github.com/avcarreiro/tsfel@claude/ai-feature-d
 pip install "tsfel-designer[ai,plots] @ git+https://github.com/avcarreiro/tsfel@claude/ai-feature-designer#subdirectory=prototypes/designer"
 ```
 
+**Start with [first_run.ipynb](first_run.ipynb).** It goes from signals to a saved feature set in about a minute, with made-up data and prepared answers, so it needs no model,
+key or Docker. Then check what your own run needs:
+
+```
+python -m tsfel_designer anthropic:claude-opus-5-6
+```
+
+This tells whether the packages, the key and Docker are ready, and how to get what is missing. It sends nothing, unless you add `--call` to try the key with one short
+message. `--build` prepares the Docker image. In Python, use `check_setup("anthropic:claude-opus-5-6")`.
+
 ## Use it
 
 ```python
@@ -83,6 +93,13 @@ recommend a container or a similar wall around it.
 
 **The sandbox covers `fit` and `compare`. A saved set runs as normal Python**, as any package does. Read `features.py` before you use it, or keep it in the
 sandbox with `DockerSandbox().extract(features, X, fs)`. `review=True` shows the code before every run.
+
+## If something goes wrong
+
+- **The key is not found.** Set the environment variable, then start Python or Jupyter again. `check_setup` names the variable.
+- **Docker is not running.** Start Docker Desktop and wait until it says that it runs. The first use builds an image of about 200 MB, which needs the network.
+- **"The code needs a repair" several times.** The model gets the error each time, until `max_calls` is reached. The finished rounds stay in `designer.feature_set_`.
+- **A run stopped in the middle.** `designer.refine()` goes on with one more round.
 
 ## Limits
 

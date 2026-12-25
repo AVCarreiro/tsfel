@@ -14,7 +14,8 @@ ai = ["any-llm-sdk[anthropic,openai]>=1.57"]  # model="provider:model"
 plots = ["matplotlib>=3.8"]  # pictures of the signals, with share="signals"
 
 [tool.setuptools]
-packages = ["tsfel_designer"]
+packages = ["tsfel_designer", "tsfel_designer.demo"]
 
 [tool.setuptools.package-data]
 tsfel_designer = ["templates/*.md"]
+"tsfel_designer.demo" = ["*.md"]
