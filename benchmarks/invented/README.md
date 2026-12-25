@@ -63,3 +63,30 @@ python benchmarks/invented/multichannel.py --output benchmarks/invented/multicha
 - The plan expected 35 datasets, and all 35 ran. The four activity datasets are also in the collection's core and were left out as already used.
 - `multichannel_used_accuracy.csv` has the scores of the new set on the data used before. The other columns of that part of the table
   are in `uea_results.csv` and `har_results.csv`.
+
+## Features that compare channels
+
+[PLAN_CHANNELS.md](PLAN_CHANNELS.md) was committed before any of these features was computed, and `channels.py` and `channel_test.py`
+before the final test. Six ideas for how channels move together: shared moves, passing it on, who goes first, one shared motion,
+restless together, and together then apart. They give 56 values for a signal, plus three for each channel.
+
+```
+python benchmarks/invented/channel_test.py --output benchmarks/invented/channel_accuracy.csv --report   # our numbers
+```
+
+| Untouched datasets | TSFEL + eight | with the six | with plain correlation | MiniRocket |
+| --- | --- | --- | --- | --- |
+| Main set, 23 | 63.2% | 62.9% | 63.1% | 61.8% (62.3% on unscaled windows) |
+| Related set, 32 | 74.1% | 74.3% | 73.8% | 76.4% (79.2% on unscaled windows) |
+
+- **No gain on the main set**: -0.2 points (95% interval -0.6 to 0.1), with 6 wins, 2 ties and 15 losses, p = 0.11. The interval
+  leaves little room for a useful gain on data like this.
+- **Nor elsewhere**: +0.2 points on the related set (p = 0.47) and 0.0 on all 55 (p = 0.67).
+- **No clear difference from plain correlation**, which also adds nothing: -0.2 points on the main set (p = 0.78).
+- The six gained 0.6 points on the development datasets, where the way of adding them was chosen. That gain did not carry over.
+- About half of the main set are brain recordings, and most of those score low with every method, so it says little about motion
+  capture or industrial sensors. The related set has more body movement, but 18 of its 32 datasets are ties, because the test sets are small
+  (28 of them have 60 windows or fewer).
+- **MiniRocket**: no clear difference on the main set (p = 0.43, and 0.85 on unscaled windows) or on the related set (p = 0.43, and 0.11
+  on unscaled windows, where it is 4.9 points ahead on average).
+- All 55 datasets ran. Nine datasets over 5 GB were left out beforehand, as the plan says.
