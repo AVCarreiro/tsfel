@@ -5,7 +5,7 @@ once from the description of the task alone, and once with feedback. [PLAN.md](P
 any score and `feedback.py` before the test people were scored.
 
 ```
-python benchmarks/taskfeatures/prepare.py --data FOLDER          # downloads about 6 GB
+python benchmarks/taskfeatures/prepare.py --data FOLDER          # downloads several GB
 python benchmarks/taskfeatures/evaluate.py test --data FOLDER --search CANDIDATES --output predictions.csv
 python benchmarks/taskfeatures/evaluate.py report --output predictions.csv
 ```
@@ -56,6 +56,6 @@ ranges, in each part of the pause and beat by beat. Cross-validation showed the 
 
 ## Deviations from the plan
 
-- PTB-XL and ecg-arrhythmia had fewer usable people than the upper limits, and one person of gaitpdb had no usable recording.
-- MiniRocket failed twice for technical reasons (threads, then memory) and was run again. No other score was computed twice.
+- PTB-XL and ecg-arrhythmia had fewer usable people than the upper limits (2,909 and 2,648), and gaitpdb gave 165 people instead of 166.
+- MiniRocket stopped twice for technical reasons (its number of threads, then probably memory) and was run again. No other score was computed twice.
 - After the test, only formatting and an unused variable changed in the feature files.
