@@ -31,6 +31,8 @@ from sklearn.preprocessing import StandardScaler
 import tsfel
 
 TASKS = ["rhythm", "heart", "murmur", "parkinson", "voice", "gait", "dementia", "sleep"]
+NEW_TASKS = "age birth brugada balance retina survival tremor gesture pulse stress".split()  # of PLAN_FEEDBACK.md
+OF_WINDOWS = {"sleep", "gesture", "pulse", "stress"}  # each window has its own class, in the others each person has one
 SEEDS, DRAWS = 5, 5
 DRAWN = [f"drawn {i}" for i in range(DRAWS)]
 
@@ -40,8 +42,12 @@ def load(folder, task, part):
         return file["X"].astype(float), file["y"], file["person"], int(file["fs"])
 
 
-def written(X, task, fs, module):
-    function = importlib.import_module(module).FEATURES[task]
+def module(task, name):
+    return importlib.import_module(f"{name}_new" if task in NEW_TASKS else name)
+
+
+def written(X, task, fs, name):
+    function = module(task, name).FEATURES[task]
     return np.array([[v for channel in window for v in function(channel, fs).values()] for window in X])
 
 
@@ -127,8 +133,8 @@ def minirocket(train, y, test, classes):
 
 
 def by_person(task, values, y, person):
-    """One prediction for each person, except for sleep."""
-    if task == "sleep":
+    """One prediction for each person, unless each window has its own class."""
+    if task in OF_WINDOWS:
         return values, y, person
     people, first, group = np.unique(person, return_index=True, return_inverse=True)
     totals = np.zeros((len(people), values.shape[1]))
@@ -157,7 +163,7 @@ def final(folder, search, output, tasks):
     for task in tasks:
         (X, y, _, _), (X_test, y_test, person, _) = load(folder, task, "train"), load(folder, task, "test")
         classes = np.unique(y)
-        for name in ["baseline", "generic", "once", "feedback", *DRAWN, "MiniRocket"]:
+        for name in ["baseline", "generic", "once", "feedback", *([] if task in NEW_TASKS else DRAWN), "MiniRocket"]:
             if ((done.task == task) & (done.features == name)).any():
                 continue
             if name == "MiniRocket":
@@ -182,8 +188,8 @@ def draws(data, number=2000):
         first = next(iter(sets.values()))
         truth, person = first.truth.to_numpy(int), first.person.astype(str).to_numpy()
         classes = np.unique(truth)
-        # People are drawn within their class, so that small tasks keep all classes. Sleepers have all classes.
-        strata = np.zeros(len(truth)) if task == "sleep" else truth
+        # People are drawn within their class, so that small tasks keep all classes
+        strata = np.zeros(len(truth)) if task in OF_WINDOWS else truth
         groups = [[np.flatnonzero(person == p) for p in np.unique(person[strata == s])] for s in np.unique(strata)]
         values = {name: part[[f"p{c}" for c in classes]].to_numpy() for name, part in sets.items()}
         rng = np.random.default_rng(0)
@@ -242,7 +248,7 @@ def main():
             print(f"\n{task} {name}: {score:.2f}\n{pd.DataFrame(confusion, classes, classes).to_string()}")
             if name in ("once", "feedback"):
                 X, _, _, fs = load(arguments.data, task, "train")
-                names = list(importlib.import_module(name).FEATURES[task](X[0, 0], fs))
+                names = list(module(task, name).FEATURES[task](X[0, 0], fs))
                 use = pd.DataFrame(use.reshape(-1, len(names)).T, names).assign(mean=lambda t: t.mean(axis=1))
                 print(use.round(1).sort_values("mean", ascending=False).to_string())
             sys.stdout.flush()
