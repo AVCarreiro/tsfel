@@ -158,8 +158,58 @@ the gain there was probably due to the further attempt, not to the feedback. Bot
 - Murmur again gains most, +7.6 without scores. Without murmur, the second try gains 0.8 on average over the first round.
 - For rhythm, sleep and birth the version with scores is worse, and for gait it is better. That is more than the one result in 18 that chance alone would give, but
   the intervals do not cover the difference between two attempts by the same AI.
-- Feedback here means scores, confused classes and the use of each value. Feedback with signals (`share="signals"`) was not tested.
+- Feedback here means scores, confused classes and the use of each value. Showing signals is the subject of the fourth test.
 - The test people were already scored in the earlier tests, for other features. The writers may know the public datasets.
 - Each writer made two tool calls, enough to read its text and save its answer, so none ran code or searched for more.
 
 There were no deviations from the plan. All code was accepted at the first attempt, so no repairs were needed.
+
+# Fourth test: does it help to show the signals?
+
+[PLAN_SIGNALS.md](PLAN_SIGNALS.md) compares the second try of the third test, which saw no signals, with a version that saw three training windows of each class
+before every round, as a picture and in part as numbers. This version ran through `FeatureDesigner.fit` of `prototypes/designer`, with a new Claude for each call to the
+model. Its code is in `with_signals/`. It was published before the test people were scored, once.
+
+```
+python benchmarks/taskfeatures/with_signals.py test --data FOLDER --work FOLDER --output predictions.csv
+python benchmarks/taskfeatures/with_signals.py report --output predictions.csv --earlier PREDICTIONS_OF_THE_THIRD_TEST
+```
+
+| Task | TSFEL + eight | No signals | With signals | With signals minus no signals |
+| --- | --- | --- | --- | --- |
+| rhythm | 90.6 | 92.3 | 92.3 | +0.09 (-0.19 to +0.38) |
+| heart | 87.5 | 89.7 | 89.7 | -0.04 (-0.29 to +0.21) |
+| murmur | 74.3 | 85.7 | 83.7 | -1.99 (-4.52 to +0.40) |
+| parkinson | 79.0 | 80.2 | 79.4 | -0.80 (-1.79 to +0.20) |
+| voice | 62.7 | 65.2 | 65.0 | -0.19 (-2.00 to +1.62) |
+| gait | 70.4 | 69.7 | 72.0 | +2.29 (-0.54 to +5.62) |
+| dementia | 65.5 | 66.2 | 66.3 | +0.13 (-1.55 to +2.01) |
+| sleep | 92.2 | 92.8 | 92.9 | +0.09 (-0.06 to +0.25) |
+| age | 81.4 | 83.3 | 82.5 | -0.79 (-1.37 to -0.20) |
+| birth | 69.7 | 70.2 | 69.4 | -0.78 (-2.51 to +0.89) |
+| brugada | 84.8 | 86.8 | 87.1 | +0.22 (-1.17 to +1.67) |
+| balance | 93.1 | 93.6 | 93.3 | -0.37 (-1.35 to +0.31) |
+| retina | 77.2 | 77.3 | 76.8 | -0.49 (-1.49 to +0.49) |
+| survival | 55.2 | 57.7 | 58.4 | +0.71 (-0.90 to +2.40) |
+| tremor | 68.6 | 70.1 | 70.0 | -0.08 (-1.42 to +1.33) |
+| gesture | 86.8 | 87.1 | 86.9 | -0.22 (-0.52 to +0.08) |
+| pulse | 84.6 | 88.1 | 87.7 | -0.39 (-1.26 to +0.47) |
+| stress | 86.5 | 86.7 | 86.5 | -0.19 (-0.72 to +0.36) |
+| **Mean** | 78.3 | 80.2 | 80.0 | **-0.16 (-0.50 to +0.18)** |
+
+1. **Do signals help? No.** Drawing tasks again instead of people gives -0.52 to +0.23, so neither interval is above or below 0.
+2. **How much could we have missed?** About 0.2 points. By the rule of the plan, signals are not worth sending for data like these.
+3. **Does the prototype work from start to end? Yes.** All 18 runs finished their three rounds, with 55 calls to the model and one repair (a NumPy function that the
+   check does not allow). No error in the prototype was found.
+
+The versions with scores (80.3), with signals (80.0) and with neither (80.2) are all about 1.7 to 1.9 points above the baseline. In our tests, what the AI sees
+hardly matters.
+
+## Limits of the fourth test
+
+- **The AI may know these public datasets and the literature about them.** Signals may matter more for unusual or private data, which this test cannot show.
+- The two versions were not made side by side, and there was one attempt for each task.
+- The AI saw only a few windows, chosen at random. Signals together with feedback (`share="signals", feedback=True`) were not tested.
+- One writer ran a small text command to correct its own answer file, although it was told not to run any. It did not run the features.
+- The test people were already scored in the earlier tests, for other features.
+- Inside `fit`, 17 of the 18 runs used a smaller baseline and forest to save time, as planned. The AI did not see their results.

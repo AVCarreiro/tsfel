@@ -33,7 +33,7 @@ task = Task(
 designer = FeatureDesigner(
     task,
     model="anthropic:claude-opus-5-6",  # the key comes from ANTHROPIC_API_KEY
-    share="signals",  # or "scores", see below
+    share="scores",  # or "signals", see below
     fs=100,
     rounds=3,  # the first round and two critical second looks
 )
@@ -69,8 +69,11 @@ and returns text works too. Without a key, call `designer.start(X, y, groups)`, 
 | With `feedback=True`: the training windows that are hardest to predict | no | yes |
 | Anything from the test people | no | no |
 
-Error messages can contain single values of a signal. `designer.messages_` keeps everything that was sent. Whether seeing signals gives better features has
-not been tested yet.
+Error messages can contain single values of a signal. `designer.messages_` keeps everything that was sent.
+
+**We advise `share="scores"` unless your signals are unusual.** On 18 public tasks, features written with signals were not better than those without
+([results](../../benchmarks/taskfeatures/README.md#fourth-test-does-it-help-to-show-the-signals)). Signals may still help with data that the model cannot know. That is
+not tested.
 
 **Feedback is off by default.** On 18 tasks, two more rounds helped as much without scores as with them
 ([results](../../benchmarks/taskfeatures/README.md#third-test-is-it-really-the-feedback)). `feedback=True` turns it on. It was not tested together with
@@ -108,7 +111,8 @@ sandbox with `DockerSandbox().extract(features, X, fs)`. `review=True` shows the
 
 ## Limits
 
-- The loop has not been tried with a real key. It was tested with prepared answers and with a local server that imitates a provider.
+- The loop has not been tried with a real key. It ran from start to end on 18 datasets with Claude helpers in place of the model, and with a local server that imitates
+  a provider.
 - Windows must have the same length.
 - The model may see signals or scores of the training people, so the cross-validated scores can be too good. Only `compare` is fair, and only once.
 
