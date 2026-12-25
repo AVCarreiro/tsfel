@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tsfel-designer"
+version = "0.0.1"
+description = "Prototype: features for one task, written by an AI model and scored by TSFEL"
+requires-python = ">=3.11"
+dependencies = ["tsfel>=0.3.1.dev0"]
+
+[project.optional-dependencies]
+ai = ["any-llm-sdk[anthropic,openai]>=1.57"]  # model="provider:model"
+plots = ["matplotlib>=3.8"]  # pictures of the signals, with share="signals"
+
+[tool.setuptools]
+packages = ["tsfel_designer"]
+
+[tool.setuptools.package-data]
+tsfel_designer = ["templates/*.md"]

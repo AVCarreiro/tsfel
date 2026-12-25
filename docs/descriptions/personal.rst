@@ -3,7 +3,53 @@ Personalised features
 =====================
 
 You can add your own features to TSFEL and extract them together with the built-in ones.
-It takes three steps.
+
+Keep your features as a set
+---------------------------
+
+A :class:`tsfel.FeatureSet` is the simplest way to reuse your own features. It needs no configuration file, and it works in
+scikit-learn pipelines. Write your functions in a file, as below or with ``FeatureSet.from_file("my_features.py")``:
+
+.. code:: python
+
+    import numpy as np
+    import tsfel
+
+    features = tsfel.FeatureSet(
+        """
+    import numpy as np
+
+    def crest(signal):
+        "The peak compared with the usual size."
+        return np.max(np.abs(signal)) / np.sqrt(np.mean(signal**2))
+
+    def start(signal, fs):
+        "The level soon after the start."
+        return {"level_10ms": signal[int(0.01 * fs)], "level_50ms": signal[int(0.05 * fs)]}
+    """,
+        name="my_features",
+        fs=100,
+    )
+
+    X = np.random.default_rng(0).normal(size=(20, 200, 3))  # windows, samples and channels
+    table = features.extract(X)
+
+    # Next to the built-in features
+    transformer = tsfel.TSFELTransformer(["statistical", features], fs=100)
+    table = transformer.fit_transform(X)
+
+- Each function gets one channel of one window, and the sampling frequency if it has an argument ``fs``.
+- It returns a number, or a dictionary with several named numbers.
+- Functions whose name starts with an underscore are helpers and give no features.
+
+``features.save("my_features")`` writes a folder with the code, the settings and a description, and
+``tsfel.FeatureSet.load("my_features")`` reads it. ``features.select(["crest"])`` keeps some of the features.
+
+.. warning::
+
+    Extracting features runs the code of the set. Read the code of a set from somebody else before you use it.
+
+The rest of this page shows the other way, which adds your features to a configuration file in three steps.
 
 1. Write your feature
 ---------------------

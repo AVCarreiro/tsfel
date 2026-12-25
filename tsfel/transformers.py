@@ -10,6 +10,7 @@ from sklearn.utils.validation import check_array, check_is_fitted
 
 from tsfel.feature_extraction.calc_features import time_series_features_extractor
 from tsfel.feature_extraction.features_settings import get_features_by_domain
+from tsfel.feature_sets import FeatureSet, _join
 from tsfel.utils.signal_processing import _as_pandas
 
 try:
@@ -45,9 +46,11 @@ class TSFELTransformer(_AllowsMissingValues, TransformerMixin, BaseEstimator):
 
     Parameters
     ----------
-    config : str, list of str, dict or None, default=None
+    config : str, list, dict, FeatureSet or None, default=None
         The features to extract: the domains accepted by :func:`tsfel.get_features_by_domain`, or
         the dictionary that it returns. None means the statistical, temporal and spectral domains.
+        A :class:`tsfel.FeatureSet` adds custom features, alone or in a list with domains, such as
+        ``["statistical", "spectral", my_features]``. Its features are extracted from the raw signal only.
     fs : float or None, default=None
         Sampling frequency of the signals. None means the one in the configuration.
     representations : str or sequence of str, default=("raw",)
@@ -210,8 +213,15 @@ class TSFELTransformer(_AllowsMissingValues, TransformerMixin, BaseEstimator):
         return windows
 
     def _extract(self, windows, verbose):
-        config = self.config if isinstance(self.config, dict) else get_features_by_domain(self.config)
-        return time_series_features_extractor(
+        config = self.config
+        sets = [part for part in (config if isinstance(config, list) else [config]) if isinstance(part, FeatureSet)]
+        custom = [s.extract(windows, self.fs, channel_names=self._channels, n_jobs=self.n_jobs) for s in sets]
+        if sets:
+            config = [part for part in config if not isinstance(part, FeatureSet)] if isinstance(config, list) else []
+            if not config:
+                return _join(custom)
+        config = config if isinstance(config, dict) else get_features_by_domain(config)
+        table = time_series_features_extractor(
             config,
             windows,
             fs=self.fs,
@@ -222,6 +232,7 @@ class TSFELTransformer(_AllowsMissingValues, TransformerMixin, BaseEstimator):
             n_jobs=self.n_jobs,
             verbose=verbose,
         )
+        return _join([table, *custom]) if custom else table
 
 
 class DropCorrelated(_AllowsMissingValues, SelectorMixin, BaseEstimator):

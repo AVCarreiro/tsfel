@@ -23,6 +23,7 @@ def python_blocks(page, section=None):
         ("from_tsfresh.rst", None),
         ("feature_catalog.rst", None),
         ("direction_free.rst", None),
+        ("personal.rst", None),
     ],
 )
 def test_examples(page, section):

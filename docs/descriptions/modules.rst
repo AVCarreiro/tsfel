@@ -12,3 +12,4 @@ Module Reference
     modules/tsfel.utils
     modules/tsfel.datasets
     modules/tsfel.transformers
+    modules/tsfel.feature_sets
