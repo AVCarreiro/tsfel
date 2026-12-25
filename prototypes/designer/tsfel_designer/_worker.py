@@ -31,9 +31,9 @@ def main():
         namespace = {"__name__": "features"}
         exec(compile(header["code"], "features.py", "exec"), namespace)
         names, rows = None, []
-        for window in range(len(X)):  # noqa: B007
+        for window in range(len(X)):
             row = []
-            for channel in range(X.shape[2]):  # noqa: B007
+            for channel in range(X.shape[2]):
                 found = {}
                 for function, needs_fs in header["functions"].items():
                     signal = X[window, :, channel].copy()

@@ -141,7 +141,7 @@ def a(signal):
     }}
 """
     table = attack(DockerSandbox(), code, X[:1, :, :1], monkeypatch)
-    assert table.iloc[0].to_dict() == {name: 1.0 for name in table}
+    assert table.iloc[0].to_dict() == dict.fromkeys(table, 1.0)
     assert not calls
 
 

@@ -1,0 +1,97 @@
+# TSFEL designer (prototype)
+
+An AI model writes a few features for your task, TSFEL scores them, and the model improves them with the results. You bring your own model and key.
+The interface may still change, and nothing here is part of the `tsfel` package.
+
+```
+pip install "tsfel @ git+https://github.com/avcarreiro/tsfel@claude/ai-feature-designer"
+pip install "tsfel-designer[ai,plots] @ git+https://github.com/avcarreiro/tsfel@claude/ai-feature-designer#subdirectory=prototypes/designer"
+```
+
+## Use it
+
+```python
+from tsfel_designer import FeatureDesigner, Task
+
+task = Task(
+    goal="Tell people with Brugada syndrome from people without it",
+    signal="ecg",  # a template with hints: ecg, eeg, emg, ppg, motion or generic
+    channels=["V1", "V2", "V3"],
+    classes={"brugada": "Brugada syndrome", "none": "no Brugada syndrome"},
+    knowledge="Resting ECG in mV.",
+)
+designer = FeatureDesigner(
+    task,
+    model="anthropic:claude-opus-5-6",  # the key comes from ANTHROPIC_API_KEY
+    share="signals",  # or "scores", see below
+    fs=100,
+    rounds=3,
+)
+designer.fit(X_train, y_train, groups=person_train)  # windows of shape (windows, samples, channels)
+designer.refine("Look at how the signal falls after the QRS complex")  # optional, one more round
+
+print(designer.compare(X_test, y_test, groups=person_test))
+designer.save("brugada_v1")
+```
+
+Later, without a model, a key or this package:
+
+```python
+features = tsfel.FeatureSet.load("brugada_v1")
+transformer = tsfel.TSFELTransformer(["statistical", "temporal", "spectral", features], fs=100)
+```
+
+**Other models.** `"provider:model"` goes through [any-llm](https://pypi.org/project/any-llm-sdk/). A local server that speaks the OpenAI protocol works
+with `model="openai:NAME", model_options={"api_base": "http://localhost:8000/v1", "api_key": "none"}`. Any function that takes a list of chat messages
+and returns text works too. Without a key, call `designer.start(X, y, groups)`, paste `designer.prompt()` into a chat, and give the answer to
+`designer.submit(answer)`.
+
+## What the model sees
+
+`fit` always uses the signals on your computer, to run and score the features. What leaves it depends on `share`, which has no default:
+
+| | `share="scores"` | `share="signals"` |
+| --- | --- | --- |
+| The task, class names and number of windows | yes | yes |
+| Scores, confused classes, most used features, error messages | yes | yes |
+| A few training windows of each class, as pictures and numbers | no | yes |
+| After each round, the training windows that are hardest to predict | no | yes |
+| Anything from the test people | no | no |
+
+Error messages can contain single values of a signal. `designer.messages_` keeps everything that was sent. Whether seeing signals gives better features has
+not been tested yet.
+
+## Where the code of the model runs
+
+Code from a model can be wrong, or hostile if someone managed to influence the model. Every piece of code first passes a check that allows only `math`, NumPy and
+SciPy, without files, classes or hidden attributes. The check finds mistakes, but Python has too many ways around such a list to rely on it. The sandbox is the wall.
+
+| `sandbox` | What it stops | What it needs |
+| --- | --- | --- |
+| `"docker"` (default) | Network, your files, writing, more rights, endless loops, too much memory | Docker. On Windows and macOS it runs in a virtual machine, which is a second wall |
+| `DockerSandbox(runtime="runsc")` | The same, and most errors in the Linux kernel, with gVisor | Linux with gVisor. Not tried here |
+| `"process"` | Endless loops, and reading keys from the environment. On Linux and macOS also some memory and file writing | Nothing. **Not secure** |
+| Any object with `extract(features, X, fs, channel_names)` | Up to you, such as a virtual machine or a hosted service | A hosted service gets your signals |
+
+The container gets no folder. The code and the windows go in as a stream, and only names and numbers come out, which are read without pickle.
+`tests/test_sandbox.py` skips the check and attacks the container directly: reading files, writing, the local network, the internet, becoming root, mounting, a
+fork bomb, and filling the output. A container shares the kernel with the host on Linux, so this is much closer to secure than a process, but not absolute.
+
+We did not use WebAssembly (Pyodide), although it needs no Docker. In 2026 researchers
+[escaped from it in seven products](https://www.cyera.com/research/sandcastles-not-sandboxes-how-one-architectural-flaw-exposed-seven-products), and they
+recommend a container or a similar wall around it.
+
+**The sandbox covers `fit` and `compare`. A saved set runs as normal Python**, as any package does. Read `features.py` before you use it, or keep it in the
+sandbox with `DockerSandbox().extract(features, X, fs)`. `review=True` shows the code before every run.
+
+## Limits
+
+- The loop has not been tried with a real key. It was tested with prepared answers and with a local server that imitates a provider.
+- Windows must have the same length.
+- The model sees scores and signals of the training people, so the cross-validated scores are too good. Only `compare` is fair, and only once.
+
+## Tests
+
+```
+pytest prototypes/designer/tests
+```
