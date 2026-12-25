@@ -352,9 +352,10 @@ def dementia_3(x, fs):
     f, d = spectrum(x, fs, 4)
     line = ((f >= 2) & (f <= 4)) | ((f >= 14) & (f <= 35))
     slope, offset = np.polyfit(np.log(f[line]), np.log(d[line] + TINY), 1)
-    above = lambda low, high: (
-        np.log(d[(f >= low) & (f < high)] + TINY) - slope * np.log(f[(f >= low) & (f < high)]) - offset
-    ).mean()  # noqa: E731
+
+    def above(low, high):
+        return (np.log(d[(f >= low) & (f < high)] + TINY) - slope * np.log(f[(f >= low) & (f < high)]) - offset).mean()
+
     alpha, theta = smooth(envelope(x, fs, 8, 13), fs), smooth(envelope(x, fs, 4, 8), fs)
     return {
         "theta_above": above(4, 7),  # How far the slow waves stand out from the background.

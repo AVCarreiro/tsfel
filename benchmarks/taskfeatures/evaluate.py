@@ -117,7 +117,7 @@ def minirocket(train, y, test, classes):
     train, test = scale(train), scale(test)
     total = 0
     for seed in range(SEEDS):
-        transform = MiniRocket(random_state=seed, n_jobs=4).fit(train)
+        transform = MiniRocket(random_state=seed, n_jobs=1).fit(train)
         model = make_pipeline(StandardScaler(), RidgeClassifierCV(np.logspace(-3, 3, 10))).fit(
             transform.transform(train), y
         )
@@ -178,9 +178,9 @@ def draws(data, number=2000):
     """AUROC of each feature set on each task, first on the test people and then on people drawn again."""
     results = {}
     for task, rows in data.groupby("task"):
-        sets = {name: part for name, part in rows.groupby("features")}
+        sets = dict(rows.groupby("features"))
         first = next(iter(sets.values()))
-        truth, person = first.truth.to_numpy(), first.person.astype(str).to_numpy()
+        truth, person = first.truth.to_numpy(int), first.person.astype(str).to_numpy()
         classes = np.unique(truth)
         # People are drawn within their class, so that small tasks keep all classes. Sleepers have all classes.
         strata = np.zeros(len(truth)) if task == "sleep" else truth

@@ -460,7 +460,7 @@ def sleep(x, fs):
     f, d = spectrum(x, fs, 5)
     s = lambda low, high: share(f, d, low, high, 0.5, 30)  # noqa: E731
     slow = band(x, fs, 0.5, 2)
-    delta, sigma, alpha = (
+    _, sigma, alpha = (
         envelope(x, fs, 0.5, 4),
         smooth(envelope(x, fs, 11.5, 15.5), 0.2 * fs),
         envelope(x, fs, 8, 11.5),
