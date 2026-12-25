@@ -44,3 +44,23 @@ Secondary: written once minus generic, which repeats the main result of the firs
 ## Known limits
 
 As in the first plan. One AI wrote both versions, and it has seen the results of the first test. The intervals cover other people, not other tasks.
+
+## Before the final test
+
+Cross-validation on the training people (AUROC), which fixes the choice of question 3 before the test people are opened:
+
+| Task | Written once | Round one | Round two | Round three | Gain | Choice |
+| --- | --- | --- | --- | --- | --- | --- |
+| age | 81.16 | 80.93 | 81.78 | 81.86 | +0.70 | once |
+| birth | 56.83 | 57.47 | 58.00 | 58.16 | +1.33 | feedback |
+| brugada | 89.11 | 88.63 | 90.30 | 91.90 | +2.79 | feedback |
+| balance | 95.57 | 95.60 | 95.28 | 95.16 | -0.41 | once |
+| retina | 71.37 | 71.32 | 72.06 | 70.85 | -0.52 | once |
+| survival | 57.44 | 56.12 | 57.50 | 59.02 | +1.58 | feedback |
+| tremor | 69.84 | 70.16 | 70.48 | 70.72 | +0.88 | once |
+| gesture | 83.92 | 84.15 | 84.46 | 84.28 | +0.36 | once |
+| pulse | 85.93 | 85.50 | 87.57 | 88.09 | +2.16 | feedback |
+| stress | 87.62 | 87.26 | 87.65 | 87.87 | +0.25 | once |
+
+Changes since the plan: `age` has 648 people and `survival` 610, because the table above was filled in before the files were read. In `once_new.py`, `survival`
+stopped with an error on a flat signal. It was corrected (`>` became `>=` in the width of the main spike) before `survival` was scored. The rest of that file only changed in form.

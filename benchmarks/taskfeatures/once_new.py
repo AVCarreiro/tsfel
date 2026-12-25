@@ -4,9 +4,25 @@ import numpy as np
 from scipy.signal import find_peaks
 from scipy.stats import kurtosis, skew
 from tools import (
-    TINY, band, correlation, cut_beats, entropy, envelope, heart_beats, longest, order_entropy, peak_frequency, power, runs, share,
-    sharpness, similarity, smooth, spectrum, variation,
-)  # fmt: skip
+    TINY,
+    band,
+    correlation,
+    cut_beats,
+    entropy,
+    envelope,
+    heart_beats,
+    longest,
+    order_entropy,
+    peak_frequency,
+    power,
+    runs,
+    share,
+    sharpness,
+    similarity,
+    smooth,
+    spectrum,
+    variation,
+)
 
 
 def slope(values):
@@ -45,13 +61,18 @@ def age(x, fs):
     levels = np.array([np.ptp(x[a:b]) for a, b in zip(starts[:-1], starts[1:], strict=True)])
     fb, db = spectrum(clean, fs, 5)
     return {
-        "beat_steps": np.log(np.sqrt(np.mean(steps**2)) + 1e-3),  # How much the time between beats changes from one beat to the next, which falls with age.
+        "beat_steps": np.log(
+            np.sqrt(np.mean(steps**2)) + 1e-3
+        ),  # How much the time between beats changes from one beat to the next, which falls with age.
         "gap_spread": np.log(np.std(gaps) + 1e-3),  # How much the time between beats varies.
         "breathing": np.log(power(f, d, 0.15, 0.4)),  # How strongly breathing changes the heart rate.
         "rate": 60 / np.median(gaps),  # The heart rate.
-        "slow_or_breathing": np.log(power(f, d, 0.04, 0.15) / power(f, d, 0.15, 0.4)),  # Whether slow waves or breathing change the heart rate more.
+        "slow_or_breathing": np.log(
+            power(f, d, 0.04, 0.15) / power(f, d, 0.15, 0.4)
+        ),  # Whether slow waves or breathing change the heart rate more.
         "wave_height": np.log(size),  # The height of a beat, which grows with stiff arteries in blood pressure.
-        "second_wave": np.max(np.diff(fall)) / size,  # Whether the wave rises again after its top, as in young arteries.
+        "second_wave": np.max(np.diff(fall))
+        / size,  # Whether the wave rises again after its top, as in young arteries.
         "time_to_top": (top - zero) / fs,  # How long the wave takes to its top.
         "top_width": np.mean(beat > beat.min() + 0.75 * size),  # How long the wave stays near its top.
         "half_width": np.mean(beat > beat.min() + 0.5 * size),  # How long the wave stays above half its height.
@@ -59,7 +80,10 @@ def age(x, fs):
         "lowest": np.quantile(x, 0.02),  # The lowest level.
         "highest": np.quantile(x, 0.98),  # The highest level.
         "steepest": np.gradient(beat).max() * fs / size,  # How quickly the wave rises for its height.
-        "bend_ratio": bends[zero - int(0.05 * fs) : top + 1].min() / (bends[zero - int(0.05 * fs) : top + 1].max() + TINY),  # How the rise bends over at the top compared with its start.
+        "bend_ratio": bends[zero - int(0.05 * fs) : top + 1].min()
+        / (
+            bends[zero - int(0.05 * fs) : top + 1].max() + TINY
+        ),  # How the rise bends over at the top compared with its start.
         "after_top": fall[int(0.2 * fs)] / size,  # How high the wave still is a fifth of a second after its top.
         "big_steps": np.mean(np.abs(steps) > 0.05),  # How often the time between beats changes by more than 50 ms.
         "wave_changes": variation(levels),  # How much the height of the beats varies.
@@ -68,7 +92,8 @@ def age(x, fs):
         "drift": np.log(np.std(smooth(x, 2 * fs)) + TINY),  # How much the level drifts.
         "wave_lean": skew(clean),  # Whether the signal has short tops or short dips.
         "gap_order": order_entropy(gaps, 1) if len(gaps) > 5 else 0.0,  # How unpredictable the times between beats are.
-        "before_beat": np.ptp(beat[: zero - int(0.05 * fs)]) / size,  # The height of the wave before the beat, compared with the beat.
+        "before_beat": np.ptp(beat[: zero - int(0.05 * fs)])
+        / size,  # The height of the wave before the beat, compared with the beat.
     }
 
 
@@ -90,7 +115,9 @@ def birth(x, fs):
     third = len(x) // 3
     peaks = find_peaks(smooth(x, 10 * fs), prominence=10, distance=60 * fs)[0]
     return {
-        "drop_area": np.log1p(np.maximum(0, -away).sum() / fs / 60),  # The total size of the drops below the usual level.
+        "drop_area": np.log1p(
+            np.maximum(0, -away).sum() / fs / 60
+        ),  # The total size of the drops below the usual level.
         "drop_count": len(long_drops),  # The number of drops of at least 15 seconds.
         "deepest_drop": max(depth),  # The depth of the deepest drop.
         "short_changes": np.median(jumps),  # How much the level changes from one moment to the next.
@@ -100,11 +127,15 @@ def birth(x, fs):
         "low_time": np.mean(x < 100),  # The share of time below 100 beats a minute.
         "longest_drop": max([b - a for a, b in long_drops] or [0]) / fs,  # How long the longest drop lasts.
         "slowest_recovery": max(recovery),  # The longest time to recover from the bottom of a drop.
-        "late_drops": np.log1p(np.maximum(0, -away[-third:]).sum() / fs / 60),  # The size of the drops in the last third.
+        "late_drops": np.log1p(
+            np.maximum(0, -away[-third:]).sum() / fs / 60
+        ),  # The size of the drops in the last third.
         "trend": slope(minutes.mean(axis=1)),  # Whether the level goes up or down over the window.
         "high_time": np.mean(x > 160),  # The share of time above 160 beats a minute.
         "flat_time": np.mean(ranges < 5),  # The share of minutes with almost no change.
-        "range_change": np.log((ranges[-6:].mean() + 1) / (ranges[:6].mean() + 1)),  # Whether the range within a minute grows or shrinks.
+        "range_change": np.log(
+            (ranges[-6:].mean() + 1) / (ranges[:6].mean() + 1)
+        ),  # Whether the range within a minute grows or shrinks.
         "slow_share": np.log(share(f, d, 0.01, 0.03, 0.01, 1)),  # How much of the change is very slow.
         "middle_share": np.log(share(f, d, 0.03, 0.15, 0.01, 1)),  # How much of the change takes 7 to 30 seconds.
         "fast_share": np.log(share(f, d, 0.15, 0.5, 0.01, 1)),  # How much of the change is fast.
@@ -135,27 +166,36 @@ def brugada(x, fs):
     return {
         "hump": beat[second],  # The height of the hump right after the main spike, which is high in Brugada syndrome.
         "level_80": at(0.08),  # The level 80 ms after the beat.
-        "coved_fall": beat[second] - beat[min(len(beat) - 1, second + int(0.08 * fs))],  # How far the signal falls in the 80 ms after the hump.
+        "coved_fall": beat[second]
+        - beat[min(len(beat) - 1, second + int(0.08 * fs))],  # How far the signal falls in the 80 ms after the hump.
         "t_lowest": t_wave.min(),  # Whether the wave after the beat goes below the baseline.
-        "second_r": (beat[second] - beat[low]) / size,  # How high the signal climbs back after the dip of the main spike.
+        "second_r": (beat[second] - beat[low])
+        / size,  # How high the signal climbs back after the dip of the main spike.
         "st_slope": slope(st),  # Whether the signal after the hump falls or rises.
         "level_120": at(0.12),  # The level 120 ms after the beat.
         "qrs_width": np.sum(big) / fs,  # How long the main spike lasts.
         "hump_time": (second - zero) / fs,  # When the hump comes.
-        "hump_to_t": beat[second] - t_wave[np.abs(t_wave).argmax()],  # The difference between the hump and the wave after it.
+        "hump_to_t": beat[second]
+        - t_wave[np.abs(t_wave).argmax()],  # The difference between the hump and the wave after it.
         "level_160": at(0.16),  # The level 160 ms after the beat.
         "level_40": at(0.04),  # The level 40 ms after the beat.
-        "t_height": t_wave[np.abs(t_wave).argmax()],  # The height of the wave after the beat, negative if it points down.
+        "t_height": t_wave[
+            np.abs(t_wave).argmax()
+        ],  # The height of the wave after the beat, negative if it points down.
         "t_highest": t_wave.max(),  # The highest point of the wave after the beat.
         "st_bend": st[len(st) // 2] - (st[0] + st[-1]) / 2,  # Whether the signal after the hump bulges up or sags.
         "r_height": beat[zero - int(0.08 * fs) : low + 1].max(),  # The height of the first upward spike.
         "s_depth": beat[low],  # The depth of the dip.
         "hump_width": np.mean(beat[low : low + int(0.2 * fs)] > 0.5 * beat[second]),  # How wide the hump is.
         "size": size,  # The size of the main spike.
-        "area_after": beat[zero + int(0.06 * fs) : zero + int(0.2 * fs)].mean(),  # The average level after the main spike.
+        "area_after": beat[
+            zero + int(0.06 * fs) : zero + int(0.2 * fs)
+        ].mean(),  # The average level after the main spike.
         "rate": 60 / np.median(gaps),  # The heart rate.
-        "pr_time": (zero - np.abs(beat[: zero - int(0.08 * fs)]).argmax()) / fs,  # The time from the wave before the beat to the beat.
-        "qt_time": (0.18 + np.abs(t_wave).argmax() / fs) / np.sqrt(np.median(gaps)),  # The time to the wave after the beat, corrected for heart rate.
+        "pr_time": (zero - np.abs(beat[: zero - int(0.08 * fs)]).argmax())
+        / fs,  # The time from the wave before the beat to the beat.
+        "qt_time": (0.18 + np.abs(t_wave).argmax() / fs)
+        / np.sqrt(np.median(gaps)),  # The time to the wave after the beat, corrected for heart rate.
         "splinters": np.abs(np.diff(qrs, 2)).sum() / size,  # How jagged the main spike is.
     }
 
@@ -177,12 +217,19 @@ def balance(x, fs):
         "size": np.log(sway.std() + TINY),  # How far the body sways.
         "fast_size": np.log(fast.std() + TINY),  # How strong the fast corrections are.
         "slow_size": np.log(slow.std() + TINY),  # How strong the slow drift is.
-        "middle_pitch": f[inside][np.searchsorted(cumulative, 0.5)],  # The speed that splits the sway into two equal halves.
+        "middle_pitch": f[inside][
+            np.searchsorted(cumulative, 0.5)
+        ],  # The speed that splits the sway into two equal halves.
         "short_growth": lags[0.5] - lags[0.1],  # How quickly the sway spreads over short times.
-        "long_growth": lags[5] - lags[1],  # How quickly it spreads over long times, which shows how well it is held back.
-        "speed_to_size": np.log((np.abs(speed).mean() + TINY) / (sway.std() + TINY)),  # How fast the sway is for its size.
+        "long_growth": lags[5]
+        - lags[1],  # How quickly it spreads over long times, which shows how well it is held back.
+        "speed_to_size": np.log(
+            (np.abs(speed).mean() + TINY) / (sway.std() + TINY)
+        ),  # How fast the sway is for its size.
         "range": np.log(np.ptp(sway) + TINY),  # The distance between the two extremes.
-        "pitch_95": f[inside][min(inside.sum() - 1, np.searchsorted(cumulative, 0.95))],  # The speed below which 95% of the sway lies.
+        "pitch_95": f[inside][
+            min(inside.sum() - 1, np.searchsorted(cumulative, 0.95))
+        ],  # The speed below which 95% of the sway lies.
         "share_1_to_2": np.log(share(f, d, 1, 2, 0.1, 5)),  # How much of the sway happens one or two times a second.
         "share_2_to_5": np.log(share(f, d, 2, 5, 0.1, 5)),  # How much of the sway is faster than that.
         "share_05": np.log(share(f, d, 0.3, 1, 0.1, 5)),  # How much of the sway takes one to three seconds.
@@ -191,10 +238,14 @@ def balance(x, fs):
         "speed_peaks": kurtosis(speed),  # Whether there are rare, abrupt corrections.
         "after_1s": lags[1],  # How far the body moves in one second.
         "after_02s": lags[0.2],  # How far the body moves in a fifth of a second.
-        "calming": np.log((np.abs(speed[half:]).mean() + TINY) / (np.abs(speed[:half]).mean() + TINY)),  # Whether the sway gets faster or slower.
+        "calming": np.log(
+            (np.abs(speed[half:]).mean() + TINY) / (np.abs(speed[:half]).mean() + TINY)
+        ),  # Whether the sway gets faster or slower.
         "restless_parts": variation(parts.std(axis=1)),  # How much the size of the sway changes between parts.
         "wander": np.log(np.std(parts.mean(axis=1)) + TINY),  # How much the average position moves.
-        "smoothness": np.log((np.abs(np.diff(speed)).mean() * fs + TINY) / (np.abs(speed).mean() + TINY)),  # How jerky the sway is for its speed.
+        "smoothness": np.log(
+            (np.abs(np.diff(speed)).mean() * fs + TINY) / (np.abs(speed).mean() + TINY)
+        ),  # How jerky the sway is for its speed.
         "crossings": np.mean(np.diff(np.sign(sway)) != 0) * fs,  # How often the body passes its average position.
         "order_mix": order_entropy(sway, max(1, int(0.2 * fs))),  # How unpredictable the sway is.
     }
@@ -216,12 +267,15 @@ def retina(x, fs):
         "p50_height": peak,  # The height of the main peak, which is low when the retina is ill.
         "n95_depth": dip,  # The depth of the late dip below the peak.
         "p50_time": p50 / fs,  # When the main peak comes.
-        "n95_to_p50": dip / (abs(peak) + 0.3),  # The late dip compared with the peak, which is small when the nerve is ill.
+        "n95_to_p50": dip
+        / (abs(peak) + 0.3),  # The late dip compared with the peak, which is small when the nerve is ill.
         "n95_time": n95 / fs,  # When the late dip comes.
         "size": np.log(np.ptp(x) + 0.1),  # The size of the whole answer.
         "n35_depth": x[n35],  # The depth of the first small dip.
         "n35_time": n35 / fs,  # When the first small dip comes.
-        "rise": np.diff(x[n35 : p50 + 1]).max() * fs if p50 > n35 + 1 else 0.0,  # How quickly the signal rises to the peak.
+        "rise": np.diff(x[n35 : p50 + 1]).max() * fs
+        if p50 > n35 + 1
+        else 0.0,  # How quickly the signal rises to the peak.
         "fall": -np.diff(x[p50 : n95 + 1]).min() * fs,  # How quickly it falls after the peak.
         "p50_width": half[at(0.03) : at(0.09)].mean(),  # How wide the peak is.
         "end_level": x[at(0.14) :].mean(),  # The level at the end.
@@ -235,7 +289,9 @@ def retina(x, fs):
         "bumps": len(find_peaks(x, prominence=0.1 * (np.ptp(x) + TINY))[0]),  # The number of separate peaks.
         "biggest_time": x.argmax() / fs,  # When the highest value comes.
         "lowest_time": x.argmin() / fs,  # When the lowest value comes.
-        "normal_shape": correlation(x, np.interp(np.arange(len(x)) / fs, [0, 0.02, 0.028, 0.05, 0.095, 0.15], [0, 0, -0.15, 1, -0.7, -0.2])),  # How much the signal looks like the usual answer.
+        "normal_shape": correlation(
+            x, np.interp(np.arange(len(x)) / fs, [0, 0.02, 0.028, 0.05, 0.095, 0.15], [0, 0, -0.15, 1, -0.7, -0.2])
+        ),  # How much the signal looks like the usual answer.
         "level": x.mean(),  # The average level.
     }
 
@@ -251,7 +307,7 @@ def survival(x, fs):
     qrs = beat[zero - int(0.1 * fs) : zero + int(0.14 * fs)]
     size = np.ptp(qrs) + TINY
     speed = np.abs(np.gradient(qrs))
-    wide = np.flatnonzero(speed > 0.12 * speed.max())
+    wide = np.flatnonzero(speed >= 0.12 * speed.max())
     t_wave, p_wave = beat[zero + int(0.16 * fs) :], beat[: zero - int(0.1 * fs)]
     t = t_wave[np.abs(t_wave).argmax()]
     st = beat[zero + int(0.12 * fs) : zero + int(0.18 * fs)]
@@ -262,25 +318,37 @@ def survival(x, fs):
         "qrs_width": (wide[-1] - wide[0]) / fs,  # How long the main spike lasts, which grows in a weak heart.
         "rate": 60 / np.median(gaps),  # The heart rate.
         "qrs_size": size,  # The size of the main spike.
-        "qt_time": (0.16 + np.abs(t_wave).argmax() / fs) / np.sqrt(np.median(gaps)),  # The time to the wave after the beat, corrected for heart rate.
+        "qt_time": (0.16 + np.abs(t_wave).argmax() / fs)
+        / np.sqrt(np.median(gaps)),  # The time to the wave after the beat, corrected for heart rate.
         "t_height": t,  # The height of the wave after the beat, negative if it points down.
-        "gap_steps": np.log(np.sqrt(np.mean(np.diff(gaps) ** 2)) + 1e-3),  # How much the time between beats changes, which falls in a weak heart.
+        "gap_steps": np.log(
+            np.sqrt(np.mean(np.diff(gaps) ** 2)) + 1e-3
+        ),  # How much the time between beats changes, which falls in a weak heart.
         "odd_beats": np.mean(shapes < 0.8),  # The share of beats with an unusual shape.
-        "splinters": np.sum(np.diff(np.sign(np.diff(smooth(qrs, 3)))) != 0),  # How often the main spike changes direction, a sign of scars.
+        "splinters": np.sum(
+            np.diff(np.sign(np.diff(smooth(qrs, 3)))) != 0
+        ),  # How often the main spike changes direction, a sign of scars.
         "t_to_qrs": t / size,  # The height of the wave after the beat, compared with the beat.
-        "qrs_t_agree": np.sign(qrs.sum()) * t_wave.sum() / (np.abs(t_wave).sum() + TINY),  # Whether the wave after the beat points the same way as the beat.
+        "qrs_t_agree": np.sign(qrs.sum())
+        * t_wave.sum()
+        / (np.abs(t_wave).sum() + TINY),  # Whether the wave after the beat points the same way as the beat.
         "st_level": st.mean(),  # The level between the beat and the wave after it.
         "gap_spread": np.log(np.std(gaps) + 1e-3),  # How much the time between beats varies.
         "p_height": np.ptp(p_wave),  # The height of the wave before the beat, which is missing in atrial fibrillation.
-        "p_repeats": np.mean([correlation(c[: len(p_wave)], p_wave) for c in cut]),  # How alike the stretch before each beat is.
+        "p_repeats": np.mean(
+            [correlation(c[: len(p_wave)], p_wave) for c in cut]
+        ),  # How alike the stretch before each beat is.
         "pr_time": (zero - p_top) / fs,  # The time from the wave before the beat to the beat.
         "t_changes": variation(t_parts),  # How much the wave after the beat varies in height.
         "t_width": np.mean(np.abs(t_wave) > 0.5 * abs(t)),  # How long the wave after the beat lasts.
-        "q_depth": min(0, beat[zero - int(0.08 * fs) : zero].min()) / size,  # The depth of the dip before the main spike, a sign of an old infarction.
+        "q_depth": min(0, beat[zero - int(0.08 * fs) : zero].min())
+        / size,  # The depth of the dip before the main spike, a sign of an old infarction.
         "r_share": max(0, qrs.max()) / size,  # How much of the main spike points up.
         "steepest": speed.max() * fs / size,  # How quickly the main spike rises or falls.
         "early_beats": np.mean(gaps < 0.8 * np.median(gaps)),  # The share of beats that come too early.
-        "late_noise": np.log(np.std(np.diff(beat[zero + int(0.08 * fs) : zero + int(0.16 * fs)], 2)) + TINY),  # How much fine detail there is at the end of the main spike.
+        "late_noise": np.log(
+            np.std(np.diff(beat[zero + int(0.08 * fs) : zero + int(0.16 * fs)], 2)) + TINY
+        ),  # How much fine detail there is at the end of the main spike.
         "beat_repeats": shapes.mean(),  # How alike the beats are.
         "qrs_area": qrs.sum() / fs,  # Whether the main spike is mostly above or below the baseline.
     }
@@ -292,7 +360,11 @@ def tremor(x, fs):
     s = lambda low, high: np.log(share(f, d, low, high, 1, 45))  # noqa: E731
     line = (f >= 2) & (f <= 40) & ~((f >= 6) & (f <= 14))
     steep, offset = np.polyfit(np.log(f[line]), np.log(d[line] + TINY), 1)
-    above = lambda low, high: (np.log(d[(f >= low) & (f <= high)] + TINY) - steep * np.log(f[(f >= low) & (f <= high)]) - offset).max()  # noqa: E731
+
+    def above(low, high):
+        part = (f >= low) & (f <= high)
+        return (np.log(d[part] + TINY) - steep * np.log(f[part]) - offset).max()
+
     beta = envelope(x, fs, 13, 30)
     bursts = beta > 1.5 * np.median(beta)
     start, end = runs(bursts)
@@ -305,22 +377,32 @@ def tremor(x, fs):
     return {
         "theta_share": s(4, 8),  # How strong the slow waves are, which grow in Parkinson's disease.
         "beta_share": s(13, 30),  # How strong the fast waves are.
-        "main_rhythm": peak_frequency(f, d * f, 5, 13),  # The speed of the resting rhythm, which is slower in Parkinson's disease.
+        "main_rhythm": peak_frequency(
+            f, d * f, 5, 13
+        ),  # The speed of the resting rhythm, which is slower in Parkinson's disease.
         "slowing": np.log(power(f, d, 1, 8) / power(f, d, 8, 30)),  # Whether slow or fast waves dominate.
         "background_slope": steep,  # How quickly the background gets weaker for faster waves.
         "beta_above": above(13, 30),  # How far the fast waves stand out from the background.
-        "theta_to_alpha": np.log(power(f, d, 4, 8) / power(f, d, 8, 13)),  # Whether slow or normal resting waves are stronger.
+        "theta_to_alpha": np.log(
+            power(f, d, 4, 8) / power(f, d, 8, 13)
+        ),  # Whether slow or normal resting waves are stronger.
         "beta_burst_length": np.mean(end - start) / fs if len(start) else 0.0,  # How long bursts of fast waves last.
         "alpha_share": s(8, 13),  # How strong the normal resting rhythm is.
         "delta_share": s(1, 4),  # How strong the very slow waves are.
         "gamma_share": s(30, 45),  # How strong the fastest waves are.
-        "low_or_high_beta": np.log(power(f, d, 13, 20) / power(f, d, 20, 30)),  # Whether the fast waves are in their slow or their fast range.
+        "low_or_high_beta": np.log(
+            power(f, d, 13, 20) / power(f, d, 20, 30)
+        ),  # Whether the fast waves are in their slow or their fast range.
         "alpha_above": above(7, 13),  # How far the resting rhythm stands out from the background.
         "tremor_share": s(3.5, 6.5),  # How strong waves at the speed of the tremor are.
         "burst_time": bursts.mean(),  # The share of time with bursts of fast waves.
         "beta_waxing": variation(beta),  # How much the fast waves come and go.
-        "sharpness_lean": np.log((around(tops) + TINY) / (around(bottoms) + TINY)),  # Whether tops or bottoms of the waves are sharper.
-        "median_pitch": f[inside][np.searchsorted(np.cumsum(d[inside]), 0.5 * d[inside].sum())],  # The speed that splits the waves into two equal halves.
+        "sharpness_lean": np.log(
+            (around(tops) + TINY) / (around(bottoms) + TINY)
+        ),  # Whether tops or bottoms of the waves are sharper.
+        "median_pitch": f[inside][
+            np.searchsorted(np.cumsum(d[inside]), 0.5 * d[inside].sum())
+        ],  # The speed that splits the waves into two equal halves.
         "beta_pitch": peak_frequency(f, d * f, 13, 30),  # The speed of the strongest fast wave.
         "size": np.log(x.std() + TINY),  # How large the signal is.
         "spread": entropy(d[inside]),  # How evenly slow and fast waves are mixed.
@@ -365,9 +447,13 @@ def gesture(x, fs):
         "low_or_high": np.log(power(f, d, 20, 80) / power(f, d, 120, 400)),  # Whether low or high pitches dominate.
         "peak_size": np.log(np.quantile(size, 0.99) + TINY),  # How strong the strongest moments are.
         "peakedness": kurtosis(x),  # Whether the signal comes in separate spikes.
-        "trend": np.log((level[-quarter:].mean() + TINY) / (level[:quarter].mean() + TINY)),  # Whether the force grows or fades.
+        "trend": np.log(
+            (level[-quarter:].mean() + TINY) / (level[:quarter].mean() + TINY)
+        ),  # Whether the force grows or fades.
         "strong_time": np.mean(level > 0.5 * level.max()),  # The share of time with strong force.
-        "log_detector": np.log(size + TINY).mean(),  # The usual strength, in which weak moments count as much as strong ones.
+        "log_detector": np.log(
+            size + TINY
+        ).mean(),  # The usual strength, in which weak moments count as much as strong ones.
     }
 
 
@@ -400,14 +486,27 @@ def pulse(x, fs):
         "sharpness": sharpness(f, d, 0.6, 4),  # How far one speed stands out.
         "peak_count": len(peaks) / max(1, count),  # Whether the number of peaks fits the rhythm.
         "size": np.log(clean.std() + TINY),  # How large the pulse is.
-        "size_to_level": np.log(clean.std() / (abs(np.median(x)) + TINY) + TINY),  # How large the pulse is compared with the level of the signal.
-        "flat_time": np.mean(np.abs(np.diff(x)) < 1e-3 * (np.ptp(x) + TINY)),  # The share of time in which the signal stands still.
-        "largest_jump": np.abs(np.diff(x)).max() / (np.ptp(clean) + TINY),  # The largest jump between two samples, compared with the pulse.
-        "size_changes": variation([p.std() for p in np.array_split(clean, 5)]),  # How much the size of the pulse changes.
-        "second_overtone": np.log(power(f, d, 2 * rate - 0.15, 2 * rate + 0.15) / power(f, d, rate - 0.15, rate + 0.15)),  # How strong the first overtone of the pulse is.
-        "crossings": np.mean(np.diff(np.sign(clean)) != 0) * fs / rate,  # How often the signal crosses its middle in a beat.
+        "size_to_level": np.log(
+            clean.std() / (abs(np.median(x)) + TINY) + TINY
+        ),  # How large the pulse is compared with the level of the signal.
+        "flat_time": np.mean(
+            np.abs(np.diff(x)) < 1e-3 * (np.ptp(x) + TINY)
+        ),  # The share of time in which the signal stands still.
+        "largest_jump": np.abs(np.diff(x)).max()
+        / (np.ptp(clean) + TINY),  # The largest jump between two samples, compared with the pulse.
+        "size_changes": variation(
+            [p.std() for p in np.array_split(clean, 5)]
+        ),  # How much the size of the pulse changes.
+        "second_overtone": np.log(
+            power(f, d, 2 * rate - 0.15, 2 * rate + 0.15) / power(f, d, rate - 0.15, rate + 0.15)
+        ),  # How strong the first overtone of the pulse is.
+        "crossings": np.mean(np.diff(np.sign(clean)) != 0)
+        * fs
+        / rate,  # How often the signal crosses its middle in a beat.
         "order_mix": order_entropy(x, 1),  # How unpredictable the ups and downs are.
-        "rise_share": np.mean(np.diff(clean) > 0),  # The share of time in which the signal rises, which is short in a clean pulse.
+        "rise_share": np.mean(
+            np.diff(clean) > 0
+        ),  # The share of time in which the signal rises, which is short in a clean pulse.
         "level": np.median(x),  # The usual level.
     }
 
@@ -445,8 +544,11 @@ def stress(x, fs):
         "highest": np.quantile(x, 0.98),  # The highest level.
         "lowest": np.quantile(x, 0.02),  # The lowest level.
         "roughness": np.log(np.abs(np.diff(x, 2)).mean() + TINY),  # How uneven the signal is from sample to sample.
-        "still_time": np.mean(np.abs(np.diff(x)) < 0.05 * x.std() + TINY),  # The share of time in which nothing changes.
-        "longest_calm": longest(smooth(np.abs(move), fs) < 0.5 * np.abs(move).mean()) / len(x),  # The longest calm stretch.
+        "still_time": np.mean(
+            np.abs(np.diff(x)) < 0.05 * x.std() + TINY
+        ),  # The share of time in which nothing changes.
+        "longest_calm": longest(smooth(np.abs(move), fs) < 0.5 * np.abs(move).mean())
+        / len(x),  # The longest calm stretch.
     }
 
 

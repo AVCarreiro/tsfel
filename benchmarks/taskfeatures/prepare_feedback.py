@@ -10,7 +10,7 @@ import urllib.request
 import numpy as np
 import pandas as pd
 import prepare
-from prepare import OPENNEURO, PHYSIONET, each, get, sample_classes, spread, text, windows
+from prepare import OPENNEURO, PHYSIONET, each, get, sample_classes, text, windows
 from scipy.signal import resample_poly
 
 
@@ -38,7 +38,9 @@ def header(url):
 def age():
     base = PHYSIONET + "autonomic-aging-cardiovascular/1.0.0/"
     table = pd.read_csv(io.StringIO(text(base + "subject-info.csv")), dtype={"ID": str}).dropna(subset="Age_group")
-    table["y"] = pd.cut(table.Age_group.astype(int), [0, 3, 7, 15], labels=["under 30", "30 to 49", "50 and over"]).astype(str)
+    table["y"] = pd.cut(
+        table.Age_group.astype(int), [0, 3, 7, 15], labels=["under 30", "30 to 49", "50 and over"]
+    ).astype(str)
 
     def read(row):
         try:
@@ -83,7 +85,11 @@ def brugada():
 
     def read(row):
         raw = np.frombuffer(get(f"{base}files/{row.patient_id}/{row.patient_id}.dat"), "<i2").reshape(-1, 12).T
-        return (raw[6:9, :1200] / 1000, "brugada" if row.brugada else "none", row.patient_id) if raw.shape[1] >= 1200 else None
+        return (
+            (raw[6:9, :1200] / 1000, "brugada" if row.brugada else "none", row.patient_id)
+            if raw.shape[1] >= 1200
+            else None
+        )
 
     return each(read, table[table.brugada != 2].itertuples()), 100
 
@@ -115,7 +121,9 @@ def retina():
         for other in re.findall(r"\d{4}", str(row.rep_record)):
             if other in person:
                 person[root(other)] = root(row.id_record)
-    normal = table.assign(person=table.id_record.map(root)).groupby("person").diagnosis1.agg(lambda d: (d == "Normal").all())
+    normal = (
+        table.assign(person=table.id_record.map(root)).groupby("person").diagnosis1.agg(lambda d: (d == "Normal").all())
+    )
 
     def read(name):
         raw = pd.read_csv(io.StringIO(text(f"{base}{name}.csv")))
@@ -177,7 +185,10 @@ def tremor():
             return None
         signal = raw.get_data(["Fz", "Cz", "C3", "C4", "O1", "O2"]) * 1e6
         signal = resample_poly(signal, 1, int(raw.info["sfreq"] // 125), axis=1).astype(np.float32)
-        return [(w.copy(), "parkinson" if row.GROUP == "PD" else "control", row.participant_id) for w in windows(signal, 1250, 12)]
+        return [
+            (w.copy(), "parkinson" if row.GROUP == "PD" else "control", row.participant_id)
+            for w in windows(signal, 1250, 12)
+        ]
 
     return sum(each(read, table.itertuples(), 6), []), 125
 
@@ -222,7 +233,9 @@ def pulse():
 
 def stress():
     base = PHYSIONET + "wearable-device-dataset/1.0.1/Wearable_Dataset/"
-    files = re.findall(r"Wearable_Dataset/(\w+)/(\w+)/BVP\.csv", text(PHYSIONET + "wearable-device-dataset/1.0.1/SHA256SUMS.txt"))
+    files = re.findall(
+        r"Wearable_Dataset/(\w+)/(\w+)/BVP\.csv", text(PHYSIONET + "wearable-device-dataset/1.0.1/SHA256SUMS.txt")
+    )
     names = {"STRESS": "stress", "AEROBIC": "cycling", "ANAEROBIC": "sprints"}
 
     def read(item):
@@ -241,7 +254,9 @@ def stress():
     return sum(each(read, files), []), 32
 
 
-prepare.TASKS = {f.__name__: f for f in (age, birth, brugada, balance, retina, survival, tremor, gesture, pulse, stress)}
+prepare.TASKS = {
+    f.__name__: f for f in (age, birth, brugada, balance, retina, survival, tremor, gesture, pulse, stress)
+}
 
 if __name__ == "__main__":
     prepare.main()

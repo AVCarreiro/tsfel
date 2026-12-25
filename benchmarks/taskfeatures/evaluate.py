@@ -1,4 +1,4 @@
-"""Score the features of PLAN.md.
+"""Score the features of PLAN.md and PLAN_FEEDBACK.md.
 
 python benchmarks/taskfeatures/evaluate.py cv --data FOLDER [--tasks ...] [--sets ...]   # on the training people only
 python benchmarks/taskfeatures/evaluate.py test --data FOLDER --output predictions.csv   # the final test, once
@@ -184,7 +184,7 @@ def draws(data, number=2000):
     """AUROC of each feature set on each task, first on the test people and then on people drawn again."""
     results = {}
     for task, rows in data.groupby("task"):
-        sets = dict(rows.groupby("features"))
+        sets = dict(list(rows.groupby("features")))
         first = next(iter(sets.values()))
         truth, person = first.truth.to_numpy(int), first.person.astype(str).to_numpy()
         classes = np.unique(truth)
@@ -200,16 +200,25 @@ def draws(data, number=2000):
             for name, v in values.items():
                 results[task, name, i] = auroc(truth[chosen], v[chosen], classes)
     frame = pd.Series(results).unstack(1)
+    if DRAWN[0] not in frame:
+        return frame
     frame["drawn"] = frame[DRAWN].mean(axis=1)
     return frame.drop(columns=DRAWN)
 
 
-def report(output):
+def interval(gap):
+    """The mean difference over the tasks, with its 95% interval."""
+    low, high = np.percentile(gap.iloc[1:].mean(axis=1), [2.5, 97.5])
+    return f"{gap.iloc[0].mean():+.2f} ({low:+.2f} to {high:+.2f})"
+
+
+def report(output, passed=None):
+    """`passed` names the tasks where feedback was more than 1 point better in cross-validation."""
     data = pd.read_csv(output)
     parts = Parallel(4)(delayed(draws)(data[data.task == task]) for task in data.task.unique())
     scores = pd.concat(parts)
     observed = scores.xs(0, level=1)
-    observed = observed.reindex([task for task in TASKS if task in observed.index])
+    observed = observed.reindex([task for task in TASKS + NEW_TASKS if task in observed.index])
     print(observed.round(1).to_string(), "\n", observed.mean().round(2).to_string())
     pairs = [
         ("once", "generic"),
@@ -220,12 +229,18 @@ def report(output):
     ]
     pairs += [("feedback", "generic"), ("once", "drawn"), ("once", "MiniRocket")]
     for a, b in pairs:
+        if a not in scores or b not in scores or scores[[a, b]].isna().any(axis=None):
+            continue
         gap = (scores[a] - scores[b]).unstack(0)
-        low, high = np.percentile(gap.iloc[1:].mean(axis=1), [2.5, 97.5])
-        print(f"\n{a} - {b}: {gap.iloc[0].mean():+.2f} ({low:+.2f} to {high:+.2f})")
+        print(f"\n{a} - {b}: {interval(gap)}")
         for task in observed.index:
-            low, high = np.percentile(gap[task].iloc[1:], [2.5, 97.5])
-            print(f"    {task:10} {gap[task].iloc[0]:+.2f} ({low:+.2f} to {high:+.2f})")
+            print(f"    {task:10} {interval(gap[[task]])}")
+    gap = (scores["feedback"] - scores["once"]).unstack(0)
+    best = gap.iloc[0].idxmax()
+    print(f"\nfeedback - once without {best}: {interval(gap.drop(columns=best))}")
+    if passed is not None:
+        # Elsewhere the choice is the version written once, so the difference is 0
+        print(f"choice - once, with feedback for {passed}: {interval(gap * gap.columns.isin(passed))}")
 
 
 def main():
@@ -236,12 +251,13 @@ def main():
     parser.add_argument("--search", type=Path, help="folder with the code of the candidates of ../invented")
     parser.add_argument("--tasks", nargs="+", default=TASKS)
     parser.add_argument("--sets", nargs="+", default=["baseline", "generic", "once"])
+    parser.add_argument("--passed", nargs="*", help="tasks where feedback was more than 1 point better in cv")
     arguments = parser.parse_args()
     warnings.filterwarnings("ignore")
     if arguments.mode == "test":
         final(arguments.data, arguments.search, arguments.output, arguments.tasks)
     if arguments.mode != "cv":
-        return report(arguments.output)
+        return report(arguments.output, arguments.passed)
     for task in arguments.tasks:
         for name in arguments.sets:
             score, confusion, classes, use = cross_validate(arguments.data, task, name, arguments.search)
