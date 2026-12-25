@@ -87,7 +87,7 @@ def designer(*answers, **options):
 
 
 def test_whole_pipeline(tmp_path, capsys):
-    d = designer(FIRST, SECOND).fit(*data(24))
+    d = designer(FIRST, SECOND, feedback=True).fit(*data(24))
     assert [entry.names for entry in d.history_] == [["late_mean"], ["late_minus_early", "peaks"]]
     first, second = d.model.asked
     for text in (
@@ -125,6 +125,17 @@ def test_repair_and_limit_of_calls():
     assert len(d.history_) == 2
 
 
+def test_second_look_sends_no_results():
+    d = designer(FIRST, SECOND).fit(*data(12))
+    second = json.loads(d.model.asked[1])[-1]["content"]
+    second = second if isinstance(second, str) else second[0]["text"]
+    assert "Now write round_2" in second and "critical second look" in second
+    # Nothing that was measured, in any message
+    for text in ("TSFEL alone", "ROC", "Predicted classes", "How much the model uses", "ms for each window"):
+        assert not any(text in asked for asked in d.model.asked)
+    assert len(d.history_) == 2 and "did not see these scores" in d.card()
+
+
 def test_refine_sends_the_hint():
     d = designer(FIRST, SECOND, rounds=1).fit(*data(12))
     d.refine("LOOK AT THE END")
@@ -136,9 +147,10 @@ def test_signals_are_only_sent_when_asked():
     X[:, 0] = 1234.5
     d = designer(FIRST, SECOND).fit(X, y, groups)
     assert not any("image_url" in text or "e+03" in text or "123" in text for text in d.model.asked)
-    d = designer(FIRST, SECOND, share="signals").fit(X, y, groups)
-    assert all("image_url" in text and "1.23e+03" in text for text in d.model.asked)
-    assert "hardest to predict" in d.model.asked[1]
+    for feedback in (False, True):
+        d = designer(FIRST, SECOND, share="signals", feedback=feedback).fit(X, y, groups)
+        assert all("image_url" in text and "1.23e+03" in text for text in d.model.asked)
+        assert ("hardest to predict" in d.model.asked[1]) == feedback
     assert "1234" not in d.card()
     d = designer(FIRST, share="signals", rounds=1, pictures=False).fit(X, y, groups)
     assert "image_url" not in d.model.asked[0] and "1.23e+03" in d.model.asked[0]
@@ -191,7 +203,9 @@ def test_review():
 
 
 def test_regression():
-    d = designer(FIRST, SECOND, share="signals", estimator=small_forest(numbers=True)).fit(*data(24, numbers=True))
+    d = designer(FIRST, SECOND, share="signals", feedback=True, estimator=small_forest(numbers=True)).fit(
+        *data(24, numbers=True)
+    )
     assert "largest errors" in d.model.asked[1] and "R" in d._metric_name()
     report = d.compare(*data(24, seed=1, numbers=True), draws=50)
     assert report.scores["final"] > report.scores["TSFEL"]
@@ -201,7 +215,7 @@ def test_own_estimator_and_metric():
     def accuracy(y, values):
         return accuracy_score(y, np.array(["flat", "step"])[values.argmax(axis=1)])
 
-    d = designer(FIRST, SECOND, estimator=None, metric=accuracy).fit(*data(12))
+    d = designer(FIRST, SECOND, estimator=None, metric=accuracy, feedback=True).fit(*data(12))
     assert "accuracy" in d.model.asked[1]
 
 

@@ -22,7 +22,7 @@ import tsfel
 from . import comparison, signals
 from .check import problems
 from .models import make_model
-from .prompt import RULES, Task, read_code
+from .prompt import RULES, SECOND_LOOK, Task, read_code
 from .sandbox import CodeError, make_sandbox
 
 
@@ -37,7 +37,10 @@ class Round:
 
 
 class FeatureDesigner:
-    """Write features for one task with an AI model, and keep improving them with feedback.
+    """Write features for one task with an AI model, in several rounds.
+
+    After the first round, the model takes a critical second look at its own code and adds what is missing. In our tests on 18 tasks this
+    helped as much as showing it the scores (``feedback=True``), and it is simpler and sends less.
 
     Parameters
     ----------
@@ -45,9 +48,9 @@ class FeatureDesigner:
         What the features are for.
     share : {"scores", "signals"}
         What the model may see besides the task. There is no default, because only you know whether the signals may leave your computer.
-        ``"scores"`` sends the numbers of training windows for each class, scores, confused classes and the most used features.
-        ``"signals"`` also sends a few training windows, as pictures and numbers, and after each round the ones that are still predicted
-        wrong. Signals of the test people are never sent.
+        ``"scores"`` sends no signals, only the number of training windows for each class and, with ``feedback=True``, the results.
+        ``"signals"`` also sends a few training windows before each round, as pictures and numbers. Signals of the test people are never
+        sent.
     fs : float
         Sampling frequency of the signals.
     model : str, callable or None, default=None
@@ -56,7 +59,10 @@ class FeatureDesigner:
     model_options : dict or None, default=None
         More arguments for the provider, such as ``{"api_base": "http://localhost:8000/v1"}``.
     rounds : int, default=3
-        The number of rounds. 1 means no feedback.
+        The number of rounds. 1 means no second look.
+    feedback : bool, default=False
+        Whether the model sees the results after each round: the scores in cross-validation, the confused classes and the most used features.
+        With ``share="signals"`` it then also gets the training windows that are hardest to predict, instead of random ones.
     features_per_round : int, default=8
         The most features for each channel in one round.
     baseline : str, list or dict, default=None
@@ -102,6 +108,7 @@ class FeatureDesigner:
         model=None,
         model_options=None,
         rounds=3,
+        feedback=False,
         features_per_round=8,
         baseline=None,
         estimator=None,
@@ -122,6 +129,7 @@ class FeatureDesigner:
         self.model = model
         self.model_options = model_options
         self.rounds = rounds
+        self.feedback = feedback
         self.features_per_round = features_per_round
         self.baseline = baseline
         self.estimator = estimator
@@ -322,7 +330,7 @@ class FeatureDesigner:
         if not self.history_:
             parts = [self.task.hints, self.task.text(self._X, self._y, self.fs, self._names, self._classifies)]
         else:
-            parts = [self._feedback()]
+            parts = [self._feedback() if self.feedback else SECOND_LOOK.format(number=self.features_per_round)]
         image = None
         if self.share == "signals":
             title, chosen, labels = self._choose_examples()
@@ -366,8 +374,9 @@ class FeatureDesigner:
     def _choose_examples(self):
         rng = np.random.default_rng([self.random_state, len(self.history_)])
         order = rng.permutation(len(self._y))
+        hardest = self.feedback and bool(self.history_)
         if not self._classifies:
-            if self.history_:
+            if hardest:
                 order = np.argsort(-np.abs(self._predicted - self._y))
                 title = "Training windows with the largest errors:"
             else:
@@ -378,14 +387,14 @@ class FeatureDesigner:
         chosen, labels = [], []
         for column, label in enumerate(self._classes):
             members = order[self._y[order] == label]
-            if self.history_:  # the ones that are furthest from their class
+            if hardest:  # the ones that are furthest from their class
                 members = members[np.argsort(self._predicted[members, column], kind="stable")]
             some = _spread(members, self._groups, self.examples)
             chosen.extend(some)
             labels.extend([f"Class {label}"] * len(some))
         title = (
             "Training windows that are hardest to predict, for each class:"
-            if self.history_
+            if hardest
             else "Some training windows of each class:"
         )
         return title, np.array(chosen), labels
@@ -503,7 +512,7 @@ class FeatureDesigner:
     def compare(self, X, y, groups=None, *, against=None, draws=1000):
         """Test the features once on people that were held back.
 
-        The table has TSFEL alone, the features of round one, which is what the model writes without feedback, and all features.
+        The table has TSFEL alone, the features of round one alone, and all features.
 
         Parameters
         ----------
@@ -582,7 +591,8 @@ class FeatureDesigner:
         lines.append(f"- Channels: {', '.join(map(str, self._names))}")
         lines.append(f"- Training data: {len(self._y)} windows of {len(np.unique(self._groups))} people or groups")
         lines.append(
-            f"- The model saw: the task, scores{' and some training signals' if self.share == 'signals' else ''}"
+            f"- The model saw: the task, the numbers of windows{', the scores' if self.feedback else ''}"
+            f"{' and some training signals' if self.share == 'signals' else ''}"
         )
         if self.task.knowledge:
             lines.append(f"- What the user knew: {self.task.knowledge}")
@@ -597,7 +607,9 @@ class FeatureDesigner:
         lines += [f"| + round {i} | {entry.score:.3f} |" for i, entry in enumerate(self.history_, 1)]
         lines += [
             "",
-            "The model was improved with these scores, so they are too good. Only the test below is fair.",
+            "The model saw scores or signals of these people, so the scores are too good. Only the test below is fair."
+            if self.feedback or self.share == "signals"
+            else "The model did not see these scores. The test below is still the one to trust, with people that were held back.",
             "",
             "## Test",
             "",

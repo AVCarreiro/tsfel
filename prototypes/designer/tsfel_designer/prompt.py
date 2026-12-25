@@ -1,4 +1,4 @@
-"""The text that the model gets. It has four layers: rules, template, task and feedback."""
+"""The text that the model gets. It has four layers: rules, template, task, and the second look or feedback."""
 
 import re
 from dataclasses import dataclass, field
@@ -21,6 +21,10 @@ Answer with one Python code block and nothing after it. The code is run and chec
 - TSFEL already computes general features: statistics, the spectrum, wavelets, autocorrelation and entropy. Do not repeat them. Use knowledge
   about this signal and this task, and compare parts of the signal with each other where the scale may differ between people.
 """
+SECOND_LOOK = """Take a critical second look at the code of your earlier rounds. No results are available.
+
+Write {number} more features that add what is missing. Think about which ideas are likely to work and could be refined, what could still tell the
+classes or targets apart, and which ideas are weak. Your earlier helpers and constants still exist, so use them without defining them again."""
 
 
 @dataclass

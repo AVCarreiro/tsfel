@@ -1,6 +1,6 @@
 # TSFEL designer (prototype)
 
-An AI model writes a few features for your task, TSFEL scores them, and the model improves them with the results. You bring your own model and key.
+An AI model writes a few features for your task and takes a critical second look at them. TSFEL runs, scores and compares them. You bring your own model and key.
 The interface may still change, and nothing here is part of the `tsfel` package.
 
 ```
@@ -35,7 +35,7 @@ designer = FeatureDesigner(
     model="anthropic:claude-opus-5-6",  # the key comes from ANTHROPIC_API_KEY
     share="signals",  # or "scores", see below
     fs=100,
-    rounds=3,
+    rounds=3,  # the first round and two critical second looks
 )
 designer.fit(X_train, y_train, groups=person_train)  # windows of shape (windows, samples, channels)
 designer.refine("Look at how the signal falls after the QRS complex")  # optional, one more round
@@ -63,13 +63,18 @@ and returns text works too. Without a key, call `designer.start(X, y, groups)`, 
 | | `share="scores"` | `share="signals"` |
 | --- | --- | --- |
 | The task, class names and number of windows | yes | yes |
-| Scores, confused classes, most used features, error messages | yes | yes |
-| A few training windows of each class, as pictures and numbers | no | yes |
-| After each round, the training windows that are hardest to predict | no | yes |
+| Error messages of code that fails | yes | yes |
+| With `feedback=True`: scores, confused classes and most used features | yes | yes |
+| Before each round, a few training windows of each class, as pictures and numbers | no | yes |
+| With `feedback=True`: the training windows that are hardest to predict | no | yes |
 | Anything from the test people | no | no |
 
 Error messages can contain single values of a signal. `designer.messages_` keeps everything that was sent. Whether seeing signals gives better features has
 not been tested yet.
+
+**Feedback is off by default.** On 18 tasks, two more rounds helped as much without scores as with them
+([results](../../benchmarks/taskfeatures/README.md#third-test-is-it-really-the-feedback)). `feedback=True` turns it on. It was not tested together with
+`share="signals"`.
 
 ## Where the code of the model runs
 
@@ -105,7 +110,7 @@ sandbox with `DockerSandbox().extract(features, X, fs)`. `review=True` shows the
 
 - The loop has not been tried with a real key. It was tested with prepared answers and with a local server that imitates a provider.
 - Windows must have the same length.
-- The model sees scores and signals of the training people, so the cross-validated scores are too good. Only `compare` is fair, and only once.
+- The model may see signals or scores of the training people, so the cross-validated scores can be too good. Only `compare` is fair, and only once.
 
 ## Tests
 
