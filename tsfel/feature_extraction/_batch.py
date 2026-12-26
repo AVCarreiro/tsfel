@@ -174,7 +174,7 @@ def _ecdf_percentile_common(X, ctx, percentile, count):
     percentile = _percentiles(percentile)
     n = X.shape[1]
     y = np.arange(1, n + 1) / n
-    flat = np.sum(ctx.diff(), axis=1) == 0
+    flat = np.ptp(X, axis=1) == 0
     columns = []
     for p in percentile:
         k = np.count_nonzero(y <= p)
@@ -491,6 +491,7 @@ def _lpcc(X, ctx, n_coeff=12):
 
 
 def _mfcc(X, ctx, fs, pre_emphasis=0.97, nfft=512, nfilt=40, num_ceps=12, cep_lifter=22):
+    nfft = max(nfft, X.shape[1])
     emphasized = np.concatenate((X[:, :1], X[:, 1:] - pre_emphasis * X[:, :-1]), axis=1)
     mag_frames = np.absolute(np.fft.rfft(emphasized, nfft, axis=1))
     pow_frames = (1.0 / nfft) * (mag_frames**2)

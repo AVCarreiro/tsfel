@@ -1,3 +1,5 @@
+import numbers
+
 import numpy as np
 import pandas as pd
 from scipy.interpolate import interp1d
@@ -72,11 +74,11 @@ def signal_window_splitter(signal, window_size, overlap=0, step=None):
     list
         list of signal windows
     """
-    if not isinstance(window_size, int):
-        raise SystemExit("window_size must be an integer.")
+    if not isinstance(window_size, numbers.Integral):
+        raise ValueError("window_size must be an integer.")
     step = window_step(window_size, overlap, step)
     if step == 0:
-        raise SystemExit(
+        raise ValueError(
             "Invalid overlap. Choose a lower overlap value.",
         )
     # Plain slicing goes by label, not by position, when a pandas index holds floats such as seconds

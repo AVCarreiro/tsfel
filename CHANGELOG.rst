@@ -22,10 +22,10 @@ Version 0.3.1 (unreleased)
     - Windows of equal length are extracted together, one feature at a time for all windows, which is 8 to 80 times faster for the default features and many windows. Results match the previous ones within rounding. Windows are processed in blocks, so that memory use does not grow with their number, and ``n_jobs`` sets the number of threads
     - Feature extraction is about twice as fast for single-axis input, which computed every feature twice. Thanks to Madson Dias (`#189 <https://github.com/fraunhoferportugal/tsfel/pull/189>`_)
     - ``mfcc`` uses the whole signal. It ignored every sample after the first 512. Its values change for windows longer than 512 samples
-
     - Windows with missing or infinite values, and windows too short for a feature, no longer stop the extraction. The features that cannot be computed are NaN, and one warning lists them. Personal features still receive the signal as it is
     - Passing a 2D array with more channels than samples gives a warning, because it is often a set of windows
     - ``merge_time_series`` and ``dataset_features_extractor`` resample to exactly the requested sampling frequency. It was slightly lower, by one part in the number of samples, so the features of resampled data change slightly
+    - Invalid arguments raise a ``ValueError`` instead of ``SystemExit``, which closed programs that handle errors. ``window_size`` and ``n_jobs`` accept NumPy integers, and ``n_jobs`` accepts ``-2`` and lower, as in scikit-learn
 
 - Bugfixes
     - A script that extracts features in parallel without ``if __name__ == "__main__":`` no longer runs forever. It raises an error that explains the fix
@@ -52,10 +52,10 @@ Version 0.3.1 (unreleased)
     - Added pages on scikit-learn pipelines, the feature catalogue and moving from tsfresh
     - Added a two-page cheat sheet (``docs/cheatsheet``), linked from the README and the Get Started page
     - Corrected ``time_unit`` in the ``dataset_features_extractor`` example, and the name and default of ``resample_rate`` in its docstring
+    - Corrected the sampling frequencies in the docstrings of ``load_biopluxecg`` (100 Hz) and ``load_ucihar`` (50 Hz)
 
 - Development
     - Added ``benchmarks/run.py``, which compares TSFEL with other feature sets on accuracy and speed
-    - Corrected the sampling frequencies in the docstrings of ``load_biopluxecg`` (100 Hz) and ``load_ucihar`` (50 Hz)
 
 Version 0.3.0
 =============

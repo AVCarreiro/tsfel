@@ -415,7 +415,7 @@ def time_series_features_extractor(
         personal features, use worker processes.
 
         - ``None`` means 1.
-        - ``-1`` means using all available processors.
+        - ``-1`` means using all available processors, ``-2`` all but one, and so on.
         - default: ``None`` on Windows, ``-1`` for other systems
     verbose : int, default=1
         The verbosity mode. 0 means silent, and 1 means showing a progress bar.
@@ -514,7 +514,7 @@ def time_series_features_extractor(
         timeseries = signal_window_splitter(timeseries, window_size, overlap, step)
 
     if len(timeseries) == 0:
-        raise SystemExit(
+        raise ValueError(
             "Empty signal windows. Please check window size input parameter.",
         )
 
@@ -817,6 +817,9 @@ def _extract_table(config, timeseries, fs, *, n_jobs, verbose, features_path, na
     pd.DataFrame
         The features, one row per window.
     """
+    if isinstance(n_jobs, numbers.Integral):
+        n_jobs = int(n_jobs) if n_jobs >= 0 else max(1, mp.cpu_count() + 1 + int(n_jobs))
+
     batched = None
     if isinstance(timeseries, list) and features_path is None and (n_jobs is None or isinstance(n_jobs, int)):
         # Windows of equal length: compute each feature for all windows at once
@@ -832,7 +835,7 @@ def _extract_table(config, timeseries, fs, *, n_jobs, verbose, features_path, na
             allow_unbatched=n_jobs is None,
             skipped=skipped,
             naming=naming,
-            n_threads=1 if n_jobs is None else mp.cpu_count() if n_jobs == -1 else n_jobs,
+            n_threads=n_jobs or 1,
         )
 
     if batched is not None:
@@ -847,10 +850,8 @@ def _extract_table(config, timeseries, fs, *, n_jobs, verbose, features_path, na
         if n_jobs is None or n_jobs == 1 or (isinstance(n_jobs, int) and len(timeseries) == 1):
             results = list(progress(map(extract, timeseries)))
         elif isinstance(n_jobs, int):
-            # Determine number of processes
-            cpu_count = mp.cpu_count() if n_jobs == -1 else n_jobs
             # Starting a process is expensive, so never start more than there are windows
-            cpu_count = max(1, min(cpu_count, len(timeseries)))
+            cpu_count = max(1, min(n_jobs, len(timeseries)))
             if sys.platform == "win32":
                 # ProcessPoolExecutor does not accept more on Windows
                 cpu_count = min(cpu_count, 61)
@@ -869,7 +870,7 @@ def _extract_table(config, timeseries, fs, *, n_jobs, verbose, features_path, na
                     "`if __name__ == '__main__':`, or pass n_jobs=None to extract without worker processes.",
                 ) from error
         else:
-            raise SystemExit(
+            raise ValueError(
                 "n_jobs value is not valid. Choose an integer value or None for no multiprocessing.",
             )
 

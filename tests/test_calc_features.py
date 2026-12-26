@@ -2,13 +2,11 @@ import contextlib
 import glob
 import io
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
 import tracemalloc
-import shutil
-import sys
-import tempfile
 import types
 import unittest
 import warnings
@@ -25,7 +23,12 @@ from tsfel.feature_extraction.calc_features import (
     dataset_features_extractor,
     time_series_features_extractor,
 )
-from tsfel.feature_extraction.features_settings import get_features_by_domain, get_number_features, load_json
+from tsfel.feature_extraction.features_settings import (
+    get_features_by_domain,
+    get_features_by_tag,
+    get_number_features,
+    load_json,
+)
 from tsfel.utils.add_personal_features import add_feature_json
 from tsfel.utils.calculate_complexity import compute_complexity
 from tsfel.utils.signal_processing import merge_time_series, signal_window_splitter
@@ -202,6 +205,27 @@ class TestCalcFeatures(unittest.TestCase):
         # At low sampling frequency, rounding to 2 decimals gave duplicate frequency names and pandas raised
         features = time_series_features_extractor(settings4, data_new.values[:, 0], fs=1, n_jobs=n_jobs)
         self.assertTrue(features.columns.is_unique)
+
+    def test_invalid_arguments_raise_errors(self):
+        # SystemExit is not an Exception, so it closed programs that handle errors
+        x = data_new.values[:, 0]
+        for kwargs in ({"window_size": 10.5}, {"window_size": 10, "overlap": 0.99}, {"window_size": len(x) + 1}):
+            with self.subTest(**kwargs), self.assertRaises(ValueError):
+                time_series_features_extractor(settings3, x, fs=resample_rate, n_jobs=None, verbose=0, **kwargs)
+        with self.assertRaisesRegex(ValueError, "n_jobs"):
+            time_series_features_extractor(settings3, x, fs=resample_rate, window_size=window_size, n_jobs="all")
+        with self.assertRaisesRegex(ValueError, "No valid tag"):
+            get_features_by_tag("unknown")
+
+    def test_integers_of_numpy_and_negative_n_jobs(self):
+        x = data_new.values[:300, 0]
+        tables = [
+            time_series_features_extractor(settings3, x, fs=resample_rate, window_size=size, n_jobs=jobs, verbose=0)
+            for size, jobs in [(100, None), (np.int64(100), np.int64(1)), (100, -2)]
+        ]
+        self.assertEqual(len(tables[0]), 3)
+        for table in tables[1:]:
+            pd.testing.assert_frame_equal(table, tables[0])
 
     def test_personal_features(self):
         # personal features
