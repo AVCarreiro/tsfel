@@ -329,7 +329,8 @@ def dataset_features_extractor(main_directory, feat_dict, verbose=1, **kwargs):
                 )
 
             fl = "/".join(fl.split(os.sep))
-            invalid_char = r'<>:"\|?* '
+            # Only Windows forbids these. Removing them elsewhere could give two folders the same output
+            invalid_char = '<>:"|?*' if sys.platform == "win32" else ""
             for char in invalid_char:
                 fl = fl.replace(char, "")
 

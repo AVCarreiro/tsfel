@@ -292,6 +292,16 @@ class TestCalcFeatures(unittest.TestCase):
                 dataset_features_extractor(data, settings3, output_directory=output, n_jobs=None, verbose=0)
             self.assertEqual(sorted(f.parent.name for f in Path(output).rglob("Features.csv")), ["a", "c"])
 
+    def test_dataset_extractor_keeps_folders_apart(self):
+        recording = pd.DataFrame({"time": np.arange(300) * 1e9 / 30, "x": np.sin(np.arange(300))})
+        folders = ["a b", "ab"] if sys.platform == "win32" else ["a b", "ab", "a:b"]
+        with tempfile.TemporaryDirectory() as data, tempfile.TemporaryDirectory() as output:
+            for folder in folders:
+                Path(data, folder).mkdir()
+                recording.to_csv(Path(data, folder, "x.csv"), header=False, index=False)
+            dataset_features_extractor(data, settings3, output_directory=output, n_jobs=None, verbose=0)
+            self.assertEqual({f.parent.name for f in Path(output).rglob("Features.csv")}, set(folders))
+
     def test_in_notebook(self):
         self.assertFalse(_in_notebook())
 

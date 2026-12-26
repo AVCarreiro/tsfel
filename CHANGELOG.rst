@@ -35,6 +35,7 @@ Version 0.3.1 (unreleased)
     - ``time_series_features_extractor`` accepts a Series whose index has no label 0, such as a slice of a longer signal. It raised a ``KeyError``
     - ``dataset_features_extractor`` accepts one file name as ``search_criteria``, as the documentation shows. It read the name letter by letter, found no files and saved nothing
     - ``dataset_features_extractor`` skips a recording shorter than one window, with a warning. It raised an ``IndexError`` and left the remaining folders without features
+    - ``dataset_features_extractor`` keeps the folder names in the output. It removed spaces and some other characters, so the features of ``a b`` and ``ab`` overwrote each other
 
 - Documentation
     - Added pages on scikit-learn pipelines, the feature catalogue and moving from tsfresh
