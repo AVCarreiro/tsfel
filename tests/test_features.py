@@ -443,6 +443,15 @@ class TestFeatures(unittest.TestCase):
             (-0.8095410722491809, 0.796916231269631),
         )
 
+    def test_ecdf_of_signal_that_ends_where_it_starts(self):
+        # Only a constant signal is a special case, not one with the same first and last value
+        signal = np.array([3, 1, 4, 1, 5, 9, 2, 6, 5, 3])
+        np.testing.assert_almost_equal(ecdf_percentile(signal), (1, 5))
+        np.testing.assert_almost_equal(ecdf_percentile(signal, percentile=0.5), 3)
+        np.testing.assert_almost_equal(ecdf_percentile_count(signal), (2, 8))
+        np.testing.assert_almost_equal(ecdf_percentile_count(signal, percentile=0.5), 5)
+        np.testing.assert_almost_equal(ecdf_slope(signal, 0.2, 0.8), 0.6 / 4)
+
     def test_ecdf_percentile_count(self):
         np.testing.assert_almost_equal(ecdf_percentile_count(const0), (0, 0))
         np.testing.assert_almost_equal(ecdf_percentile_count(const1), (1, 1))
