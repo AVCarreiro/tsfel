@@ -32,6 +32,7 @@ Version 0.3.1 (unreleased)
     - Passing ``fs`` to ``time_series_features_extractor`` or ``calc_window_features`` no longer overwrites the sampling frequency stored in the config, so later calls without ``fs`` use the config's own value again
     - ``correlated_features`` no longer modifies the input DataFrame, and no longer raises a ``Pandas4Warning`` on pandas 3.1 or newer (`#208 <https://github.com/fraunhoferportugal/tsfel/pull/208>`_, by `Daniel Carradinha <https://github.com/Carradinha>`_)
     - On pandas 2, a signal whose index holds floats, such as time in seconds, is split into windows by position. It was split by index value, which gave windows of the wrong length
+    - ``time_series_features_extractor`` accepts a Series whose index has no label 0, such as a slice of a longer signal. It raised a ``KeyError``
 
 - Documentation
     - Added pages on scikit-learn pipelines, the feature catalogue and moving from tsfresh
