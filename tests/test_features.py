@@ -744,6 +744,14 @@ class TestFeatures(unittest.TestCase):
         np.testing.assert_almost_equal(entropy(offsetWave), 0.6676700999855466)
         np.testing.assert_almost_equal(entropy(noiseWave), 1.0)
 
+    def test_entropy_does_not_depend_on_the_sign(self):
+        signal = 20 + np.random.default_rng(0).standard_normal(200)
+        for prob in ("standard", "kde", "gauss"):
+            with self.subTest(prob=prob):
+                np.testing.assert_allclose(entropy(-signal, prob=prob), entropy(signal, prob=prob))
+        with self.assertRaisesRegex(ValueError, "Got 'gaussian'"):
+            entropy(signal, prob="gaussian")
+
     def test_neighbourhood_peaks(self):
         np.testing.assert_almost_equal(neighbourhood_peaks(const0), 0.0)
         np.testing.assert_almost_equal(neighbourhood_peaks(const1), 0.0)

@@ -42,6 +42,7 @@ Version 0.3.1 (unreleased)
     - ``ecdf_percentile``, ``ecdf_percentile_count`` and ``ecdf_slope`` treat only constant signals as constant. They also did so for signals whose first and last values are equal
     - ``dataset_features_extractor`` saves the features inside ``output_directory`` when ``main_directory`` is a relative path. Without a slash at the end of ``output_directory``, or with ``..`` in ``main_directory``, they were saved beside it
     - ``dataset_features_extractor`` skips files that are not numeric tables again. A file with uneven rows raised an ``AttributeError``, and on pandas 3 a text file stopped the run
+    - ``entropy`` with ``prob="kde"`` or ``prob="gauss"`` is correct for signals with only negative values. An unknown ``prob`` raises a clear ``ValueError``
 
 - Documentation
     - Added pages on scikit-learn pipelines, the feature catalogue and moving from tsfresh
