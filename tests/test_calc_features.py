@@ -334,6 +334,25 @@ class TestCalcFeatures(unittest.TestCase):
                 with mock.patch.dict(sys.modules, {"IPython": fake_ipython}):
                     self.assertEqual(_in_notebook(), expected)
 
+    def test_dataset_extractor_saves_inside_the_output_folder(self):
+        recording = pd.DataFrame({"time": np.arange(300) * 1e9 / 30, "x": np.sin(np.arange(300))})
+        kwargs = {"n_jobs": None, "verbose": 0}
+        start = os.getcwd()
+        with tempfile.TemporaryDirectory() as folder:
+            Path(folder, "data", "a").mkdir(parents=True)
+            Path(folder, "work").mkdir()
+            recording.to_csv(Path(folder, "data", "a", "x.csv"), header=False, index=False)
+            try:
+                for i, data in enumerate(("data", "../data", os.path.join(folder, "data"))):
+                    os.chdir(Path(folder, "work") if data == "../data" else folder)
+                    for end in ("", "/"):
+                        output = Path(folder, f"out{i}{len(end)}")
+                        with self.subTest(data=data, end=end):
+                            dataset_features_extractor(data, settings3, output_directory=f"{output}{end}", **kwargs)
+                            self.assertEqual(len(list(output.rglob("data/a/Features.csv"))), 1)
+            finally:
+                os.chdir(start)
+
     def test_progress_bar(self):
         # tqdm writes the bar to stderr and verbose=0 silences it. One window shows a bar over the
         # features; several windows show a bar over the windows.
