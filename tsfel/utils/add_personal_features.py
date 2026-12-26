@@ -5,6 +5,8 @@ import os
 import sys
 import warnings
 
+import numpy as np
+
 from tsfel.feature_extraction.features_settings import load_json
 from tsfel.utils.calculate_complexity import compute_complexity
 
@@ -21,6 +23,8 @@ def add_feature_json(features_path, json_path):
         Personal .json file directory containing existing features from TSFEL.
         New customised features will be added to file in this directory.
     """
+
+    from tsfel.feature_extraction.calc_features import calc_window_features
 
     module_name = os.path.splitext(os.path.basename(features_path))[0]
 
@@ -92,6 +96,13 @@ def add_feature_json(features_path, json_path):
             # Insert tag if it is declared
             if tag is not None:
                 feat_json[domain][fname]["tag"] = tag
+
+            # The number of values that the feature returns, counted on an example signal
+            example = np.sin(np.arange(1000) / 10)
+            values = calc_window_features(
+                {domain: {fname: new_feature}}, example, 100, verbose=0, features_path=features_path
+            )
+            new_feature["n_features"] = values.shape[1]
 
             # Write new feature on json file
             with open(json_path, "w") as fout:

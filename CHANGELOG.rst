@@ -43,6 +43,7 @@ Version 0.3.1 (unreleased)
     - ``dataset_features_extractor`` saves the features inside ``output_directory`` when ``main_directory`` is a relative path. Without a slash at the end of ``output_directory``, or with ``..`` in ``main_directory``, they were saved beside it
     - ``dataset_features_extractor`` skips files that are not numeric tables again. A file with uneven rows raised an ``AttributeError``, and on pandas 3 a text file stopped the run
     - ``entropy`` with ``prob="kde"`` or ``prob="gauss"`` is correct for signals with only negative values. An unknown ``prob`` raises a clear ``ValueError``
+    - ``get_number_features`` counts personal features. ``add_feature_json`` did not save their number of values, so it raised a ``KeyError``
 
 - Documentation
     - Added pages on scikit-learn pipelines, the feature catalogue and moving from tsfresh

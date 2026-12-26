@@ -231,6 +231,25 @@ class TestCalcFeatures(unittest.TestCase):
             stored_fs,
         )
 
+    def test_number_of_personal_features(self):
+        code = """
+from tsfel import set_domain
+
+@set_domain("domain", "new_domain")
+def one(signal):
+    return signal.max()
+
+@set_domain("domain", "new_domain")
+def three(signal, fs):
+    return tuple(signal[:3])
+"""
+        with tempfile.TemporaryDirectory() as folder:
+            features_path, json_path = os.path.join(folder, "number_of_features.py"), os.path.join(folder, "mine.json")
+            Path(features_path).write_text(code)
+            Path(json_path).write_text("{}")
+            add_feature_json(features_path, json_path)
+            self.assertEqual(get_number_features(load_json(json_path)), 4)
+
     def test_features_are_evaluated_once_per_axis(self):
         # Univariate input used to evaluate every feature twice.
         calls = []
