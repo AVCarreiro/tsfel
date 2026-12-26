@@ -1,0 +1,1361 @@
+dataset,features,split,accuracy,macro_f1
+AconityMINIPrinterLarge,move pairs,0,0.9391891891891891,0.9315299106856004
+AconityMINIPrinterLarge,move pairs,1,0.9341216216216216,0.9258240699094005
+AconityMINIPrinterLarge,move pairs,2,0.9366554054054054,0.9289016993935026
+AconityMINIPrinterLarge,move pairs,3,0.9358108108108109,0.9272574412701493
+AconityMINIPrinterLarge,move pairs,4,0.933277027027027,0.9243362964293197
+AconityMINIPrinterLarge,move pairs,5,0.9358108108108109,0.9276337164603057
+AconityMINIPrinterLarge,move pairs,6,0.9375,0.9295380923429293
+AconityMINIPrinterLarge,move pairs,7,0.9459459459459459,0.9385810484406966
+AconityMINIPrinterLarge,move pairs,8,0.9273648648648649,0.9182162822078006
+AconityMINIPrinterLarge,move pairs,9,0.9383445945945946,0.9300829068270928
+AconityMINIPrinterLarge,"hctsa, same gaps",0,0.9324324324324325,0.9238249646950586
+AconityMINIPrinterLarge,"hctsa, same gaps",1,0.9341216216216216,0.9258240699094005
+AconityMINIPrinterLarge,"hctsa, same gaps",2,0.9358108108108109,0.9279085268932985
+AconityMINIPrinterLarge,"hctsa, same gaps",3,0.9315878378378378,0.9223182066703117
+AconityMINIPrinterLarge,"hctsa, same gaps",4,0.9341216216216216,0.9254408060453401
+AconityMINIPrinterLarge,"hctsa, same gaps",5,0.9298986486486487,0.9213178806621429
+AconityMINIPrinterLarge,"hctsa, same gaps",6,0.9324324324324325,0.9240185461487863
+AconityMINIPrinterLarge,"hctsa, same gaps",7,0.9459459459459459,0.9384990974846443
+AconityMINIPrinterLarge,"hctsa, same gaps",8,0.9265202702702703,0.9173178384548144
+AconityMINIPrinterLarge,"hctsa, same gaps",9,0.9391891891891891,0.931176128657237
+AconityMINIPrinterLarge,"hctsa, as shipped",0,0.9366554054054054,0.9285401016372203
+AconityMINIPrinterLarge,"hctsa, as shipped",1,0.9349662162162162,0.9266345043475461
+AconityMINIPrinterLarge,"hctsa, as shipped",2,0.9358108108108109,0.927817618841347
+AconityMINIPrinterLarge,"hctsa, as shipped",3,0.9341216216216216,0.9255377133034254
+AconityMINIPrinterLarge,"hctsa, as shipped",4,0.9341216216216216,0.9257293405776821
+AconityMINIPrinterLarge,"hctsa, as shipped",5,0.9349662162162162,0.9270057447106628
+AconityMINIPrinterLarge,"hctsa, as shipped",6,0.9324324324324325,0.9239221229840004
+AconityMINIPrinterLarge,"hctsa, as shipped",7,0.9467905405405406,0.9395004602837944
+AconityMINIPrinterLarge,"hctsa, as shipped",8,0.9282094594594594,0.9192185778006808
+AconityMINIPrinterLarge,"hctsa, as shipped",9,0.9383445945945946,0.9301746361175314
+AconityMINIPrinterLarge,"eight, hctsa swapped in",0,0.9400337837837838,0.9324378519699064
+AconityMINIPrinterLarge,"eight, hctsa swapped in",1,0.941722972972973,0.9342568935062427
+AconityMINIPrinterLarge,"eight, hctsa swapped in",2,0.9358108108108109,0.9280882785428415
+AconityMINIPrinterLarge,"eight, hctsa swapped in",3,0.9375,0.9292643544532713
+AconityMINIPrinterLarge,"eight, hctsa swapped in",4,0.9358108108108109,0.9273525802493057
+AconityMINIPrinterLarge,"eight, hctsa swapped in",5,0.9366554054054054,0.9289016993935026
+AconityMINIPrinterLarge,"eight, hctsa swapped in",6,0.9358108108108109,0.927817618841347
+AconityMINIPrinterLarge,"eight, hctsa swapped in",7,0.9476351351351351,0.9405003906769247
+AconityMINIPrinterLarge,"eight, hctsa swapped in",8,0.9298986486486487,0.9212189766451526
+AconityMINIPrinterLarge,"eight, hctsa swapped in",9,0.9400337837837838,0.9323512962165685
+AconityMINIPrinterSmall,move pairs,0,0.9794520547945206,0.9741745283018868
+AconityMINIPrinterSmall,move pairs,1,0.976027397260274,0.9699866378867303
+AconityMINIPrinterSmall,move pairs,2,0.9726027397260274,0.9658299689895267
+AconityMINIPrinterSmall,move pairs,3,0.9726027397260274,0.965566037735849
+AconityMINIPrinterSmall,move pairs,4,0.9691780821917808,0.9607989379316517
+AconityMINIPrinterSmall,move pairs,5,0.9726027397260274,0.9652938729422951
+AconityMINIPrinterSmall,move pairs,6,0.9554794520547946,0.9429130009775171
+AconityMINIPrinterSmall,move pairs,7,0.9691780821917808,0.9611098779134295
+AconityMINIPrinterSmall,move pairs,8,0.9691780821917808,0.9611098779134295
+AconityMINIPrinterSmall,move pairs,9,0.9691780821917808,0.9607989379316517
+AconityMINIPrinterSmall,"hctsa, same gaps",0,0.9794520547945206,0.9743724767421449
+AconityMINIPrinterSmall,"hctsa, same gaps",1,0.9726027397260274,0.965566037735849
+AconityMINIPrinterSmall,"hctsa, same gaps",2,0.976027397260274,0.9702140681695641
+AconityMINIPrinterSmall,"hctsa, same gaps",3,0.9726027397260274,0.965566037735849
+AconityMINIPrinterSmall,"hctsa, same gaps",4,0.9691780821917808,0.9607989379316517
+AconityMINIPrinterSmall,"hctsa, same gaps",5,0.9726027397260274,0.9652938729422951
+AconityMINIPrinterSmall,"hctsa, same gaps",6,0.958904109589041,0.9475197699496765
+AconityMINIPrinterSmall,"hctsa, same gaps",7,0.9691780821917808,0.9611098779134295
+AconityMINIPrinterSmall,"hctsa, same gaps",8,0.9794520547945206,0.9743724767421449
+AconityMINIPrinterSmall,"hctsa, same gaps",9,0.9691780821917808,0.9607989379316517
+AconityMINIPrinterSmall,"hctsa, as shipped",0,0.9828767123287672,0.9785618842048074
+AconityMINIPrinterSmall,"hctsa, as shipped",1,0.9726027397260274,0.965566037735849
+AconityMINIPrinterSmall,"hctsa, as shipped",2,0.9794520547945206,0.9743724767421449
+AconityMINIPrinterSmall,"hctsa, as shipped",3,0.9726027397260274,0.965566037735849
+AconityMINIPrinterSmall,"hctsa, as shipped",4,0.9657534246575342,0.9566173411778689
+AconityMINIPrinterSmall,"hctsa, as shipped",5,0.9726027397260274,0.9652938729422951
+AconityMINIPrinterSmall,"hctsa, as shipped",6,0.958904109589041,0.9475197699496765
+AconityMINIPrinterSmall,"hctsa, as shipped",7,0.9726027397260274,0.9652938729422951
+AconityMINIPrinterSmall,"hctsa, as shipped",8,0.9794520547945206,0.9743724767421449
+AconityMINIPrinterSmall,"hctsa, as shipped",9,0.9691780821917808,0.9607989379316517
+AconityMINIPrinterSmall,"eight, hctsa swapped in",0,0.9794520547945206,0.9741745283018868
+AconityMINIPrinterSmall,"eight, hctsa swapped in",1,0.9794520547945206,0.9743724767421449
+AconityMINIPrinterSmall,"eight, hctsa swapped in",2,0.976027397260274,0.9699866378867303
+AconityMINIPrinterSmall,"eight, hctsa swapped in",3,0.9726027397260274,0.965566037735849
+AconityMINIPrinterSmall,"eight, hctsa swapped in",4,0.9691780821917808,0.9607989379316517
+AconityMINIPrinterSmall,"eight, hctsa swapped in",5,0.9726027397260274,0.9652938729422951
+AconityMINIPrinterSmall,"eight, hctsa swapped in",6,0.958904109589041,0.9475197699496765
+AconityMINIPrinterSmall,"eight, hctsa swapped in",7,0.9657534246575342,0.9566173411778689
+AconityMINIPrinterSmall,"eight, hctsa swapped in",8,0.9726027397260274,0.965566037735849
+AconityMINIPrinterSmall,"eight, hctsa swapped in",9,0.9691780821917808,0.9607989379316517
+AllGestureWiimoteX,move pairs,0,0.7171428571428572,0.7165977324103044
+AllGestureWiimoteX,move pairs,1,0.7414285714285714,0.7381590349356906
+AllGestureWiimoteX,move pairs,2,0.7,0.6994526054429933
+AllGestureWiimoteX,move pairs,3,0.7371428571428571,0.7345645193465262
+AllGestureWiimoteX,move pairs,4,0.74,0.7378136742027543
+AllGestureWiimoteX,move pairs,5,0.7542857142857143,0.7541260042421042
+AllGestureWiimoteX,move pairs,6,0.7014285714285714,0.7026877388909096
+AllGestureWiimoteX,move pairs,7,0.7385714285714285,0.7350984469213986
+AllGestureWiimoteX,move pairs,8,0.74,0.7381437225198278
+AllGestureWiimoteX,move pairs,9,0.7428571428571429,0.7376218969622312
+AllGestureWiimoteX,"hctsa, same gaps",0,0.6942857142857143,0.695297849555249
+AllGestureWiimoteX,"hctsa, same gaps",1,0.7128571428571429,0.7103616246613259
+AllGestureWiimoteX,"hctsa, same gaps",2,0.6914285714285714,0.6911916900745423
+AllGestureWiimoteX,"hctsa, same gaps",3,0.72,0.7172511357902454
+AllGestureWiimoteX,"hctsa, same gaps",4,0.7314285714285714,0.7285462755552441
+AllGestureWiimoteX,"hctsa, same gaps",5,0.7414285714285714,0.7396069801427545
+AllGestureWiimoteX,"hctsa, same gaps",6,0.6642857142857143,0.6674046594187246
+AllGestureWiimoteX,"hctsa, same gaps",7,0.7285714285714285,0.7267460641366739
+AllGestureWiimoteX,"hctsa, same gaps",8,0.7214285714285714,0.7196013373333374
+AllGestureWiimoteX,"hctsa, same gaps",9,0.7357142857142858,0.7310328904646601
+AllGestureWiimoteX,"hctsa, as shipped",0,0.7,0.7000783736514674
+AllGestureWiimoteX,"hctsa, as shipped",1,0.7,0.6971226095344006
+AllGestureWiimoteX,"hctsa, as shipped",2,0.6857142857142857,0.6846040491147914
+AllGestureWiimoteX,"hctsa, as shipped",3,0.71,0.7061414206998926
+AllGestureWiimoteX,"hctsa, as shipped",4,0.73,0.7272418319094199
+AllGestureWiimoteX,"hctsa, as shipped",5,0.74,0.7390762920855811
+AllGestureWiimoteX,"hctsa, as shipped",6,0.6685714285714286,0.6715343740422572
+AllGestureWiimoteX,"hctsa, as shipped",7,0.7142857142857143,0.7109594991284112
+AllGestureWiimoteX,"hctsa, as shipped",8,0.7271428571428571,0.7255007537590717
+AllGestureWiimoteX,"hctsa, as shipped",9,0.7228571428571429,0.7171716951504317
+AllGestureWiimoteX,"eight, hctsa swapped in",0,0.7114285714285714,0.7122472893404848
+AllGestureWiimoteX,"eight, hctsa swapped in",1,0.7328571428571429,0.7309834442474747
+AllGestureWiimoteX,"eight, hctsa swapped in",2,0.7,0.7005190854645532
+AllGestureWiimoteX,"eight, hctsa swapped in",3,0.7285714285714285,0.7254069997691776
+AllGestureWiimoteX,"eight, hctsa swapped in",4,0.74,0.7372719282779061
+AllGestureWiimoteX,"eight, hctsa swapped in",5,0.7514285714285714,0.7506336696812472
+AllGestureWiimoteX,"eight, hctsa swapped in",6,0.6957142857142857,0.6983478795558542
+AllGestureWiimoteX,"eight, hctsa swapped in",7,0.7285714285714285,0.7255870732180232
+AllGestureWiimoteX,"eight, hctsa swapped in",8,0.7485714285714286,0.7459611262208312
+AllGestureWiimoteX,"eight, hctsa swapped in",9,0.7457142857142857,0.7398284327741512
+AllGestureWiimoteY,move pairs,0,0.7242857142857143,0.7238298318066013
+AllGestureWiimoteY,move pairs,1,0.7385714285714285,0.7405115331875616
+AllGestureWiimoteY,move pairs,2,0.7557142857142857,0.7488314259536133
+AllGestureWiimoteY,move pairs,3,0.7442857142857143,0.7453824523261735
+AllGestureWiimoteY,move pairs,4,0.7685714285714286,0.7665626716499698
+AllGestureWiimoteY,move pairs,5,0.7628571428571429,0.7606711742607413
+AllGestureWiimoteY,move pairs,6,0.7614285714285715,0.7590279312211348
+AllGestureWiimoteY,move pairs,7,0.7828571428571428,0.781168832148877
+AllGestureWiimoteY,move pairs,8,0.7585714285714286,0.7600374074649737
+AllGestureWiimoteY,move pairs,9,0.7242857142857143,0.7227989140961072
+AllGestureWiimoteY,"hctsa, same gaps",0,0.7214285714285714,0.7195860006635657
+AllGestureWiimoteY,"hctsa, same gaps",1,0.73,0.7312627439576714
+AllGestureWiimoteY,"hctsa, same gaps",2,0.7514285714285714,0.744016318414453
+AllGestureWiimoteY,"hctsa, same gaps",3,0.7328571428571429,0.7339725665142799
+AllGestureWiimoteY,"hctsa, same gaps",4,0.7457142857142857,0.7446874012994888
+AllGestureWiimoteY,"hctsa, same gaps",5,0.7557142857142857,0.7542543230508134
+AllGestureWiimoteY,"hctsa, same gaps",6,0.7428571428571429,0.7394283356992195
+AllGestureWiimoteY,"hctsa, same gaps",7,0.7571428571428571,0.7545169223141521
+AllGestureWiimoteY,"hctsa, same gaps",8,0.7471428571428571,0.7480582025467755
+AllGestureWiimoteY,"hctsa, same gaps",9,0.7085714285714285,0.706927684326876
+AllGestureWiimoteY,"hctsa, as shipped",0,0.7185714285714285,0.7186393098266796
+AllGestureWiimoteY,"hctsa, as shipped",1,0.72,0.7223081320441064
+AllGestureWiimoteY,"hctsa, as shipped",2,0.7428571428571429,0.7339967765822503
+AllGestureWiimoteY,"hctsa, as shipped",3,0.7285714285714285,0.7296740914484682
+AllGestureWiimoteY,"hctsa, as shipped",4,0.7357142857142858,0.7343109326252738
+AllGestureWiimoteY,"hctsa, as shipped",5,0.7442857142857143,0.7423533613116394
+AllGestureWiimoteY,"hctsa, as shipped",6,0.7314285714285714,0.7286994621424737
+AllGestureWiimoteY,"hctsa, as shipped",7,0.7414285714285714,0.7403738712213909
+AllGestureWiimoteY,"hctsa, as shipped",8,0.7414285714285714,0.7432843269539486
+AllGestureWiimoteY,"hctsa, as shipped",9,0.69,0.6885799793466332
+AllGestureWiimoteY,"eight, hctsa swapped in",0,0.7457142857142857,0.7430261465733301
+AllGestureWiimoteY,"eight, hctsa swapped in",1,0.7414285714285714,0.7417079463757319
+AllGestureWiimoteY,"eight, hctsa swapped in",2,0.7857142857142857,0.7785692166783179
+AllGestureWiimoteY,"eight, hctsa swapped in",3,0.7614285714285715,0.7651105393527253
+AllGestureWiimoteY,"eight, hctsa swapped in",4,0.7771428571428571,0.7767294166032158
+AllGestureWiimoteY,"eight, hctsa swapped in",5,0.7714285714285715,0.7702409785848053
+AllGestureWiimoteY,"eight, hctsa swapped in",6,0.7757142857142857,0.7740199167990436
+AllGestureWiimoteY,"eight, hctsa swapped in",7,0.7814285714285715,0.7793144401490004
+AllGestureWiimoteY,"eight, hctsa swapped in",8,0.7728571428571429,0.7738503852092087
+AllGestureWiimoteY,"eight, hctsa swapped in",9,0.7385714285714285,0.738531566360081
+AllGestureWiimoteZ,move pairs,0,0.7457142857142857,0.7454311422839555
+AllGestureWiimoteZ,move pairs,1,0.7257142857142858,0.7233423848335543
+AllGestureWiimoteZ,move pairs,2,0.6985714285714286,0.6948565997711971
+AllGestureWiimoteZ,move pairs,3,0.67,0.6693985034537425
+AllGestureWiimoteZ,move pairs,4,0.7142857142857143,0.7115015124439521
+AllGestureWiimoteZ,move pairs,5,0.7085714285714285,0.7076961998810488
+AllGestureWiimoteZ,move pairs,6,0.7128571428571429,0.7120800074365887
+AllGestureWiimoteZ,move pairs,7,0.7085714285714285,0.7018325021385576
+AllGestureWiimoteZ,move pairs,8,0.7114285714285714,0.7056635334457521
+AllGestureWiimoteZ,move pairs,9,0.7428571428571429,0.7408171704284778
+AllGestureWiimoteZ,"hctsa, same gaps",0,0.7128571428571429,0.7127430241920665
+AllGestureWiimoteZ,"hctsa, same gaps",1,0.7085714285714285,0.7040857475824298
+AllGestureWiimoteZ,"hctsa, same gaps",2,0.6757142857142857,0.6713778808314623
+AllGestureWiimoteZ,"hctsa, same gaps",3,0.6671428571428571,0.6688248139176813
+AllGestureWiimoteZ,"hctsa, same gaps",4,0.6942857142857143,0.6907727334394097
+AllGestureWiimoteZ,"hctsa, same gaps",5,0.7042857142857143,0.7017925033441601
+AllGestureWiimoteZ,"hctsa, same gaps",6,0.6857142857142857,0.6854015854392983
+AllGestureWiimoteZ,"hctsa, same gaps",7,0.7028571428571428,0.6952226844447646
+AllGestureWiimoteZ,"hctsa, same gaps",8,0.6814285714285714,0.672293263844255
+AllGestureWiimoteZ,"hctsa, same gaps",9,0.6985714285714286,0.6965832641895255
+AllGestureWiimoteZ,"hctsa, as shipped",0,0.7171428571428572,0.7172846947621064
+AllGestureWiimoteZ,"hctsa, as shipped",1,0.6971428571428572,0.6931336444230255
+AllGestureWiimoteZ,"hctsa, as shipped",2,0.6771428571428572,0.6745647056198739
+AllGestureWiimoteZ,"hctsa, as shipped",3,0.6514285714285715,0.6527924528843718
+AllGestureWiimoteZ,"hctsa, as shipped",4,0.6942857142857143,0.6905911982077965
+AllGestureWiimoteZ,"hctsa, as shipped",5,0.7028571428571428,0.7016270922818191
+AllGestureWiimoteZ,"hctsa, as shipped",6,0.6742857142857143,0.6722641160105078
+AllGestureWiimoteZ,"hctsa, as shipped",7,0.7,0.6912428156698285
+AllGestureWiimoteZ,"hctsa, as shipped",8,0.6785714285714286,0.6708093108616887
+AllGestureWiimoteZ,"hctsa, as shipped",9,0.7114285714285714,0.7105579518030817
+AllGestureWiimoteZ,"eight, hctsa swapped in",0,0.7557142857142857,0.7542340872536464
+AllGestureWiimoteZ,"eight, hctsa swapped in",1,0.7285714285714285,0.724128910467973
+AllGestureWiimoteZ,"eight, hctsa swapped in",2,0.7071428571428572,0.7040632742442845
+AllGestureWiimoteZ,"eight, hctsa swapped in",3,0.6842857142857143,0.6839328045150188
+AllGestureWiimoteZ,"eight, hctsa swapped in",4,0.7228571428571429,0.7191810133690537
+AllGestureWiimoteZ,"eight, hctsa swapped in",5,0.7157142857142857,0.7128323333774695
+AllGestureWiimoteZ,"eight, hctsa swapped in",6,0.71,0.7083699016097457
+AllGestureWiimoteZ,"eight, hctsa swapped in",7,0.7214285714285714,0.7148092246291868
+AllGestureWiimoteZ,"eight, hctsa swapped in",8,0.7042857142857143,0.7006323747533028
+AllGestureWiimoteZ,"eight, hctsa swapped in",9,0.7457142857142857,0.7436674449448911
+AsphaltObstaclesUni,move pairs,0,0.8644501278772379,0.8660986001638714
+AsphaltObstaclesUni,move pairs,1,0.8772378516624041,0.8763938186466126
+AsphaltObstaclesUni,move pairs,2,0.8465473145780051,0.8458523158860858
+AsphaltObstaclesUni,move pairs,3,0.8567774936061381,0.8520836840678546
+AsphaltObstaclesUni,move pairs,4,0.8746803069053708,0.8745523460960687
+AsphaltObstaclesUni,move pairs,5,0.8593350383631714,0.8573927361669584
+AsphaltObstaclesUni,move pairs,6,0.8900255754475703,0.8894993371108932
+AsphaltObstaclesUni,move pairs,7,0.8823529411764706,0.8835566034009131
+AsphaltObstaclesUni,move pairs,8,0.8823529411764706,0.8817585493235547
+AsphaltObstaclesUni,move pairs,9,0.8772378516624041,0.8775978650978652
+AsphaltObstaclesUni,"hctsa, same gaps",0,0.8516624040920716,0.8516572285143238
+AsphaltObstaclesUni,"hctsa, same gaps",1,0.8542199488491049,0.8520075931283531
+AsphaltObstaclesUni,"hctsa, same gaps",2,0.8465473145780051,0.8452588518239035
+AsphaltObstaclesUni,"hctsa, same gaps",3,0.8337595907928389,0.8301435285964707
+AsphaltObstaclesUni,"hctsa, same gaps",4,0.8567774936061381,0.8555841480626849
+AsphaltObstaclesUni,"hctsa, same gaps",5,0.8491048593350383,0.8467949919838196
+AsphaltObstaclesUni,"hctsa, same gaps",6,0.8670076726342711,0.8656638342216284
+AsphaltObstaclesUni,"hctsa, same gaps",7,0.8465473145780051,0.8462234331638927
+AsphaltObstaclesUni,"hctsa, same gaps",8,0.8644501278772379,0.863618499297165
+AsphaltObstaclesUni,"hctsa, same gaps",9,0.8772378516624041,0.8781759501382039
+AsphaltObstaclesUni,"hctsa, as shipped",0,0.8414322250639387,0.8436889657235107
+AsphaltObstaclesUni,"hctsa, as shipped",1,0.8670076726342711,0.8651737341347147
+AsphaltObstaclesUni,"hctsa, as shipped",2,0.8439897698209718,0.8424590394397158
+AsphaltObstaclesUni,"hctsa, as shipped",3,0.8363171355498721,0.8327891023033401
+AsphaltObstaclesUni,"hctsa, as shipped",4,0.8695652173913043,0.8685853646815719
+AsphaltObstaclesUni,"hctsa, as shipped",5,0.8593350383631714,0.8571234579555457
+AsphaltObstaclesUni,"hctsa, as shipped",6,0.8670076726342711,0.8645331087305911
+AsphaltObstaclesUni,"hctsa, as shipped",7,0.8516624040920716,0.8523850425684855
+AsphaltObstaclesUni,"hctsa, as shipped",8,0.8670076726342711,0.8666268986133348
+AsphaltObstaclesUni,"hctsa, as shipped",9,0.8849104859335039,0.8852666474682771
+AsphaltObstaclesUni,"eight, hctsa swapped in",0,0.887468030690537,0.8874036685140057
+AsphaltObstaclesUni,"eight, hctsa swapped in",1,0.8823529411764706,0.8818499066461445
+AsphaltObstaclesUni,"eight, hctsa swapped in",2,0.8567774936061381,0.8553413240265761
+AsphaltObstaclesUni,"eight, hctsa swapped in",3,0.8618925831202046,0.8583949177996418
+AsphaltObstaclesUni,"eight, hctsa swapped in",4,0.8746803069053708,0.8752139037433155
+AsphaltObstaclesUni,"eight, hctsa swapped in",5,0.8618925831202046,0.8599719388974615
+AsphaltObstaclesUni,"eight, hctsa swapped in",6,0.8797953964194374,0.8794786244287777
+AsphaltObstaclesUni,"eight, hctsa swapped in",7,0.8772378516624041,0.8786829444205009
+AsphaltObstaclesUni,"eight, hctsa swapped in",8,0.8772378516624041,0.8761730060867026
+AsphaltObstaclesUni,"eight, hctsa swapped in",9,0.9028132992327366,0.9034177393405177
+AsphaltPavementTypeUni,move pairs,0,0.9166666666666666,0.9079727219747876
+AsphaltPavementTypeUni,move pairs,1,0.9176136363636364,0.9077984389063247
+AsphaltPavementTypeUni,move pairs,2,0.9147727272727273,0.9040776629016634
+AsphaltPavementTypeUni,move pairs,3,0.9195075757575758,0.9100172740658468
+AsphaltPavementTypeUni,move pairs,4,0.9185606060606061,0.9113395401167352
+AsphaltPavementTypeUni,move pairs,5,0.9214015151515151,0.9122674611935789
+AsphaltPavementTypeUni,move pairs,6,0.9204545454545454,0.9103283130133986
+AsphaltPavementTypeUni,move pairs,7,0.9043560606060606,0.8937786252802938
+AsphaltPavementTypeUni,move pairs,8,0.9100378787878788,0.9001480214111992
+AsphaltPavementTypeUni,move pairs,9,0.8977272727272727,0.8862262994232801
+AsphaltPavementTypeUni,"hctsa, same gaps",0,0.9176136363636364,0.9084664081457702
+AsphaltPavementTypeUni,"hctsa, same gaps",1,0.9128787878787878,0.90261560101613
+AsphaltPavementTypeUni,"hctsa, same gaps",2,0.9005681818181818,0.888142250080866
+AsphaltPavementTypeUni,"hctsa, same gaps",3,0.9081439393939394,0.8974380453597887
+AsphaltPavementTypeUni,"hctsa, same gaps",4,0.9100378787878788,0.9011327550905373
+AsphaltPavementTypeUni,"hctsa, same gaps",5,0.9147727272727273,0.9042484717807513
+AsphaltPavementTypeUni,"hctsa, same gaps",6,0.9147727272727273,0.9031289113256326
+AsphaltPavementTypeUni,"hctsa, same gaps",7,0.9034090909090909,0.8933311422976828
+AsphaltPavementTypeUni,"hctsa, same gaps",8,0.9119318181818182,0.9023962602177512
+AsphaltPavementTypeUni,"hctsa, same gaps",9,0.8901515151515151,0.8770053056658765
+AsphaltPavementTypeUni,"hctsa, as shipped",0,0.9214015151515151,0.9133858916172749
+AsphaltPavementTypeUni,"hctsa, as shipped",1,0.9195075757575758,0.9104312083970824
+AsphaltPavementTypeUni,"hctsa, as shipped",2,0.9119318181818182,0.90150862750751
+AsphaltPavementTypeUni,"hctsa, as shipped",3,0.9195075757575758,0.9101292313479591
+AsphaltPavementTypeUni,"hctsa, as shipped",4,0.9147727272727273,0.9073208232556546
+AsphaltPavementTypeUni,"hctsa, as shipped",5,0.9242424242424242,0.9156224656053782
+AsphaltPavementTypeUni,"hctsa, as shipped",6,0.9204545454545454,0.9103283130133986
+AsphaltPavementTypeUni,"hctsa, as shipped",7,0.9005681818181818,0.8903170266954888
+AsphaltPavementTypeUni,"hctsa, as shipped",8,0.9119318181818182,0.9022842795984127
+AsphaltPavementTypeUni,"hctsa, as shipped",9,0.8910984848484849,0.8789778991840352
+AsphaltPavementTypeUni,"eight, hctsa swapped in",0,0.9242424242424242,0.9161423266030235
+AsphaltPavementTypeUni,"eight, hctsa swapped in",1,0.915719696969697,0.9050105247696593
+AsphaltPavementTypeUni,"eight, hctsa swapped in",2,0.9071969696969697,0.8953767001579619
+AsphaltPavementTypeUni,"eight, hctsa swapped in",3,0.9119318181818182,0.9007622826994734
+AsphaltPavementTypeUni,"eight, hctsa swapped in",4,0.9204545454545454,0.9124895613717526
+AsphaltPavementTypeUni,"eight, hctsa swapped in",5,0.9128787878787878,0.9027503912344813
+AsphaltPavementTypeUni,"eight, hctsa swapped in",6,0.9185606060606061,0.9085218517839097
+AsphaltPavementTypeUni,"eight, hctsa swapped in",7,0.9100378787878788,0.9004612734999804
+AsphaltPavementTypeUni,"eight, hctsa swapped in",8,0.9024621212121212,0.892437484889277
+AsphaltPavementTypeUni,"eight, hctsa swapped in",9,0.8910984848484849,0.8782249881492453
+AsphaltRegularityUni,move pairs,0,0.9880159786950732,0.9880158937015622
+AsphaltRegularityUni,move pairs,1,0.9880159786950732,0.9880129181689683
+AsphaltRegularityUni,move pairs,2,0.9906790945406125,0.9906758542403846
+AsphaltRegularityUni,move pairs,3,0.9853528628495339,0.9853512005773695
+AsphaltRegularityUni,move pairs,4,0.9920106524633822,0.9920095048943112
+AsphaltRegularityUni,move pairs,5,0.9880159786950732,0.9880129181689683
+AsphaltRegularityUni,move pairs,6,0.9906790945406125,0.990677441607658
+AsphaltRegularityUni,move pairs,7,0.9880159786950732,0.9880129181689683
+AsphaltRegularityUni,move pairs,8,0.9880159786950732,0.9880118125947801
+AsphaltRegularityUni,move pairs,9,0.9880159786950732,0.9880129181689683
+AsphaltRegularityUni,"hctsa, same gaps",0,0.9893475366178429,0.9893470644140885
+AsphaltRegularityUni,"hctsa, same gaps",1,0.9880159786950732,0.9880129181689683
+AsphaltRegularityUni,"hctsa, same gaps",2,0.9893475366178429,0.9893443437052172
+AsphaltRegularityUni,"hctsa, same gaps",3,0.9880159786950732,0.9880138534955604
+AsphaltRegularityUni,"hctsa, same gaps",4,0.9866844207723036,0.9866838305176107
+AsphaltRegularityUni,"hctsa, same gaps",5,0.9840213049267643,0.9840178761438605
+AsphaltRegularityUni,"hctsa, same gaps",6,0.9906790945406125,0.990677441607658
+AsphaltRegularityUni,"hctsa, same gaps",7,0.9866844207723036,0.986681563453217
+AsphaltRegularityUni,"hctsa, same gaps",8,0.9880159786950732,0.9880118125947801
+AsphaltRegularityUni,"hctsa, same gaps",9,0.9880159786950732,0.9880138534955604
+AsphaltRegularityUni,"hctsa, as shipped",0,0.9853528628495339,0.9853527589685761
+AsphaltRegularityUni,"hctsa, as shipped",1,0.9893475366178429,0.9893443437052172
+AsphaltRegularityUni,"hctsa, as shipped",2,0.9920106524633822,0.9920082577789129
+AsphaltRegularityUni,"hctsa, as shipped",3,0.9906790945406125,0.990677441607658
+AsphaltRegularityUni,"hctsa, as shipped",4,0.9880159786950732,0.9880152137100706
+AsphaltRegularityUni,"hctsa, as shipped",5,0.9866844207723036,0.9866804296315215
+AsphaltRegularityUni,"hctsa, as shipped",6,0.9920106524633822,0.9920095048943112
+AsphaltRegularityUni,"hctsa, as shipped",7,0.9866844207723036,0.986681563453217
+AsphaltRegularityUni,"hctsa, as shipped",8,0.9880159786950732,0.9880118125947801
+AsphaltRegularityUni,"hctsa, as shipped",9,0.9893475366178429,0.9893460065257483
+AsphaltRegularityUni,"eight, hctsa swapped in",0,0.9880159786950732,0.9880152137100706
+AsphaltRegularityUni,"eight, hctsa swapped in",1,0.9866844207723036,0.986681563453217
+AsphaltRegularityUni,"eight, hctsa swapped in",2,0.9906790945406125,0.9906758542403846
+AsphaltRegularityUni,"eight, hctsa swapped in",3,0.9853528628495339,0.9853512005773695
+AsphaltRegularityUni,"eight, hctsa swapped in",4,0.9866844207723036,0.9866838305176107
+AsphaltRegularityUni,"eight, hctsa swapped in",5,0.9840213049267643,0.9840178761438605
+AsphaltRegularityUni,"eight, hctsa swapped in",6,0.9906790945406125,0.990677441607658
+AsphaltRegularityUni,"eight, hctsa swapped in",7,0.9880159786950732,0.9880129181689683
+AsphaltRegularityUni,"eight, hctsa swapped in",8,0.9853528628495339,0.9853477709491757
+AsphaltRegularityUni,"eight, hctsa swapped in",9,0.9880159786950732,0.9880138534955604
+Colposcopy,move pairs,0,0.44554455445544555,0.23092956278650548
+Colposcopy,move pairs,1,0.37623762376237624,0.21784878662713594
+Colposcopy,move pairs,2,0.36633663366336633,0.17932118499573743
+Colposcopy,move pairs,3,0.37623762376237624,0.18738082302685544
+Colposcopy,move pairs,4,0.3564356435643564,0.20115706266468095
+Colposcopy,move pairs,5,0.39603960396039606,0.20436014372581535
+Colposcopy,move pairs,6,0.42574257425742573,0.225712803848131
+Colposcopy,move pairs,7,0.42574257425742573,0.22033984533984532
+Colposcopy,move pairs,8,0.40594059405940597,0.1968588062971579
+Colposcopy,move pairs,9,0.42574257425742573,0.1933139534883721
+Colposcopy,"hctsa, same gaps",0,0.43564356435643564,0.22654427232740484
+Colposcopy,"hctsa, same gaps",1,0.36633663366336633,0.21122879036672138
+Colposcopy,"hctsa, same gaps",2,0.37623762376237624,0.18667361935244123
+Colposcopy,"hctsa, same gaps",3,0.36633663366336633,0.1988958616376615
+Colposcopy,"hctsa, same gaps",4,0.37623762376237624,0.19958797272771864
+Colposcopy,"hctsa, same gaps",5,0.42574257425742573,0.2155019902697921
+Colposcopy,"hctsa, same gaps",6,0.39603960396039606,0.19047619047619047
+Colposcopy,"hctsa, same gaps",7,0.45544554455445546,0.23699454072240211
+Colposcopy,"hctsa, same gaps",8,0.39603960396039606,0.1934200812107789
+Colposcopy,"hctsa, same gaps",9,0.43564356435643564,0.19828431372549019
+Colposcopy,"hctsa, as shipped",0,0.45544554455445546,0.24242381566006868
+Colposcopy,"hctsa, as shipped",1,0.42574257425742573,0.2556182121971596
+Colposcopy,"hctsa, as shipped",2,0.37623762376237624,0.21347533304055044
+Colposcopy,"hctsa, as shipped",3,0.37623762376237624,0.20021179203388673
+Colposcopy,"hctsa, as shipped",4,0.39603960396039606,0.21566542619174198
+Colposcopy,"hctsa, as shipped",5,0.43564356435643564,0.21865961199294534
+Colposcopy,"hctsa, as shipped",6,0.42574257425742573,0.23892111074906772
+Colposcopy,"hctsa, as shipped",7,0.44554455445544555,0.22309006786929117
+Colposcopy,"hctsa, as shipped",8,0.40594059405940597,0.20425685425685425
+Colposcopy,"hctsa, as shipped",9,0.43564356435643564,0.19718992248062017
+Colposcopy,"eight, hctsa swapped in",0,0.44554455445544555,0.22978013749914913
+Colposcopy,"eight, hctsa swapped in",1,0.38613861386138615,0.2161135419463882
+Colposcopy,"eight, hctsa swapped in",2,0.3564356435643564,0.17124230743220395
+Colposcopy,"eight, hctsa swapped in",3,0.37623762376237624,0.20021186440677965
+Colposcopy,"eight, hctsa swapped in",4,0.36633663366336633,0.19488036423520294
+Colposcopy,"eight, hctsa swapped in",5,0.4158415841584158,0.21839168714168714
+Colposcopy,"eight, hctsa swapped in",6,0.42574257425742573,0.22493643922215353
+Colposcopy,"eight, hctsa swapped in",7,0.44554455445544555,0.2321104767042815
+Colposcopy,"eight, hctsa swapped in",8,0.39603960396039606,0.21167557932263814
+Colposcopy,"eight, hctsa swapped in",9,0.43564356435643564,0.20993461023581506
+DodgerLoopDay,move pairs,0,0.5974025974025974,0.5648934345443234
+DodgerLoopDay,move pairs,1,0.5844155844155844,0.5560284449863897
+DodgerLoopDay,move pairs,2,0.5714285714285714,0.5369440600131137
+DodgerLoopDay,move pairs,3,0.6493506493506493,0.6269689694059443
+DodgerLoopDay,move pairs,4,0.6103896103896104,0.5742154413092627
+DodgerLoopDay,move pairs,5,0.5454545454545454,0.5359953819033103
+DodgerLoopDay,move pairs,6,0.5714285714285714,0.5519902386469103
+DodgerLoopDay,move pairs,7,0.5584415584415584,0.5510532453071709
+DodgerLoopDay,move pairs,8,0.5714285714285714,0.5461531951757516
+DodgerLoopDay,move pairs,9,0.5324675324675324,0.5057827466650996
+DodgerLoopDay,"hctsa, same gaps",0,0.6233766233766234,0.6019112300168201
+DodgerLoopDay,"hctsa, same gaps",1,0.5714285714285714,0.5222970611169369
+DodgerLoopDay,"hctsa, same gaps",2,0.5714285714285714,0.533204439670605
+DodgerLoopDay,"hctsa, same gaps",3,0.6233766233766234,0.5867871259175608
+DodgerLoopDay,"hctsa, same gaps",4,0.5974025974025974,0.5654352790067075
+DodgerLoopDay,"hctsa, same gaps",5,0.5324675324675324,0.5157224418093983
+DodgerLoopDay,"hctsa, same gaps",6,0.5454545454545454,0.5286266021560139
+DodgerLoopDay,"hctsa, same gaps",7,0.5454545454545454,0.5229049760833869
+DodgerLoopDay,"hctsa, same gaps",8,0.5454545454545454,0.5198046398046399
+DodgerLoopDay,"hctsa, same gaps",9,0.6103896103896104,0.5697331520020595
+DodgerLoopDay,"hctsa, as shipped",0,0.5714285714285714,0.5518756778073548
+DodgerLoopDay,"hctsa, as shipped",1,0.6363636363636364,0.6121852022881772
+DodgerLoopDay,"hctsa, as shipped",2,0.6233766233766234,0.5798595090209997
+DodgerLoopDay,"hctsa, as shipped",3,0.6233766233766234,0.5870753335659206
+DodgerLoopDay,"hctsa, as shipped",4,0.5974025974025974,0.5691856452726017
+DodgerLoopDay,"hctsa, as shipped",5,0.5324675324675324,0.5101244511182399
+DodgerLoopDay,"hctsa, as shipped",6,0.6103896103896104,0.5891970685955646
+DodgerLoopDay,"hctsa, as shipped",7,0.5844155844155844,0.5724897963538043
+DodgerLoopDay,"hctsa, as shipped",8,0.5844155844155844,0.5582094193712754
+DodgerLoopDay,"hctsa, as shipped",9,0.6103896103896104,0.5699332873245916
+DodgerLoopDay,"eight, hctsa swapped in",0,0.6233766233766234,0.6032507864806
+DodgerLoopDay,"eight, hctsa swapped in",1,0.5844155844155844,0.5595020159093386
+DodgerLoopDay,"eight, hctsa swapped in",2,0.5844155844155844,0.5527942851781861
+DodgerLoopDay,"eight, hctsa swapped in",3,0.6233766233766234,0.5878640701131711
+DodgerLoopDay,"eight, hctsa swapped in",4,0.5974025974025974,0.579673173617273
+DodgerLoopDay,"eight, hctsa swapped in",5,0.5844155844155844,0.5643271161659523
+DodgerLoopDay,"eight, hctsa swapped in",6,0.5714285714285714,0.5359347877081867
+DodgerLoopDay,"eight, hctsa swapped in",7,0.5454545454545454,0.5274491215250403
+DodgerLoopDay,"eight, hctsa swapped in",8,0.5454545454545454,0.5139542996685854
+DodgerLoopDay,"eight, hctsa swapped in",9,0.5974025974025974,0.5625487349089833
+DodgerLoopGame,move pairs,0,0.84251968503937,0.8413293353323339
+DodgerLoopGame,move pairs,1,0.9133858267716536,0.9133643410852713
+DodgerLoopGame,move pairs,2,0.8661417322834646,0.866108527131783
+DodgerLoopGame,move pairs,3,0.7716535433070866,0.769596496715671
+DodgerLoopGame,move pairs,4,0.8188976377952756,0.8121905741657558
+DodgerLoopGame,move pairs,5,0.8031496062992126,0.7958593197453867
+DodgerLoopGame,move pairs,6,0.889763779527559,0.8894278606965174
+DodgerLoopGame,move pairs,7,0.8582677165354331,0.8575523429710867
+DodgerLoopGame,move pairs,8,0.7952755905511811,0.7883333333333333
+DodgerLoopGame,move pairs,9,0.8661417322834646,0.8656084656084656
+DodgerLoopGame,"hctsa, same gaps",0,0.8582677165354331,0.8571964017991005
+DodgerLoopGame,"hctsa, same gaps",1,0.8740157480314961,0.87363184079602
+DodgerLoopGame,"hctsa, same gaps",2,0.8818897637795275,0.8816255514820108
+DodgerLoopGame,"hctsa, same gaps",3,0.8031496062992126,0.8007280487039478
+DodgerLoopGame,"hctsa, same gaps",4,0.8188976377952756,0.8121905741657558
+DodgerLoopGame,"hctsa, same gaps",5,0.7874015748031497,0.7795280653250176
+DodgerLoopGame,"hctsa, same gaps",6,0.9212598425196851,0.9212549603174602
+DodgerLoopGame,"hctsa, same gaps",7,0.8740157480314961,0.8733798604187437
+DodgerLoopGame,"hctsa, same gaps",8,0.8031496062992126,0.7981435564880157
+DodgerLoopGame,"hctsa, same gaps",9,0.8818897637795275,0.8816255514820108
+DodgerLoopGame,"hctsa, as shipped",0,0.8503937007874016,0.8479808479808479
+DodgerLoopGame,"hctsa, as shipped",1,0.8740157480314961,0.87363184079602
+DodgerLoopGame,"hctsa, as shipped",2,0.8976377952755905,0.8976377952755905
+DodgerLoopGame,"hctsa, as shipped",3,0.7795275590551181,0.7778610694652673
+DodgerLoopGame,"hctsa, as shipped",4,0.8267716535433071,0.8197884416924665
+DodgerLoopGame,"hctsa, as shipped",5,0.8031496062992126,0.7945382773571474
+DodgerLoopGame,"hctsa, as shipped",6,0.9133858267716536,0.9132998200211009
+DodgerLoopGame,"hctsa, as shipped",7,0.8503937007874016,0.8494603531099881
+DodgerLoopGame,"hctsa, as shipped",8,0.8110236220472441,0.8046153846153846
+DodgerLoopGame,"hctsa, as shipped",9,0.8661417322834646,0.8656084656084656
+DodgerLoopGame,"eight, hctsa swapped in",0,0.8661417322834646,0.8649358773850484
+DodgerLoopGame,"eight, hctsa swapped in",1,0.84251968503937,0.8417248255234298
+DodgerLoopGame,"eight, hctsa swapped in",2,0.8818897637795275,0.8816255514820108
+DodgerLoopGame,"eight, hctsa swapped in",3,0.8110236220472441,0.8095952023988007
+DodgerLoopGame,"eight, hctsa swapped in",4,0.8267716535433071,0.8208974358974359
+DodgerLoopGame,"eight, hctsa swapped in",5,0.7874015748031497,0.7765395894428153
+DodgerLoopGame,"eight, hctsa swapped in",6,0.9133858267716536,0.9132998200211009
+DodgerLoopGame,"eight, hctsa swapped in",7,0.8661417322834646,0.8656084656084656
+DodgerLoopGame,"eight, hctsa swapped in",8,0.8267716535433071,0.8208974358974359
+DodgerLoopGame,"eight, hctsa swapped in",9,0.889763779527559,0.8895926477893691
+DodgerLoopWeekend,move pairs,0,0.9841269841269841,0.9802197802197803
+DodgerLoopWeekend,move pairs,1,0.9761904761904762,0.9719480519480519
+DodgerLoopWeekend,move pairs,2,0.9761904761904762,0.9719480519480519
+DodgerLoopWeekend,move pairs,3,0.9841269841269841,0.9814323607427056
+DodgerLoopWeekend,move pairs,4,0.9841269841269841,0.9814323607427056
+DodgerLoopWeekend,move pairs,5,0.9682539682539683,0.9617370179167932
+DodgerLoopWeekend,move pairs,6,0.9841269841269841,0.9814323607427056
+DodgerLoopWeekend,move pairs,7,0.9761904761904762,0.9719480519480519
+DodgerLoopWeekend,move pairs,8,0.9841269841269841,0.9814323607427056
+DodgerLoopWeekend,move pairs,9,0.9841269841269841,0.9808685089583966
+DodgerLoopWeekend,"hctsa, same gaps",0,0.9841269841269841,0.9802197802197803
+DodgerLoopWeekend,"hctsa, same gaps",1,0.9761904761904762,0.9719480519480519
+DodgerLoopWeekend,"hctsa, same gaps",2,0.9682539682539683,0.9623205741626795
+DodgerLoopWeekend,"hctsa, same gaps",3,0.9841269841269841,0.9814323607427056
+DodgerLoopWeekend,"hctsa, same gaps",4,0.9841269841269841,0.9814323607427056
+DodgerLoopWeekend,"hctsa, same gaps",5,0.9761904761904762,0.9715254237288136
+DodgerLoopWeekend,"hctsa, same gaps",6,0.9841269841269841,0.9814323607427056
+DodgerLoopWeekend,"hctsa, same gaps",7,0.9841269841269841,0.9814323607427056
+DodgerLoopWeekend,"hctsa, same gaps",8,0.9841269841269841,0.9814323607427056
+DodgerLoopWeekend,"hctsa, same gaps",9,0.9841269841269841,0.9808685089583966
+DodgerLoopWeekend,"hctsa, as shipped",0,0.9841269841269841,0.9802197802197803
+DodgerLoopWeekend,"hctsa, as shipped",1,0.9761904761904762,0.9719480519480519
+DodgerLoopWeekend,"hctsa, as shipped",2,0.9761904761904762,0.9715254237288136
+DodgerLoopWeekend,"hctsa, as shipped",3,0.9841269841269841,0.9814323607427056
+DodgerLoopWeekend,"hctsa, as shipped",4,0.9761904761904762,0.9719480519480519
+DodgerLoopWeekend,"hctsa, as shipped",5,0.9444444444444444,0.9313672087775271
+DodgerLoopWeekend,"hctsa, as shipped",6,0.9841269841269841,0.9814323607427056
+DodgerLoopWeekend,"hctsa, as shipped",7,0.9682539682539683,0.9623205741626795
+DodgerLoopWeekend,"hctsa, as shipped",8,0.9841269841269841,0.9814323607427056
+DodgerLoopWeekend,"hctsa, as shipped",9,0.9920634920634921,0.9905084745762712
+DodgerLoopWeekend,"eight, hctsa swapped in",0,0.9841269841269841,0.9802197802197803
+DodgerLoopWeekend,"eight, hctsa swapped in",1,0.9841269841269841,0.9814323607427056
+DodgerLoopWeekend,"eight, hctsa swapped in",2,0.9841269841269841,0.9814323607427056
+DodgerLoopWeekend,"eight, hctsa swapped in",3,0.9841269841269841,0.9814323607427056
+DodgerLoopWeekend,"eight, hctsa swapped in",4,0.9841269841269841,0.9814323607427056
+DodgerLoopWeekend,"eight, hctsa swapped in",5,0.9682539682539683,0.9617370179167932
+DodgerLoopWeekend,"eight, hctsa swapped in",6,0.9841269841269841,0.9814323607427056
+DodgerLoopWeekend,"eight, hctsa swapped in",7,0.9761904761904762,0.9719480519480519
+DodgerLoopWeekend,"eight, hctsa swapped in",8,0.9841269841269841,0.9814323607427056
+DodgerLoopWeekend,"eight, hctsa swapped in",9,0.9761904761904762,0.9715254237288136
+ElectricDeviceDetection,move pairs,0,0.8646496815286624,0.5424113839955425
+ElectricDeviceDetection,move pairs,1,0.898619957537155,0.7397473876667785
+ElectricDeviceDetection,move pairs,2,0.8988853503184714,0.7527037327644195
+ElectricDeviceDetection,move pairs,3,0.9095010615711253,0.7846555101234978
+ElectricDeviceDetection,move pairs,4,0.9028662420382165,0.7553224179912241
+ElectricDeviceDetection,move pairs,5,0.897823779193206,0.7623316233054201
+ElectricDeviceDetection,move pairs,6,0.8980891719745223,0.7728203083048883
+ElectricDeviceDetection,move pairs,7,0.8983545647558386,0.7313072858357585
+ElectricDeviceDetection,move pairs,8,0.897823779193206,0.7716264054331845
+ElectricDeviceDetection,move pairs,9,0.8901273885350318,0.7388065099457505
+ElectricDeviceDetection,"hctsa, same gaps",0,0.8662420382165605,0.5518401468039555
+ElectricDeviceDetection,"hctsa, same gaps",1,0.9007430997876857,0.7451977041554323
+ElectricDeviceDetection,"hctsa, same gaps",2,0.897823779193206,0.7530588896365522
+ElectricDeviceDetection,"hctsa, same gaps",3,0.9071125265392781,0.7761672805037424
+ElectricDeviceDetection,"hctsa, same gaps",4,0.9026008492569002,0.755919911507783
+ElectricDeviceDetection,"hctsa, same gaps",5,0.903131634819533,0.7791890336269034
+ElectricDeviceDetection,"hctsa, same gaps",6,0.9018046709129511,0.7743201243201243
+ElectricDeviceDetection,"hctsa, same gaps",7,0.8959660297239915,0.7209715639810427
+ElectricDeviceDetection,"hctsa, same gaps",8,0.898619957537155,0.7707718209945553
+ElectricDeviceDetection,"hctsa, same gaps",9,0.8943736730360934,0.7439657998251747
+ElectricDeviceDetection,"hctsa, as shipped",0,0.8646496815286624,0.5451494250697064
+ElectricDeviceDetection,"hctsa, as shipped",1,0.8999469214437368,0.7428800577179369
+ElectricDeviceDetection,"hctsa, as shipped",2,0.9002123142250531,0.7557052256949832
+ElectricDeviceDetection,"hctsa, as shipped",3,0.9071125265392781,0.7770391584699083
+ElectricDeviceDetection,"hctsa, as shipped",4,0.9033970276008493,0.7571635368537944
+ElectricDeviceDetection,"hctsa, as shipped",5,0.8996815286624203,0.7698624187338542
+ElectricDeviceDetection,"hctsa, as shipped",6,0.8991507430997877,0.7719719685286153
+ElectricDeviceDetection,"hctsa, as shipped",7,0.8975583864118896,0.7283004318206783
+ElectricDeviceDetection,"hctsa, as shipped",8,0.8988853503184714,0.7747929874980686
+ElectricDeviceDetection,"hctsa, as shipped",9,0.893312101910828,0.7468634000616323
+ElectricDeviceDetection,"eight, hctsa swapped in",0,0.8667728237791932,0.5575689702113804
+ElectricDeviceDetection,"eight, hctsa swapped in",1,0.899416135881104,0.7431572760432675
+ElectricDeviceDetection,"eight, hctsa swapped in",2,0.8970276008492569,0.7468960669780583
+ElectricDeviceDetection,"eight, hctsa swapped in",3,0.9095010615711253,0.7834044340049955
+ElectricDeviceDetection,"eight, hctsa swapped in",4,0.9007430997876857,0.7515206057596822
+ElectricDeviceDetection,"eight, hctsa swapped in",5,0.8972929936305732,0.7645981981353709
+ElectricDeviceDetection,"eight, hctsa swapped in",6,0.8988853503184714,0.7703417802700117
+ElectricDeviceDetection,"eight, hctsa swapped in",7,0.8975583864118896,0.7312812053812932
+ElectricDeviceDetection,"eight, hctsa swapped in",8,0.8975583864118896,0.7679554203212269
+ElectricDeviceDetection,"eight, hctsa swapped in",9,0.8962314225053079,0.7506782240455236
+GestureMidAirD1,move pairs,0,0.7923076923076923,0.7841075591075591
+GestureMidAirD1,move pairs,1,0.7230769230769231,0.7087343212343212
+GestureMidAirD1,move pairs,2,0.7307692307692307,0.7252136752136752
+GestureMidAirD1,move pairs,3,0.7461538461538462,0.7463728579113194
+GestureMidAirD1,move pairs,4,0.7461538461538462,0.7414444529829145
+GestureMidAirD1,move pairs,5,0.7307692307692307,0.7160145410145411
+GestureMidAirD1,move pairs,6,0.7230769230769231,0.7194464723310877
+GestureMidAirD1,move pairs,7,0.6923076923076923,0.6808691308691308
+GestureMidAirD1,move pairs,8,0.676923076923077,0.6722111222111222
+GestureMidAirD1,move pairs,9,0.7307692307692307,0.7261558953866647
+GestureMidAirD1,"hctsa, same gaps",0,0.7692307692307693,0.7591977466977468
+GestureMidAirD1,"hctsa, same gaps",1,0.6692307692307692,0.6473078203847434
+GestureMidAirD1,"hctsa, same gaps",2,0.7153846153846154,0.7117132867132867
+GestureMidAirD1,"hctsa, same gaps",3,0.7307692307692307,0.7310633810633811
+GestureMidAirD1,"hctsa, same gaps",4,0.7307692307692307,0.7225912975912975
+GestureMidAirD1,"hctsa, same gaps",5,0.7384615384615385,0.7315268065268066
+GestureMidAirD1,"hctsa, same gaps",6,0.7076923076923077,0.6987845487845489
+GestureMidAirD1,"hctsa, same gaps",7,0.676923076923077,0.6660737954855602
+GestureMidAirD1,"hctsa, same gaps",8,0.6846153846153846,0.6847347097347097
+GestureMidAirD1,"hctsa, same gaps",9,0.7153846153846154,0.7045785913432971
+GestureMidAirD1,"hctsa, as shipped",0,0.7692307692307693,0.76005106005106
+GestureMidAirD1,"hctsa, as shipped",1,0.6923076923076923,0.6734168609168609
+GestureMidAirD1,"hctsa, as shipped",2,0.7230769230769231,0.7218531468531469
+GestureMidAirD1,"hctsa, as shipped",3,0.7461538461538462,0.7422234816465585
+GestureMidAirD1,"hctsa, as shipped",4,0.6923076923076923,0.6869681600450831
+GestureMidAirD1,"hctsa, as shipped",5,0.7384615384615385,0.7272616272616272
+GestureMidAirD1,"hctsa, as shipped",6,0.7230769230769231,0.7198633631325939
+GestureMidAirD1,"hctsa, as shipped",7,0.676923076923077,0.6677254369562063
+GestureMidAirD1,"hctsa, as shipped",8,0.676923076923077,0.6751304251304251
+GestureMidAirD1,"hctsa, as shipped",9,0.7,0.6916666666666667
+GestureMidAirD1,"eight, hctsa swapped in",0,0.7923076923076923,0.7876083318391012
+GestureMidAirD1,"eight, hctsa swapped in",1,0.7076923076923077,0.694737847622463
+GestureMidAirD1,"eight, hctsa swapped in",2,0.7615384615384615,0.7558891962738118
+GestureMidAirD1,"eight, hctsa swapped in",3,0.7538461538461538,0.7485819735819736
+GestureMidAirD1,"eight, hctsa swapped in",4,0.7461538461538462,0.7428389986082293
+GestureMidAirD1,"eight, hctsa swapped in",5,0.7461538461538462,0.7361471861471861
+GestureMidAirD1,"eight, hctsa swapped in",6,0.7230769230769231,0.7138831254215869
+GestureMidAirD1,"eight, hctsa swapped in",7,0.7076923076923077,0.6952980779903857
+GestureMidAirD1,"eight, hctsa swapped in",8,0.7,0.699173689558305
+GestureMidAirD1,"eight, hctsa swapped in",9,0.7307692307692307,0.7220250337897396
+GestureMidAirD2,move pairs,0,0.7384615384615385,0.7331371619833159
+GestureMidAirD2,move pairs,1,0.6461538461538462,0.6396014242168088
+GestureMidAirD2,move pairs,2,0.6076923076923076,0.6031628627782474
+GestureMidAirD2,move pairs,3,0.6615384615384615,0.6542792677408062
+GestureMidAirD2,move pairs,4,0.6153846153846154,0.6115354730739345
+GestureMidAirD2,move pairs,5,0.676923076923077,0.6715995542918621
+GestureMidAirD2,move pairs,6,0.676923076923077,0.6775555640940257
+GestureMidAirD2,move pairs,7,0.6307692307692307,0.6272816926663081
+GestureMidAirD2,move pairs,8,0.6538461538461539,0.6533882783882784
+GestureMidAirD2,move pairs,9,0.7076923076923077,0.7011264376648991
+GestureMidAirD2,"hctsa, same gaps",0,0.7153846153846154,0.7053134899288747
+GestureMidAirD2,"hctsa, same gaps",1,0.6615384615384615,0.6469579565733411
+GestureMidAirD2,"hctsa, same gaps",2,0.6230769230769231,0.6189618074233458
+GestureMidAirD2,"hctsa, same gaps",3,0.676923076923077,0.6628397243781858
+GestureMidAirD2,"hctsa, same gaps",4,0.6384615384615384,0.633333973718589
+GestureMidAirD2,"hctsa, same gaps",5,0.6384615384615384,0.6398763629532861
+GestureMidAirD2,"hctsa, same gaps",6,0.6846153846153846,0.6852967545275239
+GestureMidAirD2,"hctsa, same gaps",7,0.6076923076923076,0.608245173629789
+GestureMidAirD2,"hctsa, same gaps",8,0.6384615384615384,0.6313773833004602
+GestureMidAirD2,"hctsa, same gaps",9,0.6923076923076923,0.6890225159455928
+GestureMidAirD2,"hctsa, as shipped",0,0.7153846153846154,0.7073065823065824
+GestureMidAirD2,"hctsa, as shipped",1,0.6461538461538462,0.6344439748285903
+GestureMidAirD2,"hctsa, as shipped",2,0.6076923076923076,0.6014103417949571
+GestureMidAirD2,"hctsa, as shipped",3,0.6307692307692307,0.6209192516884824
+GestureMidAirD2,"hctsa, as shipped",4,0.6,0.5908885985809063
+GestureMidAirD2,"hctsa, as shipped",5,0.6615384615384615,0.6583711160634239
+GestureMidAirD2,"hctsa, as shipped",6,0.6846153846153846,0.6823452188836805
+GestureMidAirD2,"hctsa, as shipped",7,0.6307692307692307,0.6358839878070648
+GestureMidAirD2,"hctsa, as shipped",8,0.6307692307692307,0.6316128316128317
+GestureMidAirD2,"hctsa, as shipped",9,0.6846153846153846,0.6796844181459567
+GestureMidAirD2,"eight, hctsa swapped in",0,0.7,0.6923875270029115
+GestureMidAirD2,"eight, hctsa swapped in",1,0.6615384615384615,0.6431124431124431
+GestureMidAirD2,"eight, hctsa swapped in",2,0.6076923076923076,0.6057054057054058
+GestureMidAirD2,"eight, hctsa swapped in",3,0.676923076923077,0.6678430543815159
+GestureMidAirD2,"eight, hctsa swapped in",4,0.5923076923076923,0.5888306138306139
+GestureMidAirD2,"eight, hctsa swapped in",5,0.6538461538461539,0.6510517260517261
+GestureMidAirD2,"eight, hctsa swapped in",6,0.6923076923076923,0.6883891749276365
+GestureMidAirD2,"eight, hctsa swapped in",7,0.6384615384615384,0.642968142968143
+GestureMidAirD2,"eight, hctsa swapped in",8,0.6384615384615384,0.6350292869523639
+GestureMidAirD2,"eight, hctsa swapped in",9,0.6923076923076923,0.6836998471613855
+GestureMidAirD3,move pairs,0,0.5076923076923077,0.49514331822024127
+GestureMidAirD3,move pairs,1,0.4846153846153846,0.45716603657780125
+GestureMidAirD3,move pairs,2,0.5153846153846153,0.48956710710104373
+GestureMidAirD3,move pairs,3,0.4846153846153846,0.46490304567227647
+GestureMidAirD3,move pairs,4,0.5384615384615384,0.5199723353569508
+GestureMidAirD3,move pairs,5,0.5153846153846153,0.46718751334135955
+GestureMidAirD3,move pairs,6,0.5384615384615384,0.5119446792523715
+GestureMidAirD3,move pairs,7,0.5538461538461539,0.5157937148321763
+GestureMidAirD3,move pairs,8,0.5461538461538461,0.5272560772560773
+GestureMidAirD3,move pairs,9,0.5230769230769231,0.5152817268201884
+GestureMidAirD3,"hctsa, same gaps",0,0.5230769230769231,0.5096599981215365
+GestureMidAirD3,"hctsa, same gaps",1,0.5153846153846153,0.4936578378886071
+GestureMidAirD3,"hctsa, same gaps",2,0.5230769230769231,0.5050098405867637
+GestureMidAirD3,"hctsa, same gaps",3,0.46923076923076923,0.43546496238803933
+GestureMidAirD3,"hctsa, same gaps",4,0.5384615384615384,0.5202588010280318
+GestureMidAirD3,"hctsa, same gaps",5,0.5076923076923077,0.4723051709477049
+GestureMidAirD3,"hctsa, same gaps",6,0.5461538461538461,0.516971703510165
+GestureMidAirD3,"hctsa, same gaps",7,0.5615384615384615,0.5252526319834012
+GestureMidAirD3,"hctsa, same gaps",8,0.5538461538461539,0.534300101607794
+GestureMidAirD3,"hctsa, same gaps",9,0.5307692307692308,0.5274582255351485
+GestureMidAirD3,"hctsa, as shipped",0,0.5230769230769231,0.508033846495385
+GestureMidAirD3,"hctsa, as shipped",1,0.5153846153846153,0.5009379383813773
+GestureMidAirD3,"hctsa, as shipped",2,0.5538461538461539,0.5328186770494463
+GestureMidAirD3,"hctsa, as shipped",3,0.49230769230769234,0.4614227652689191
+GestureMidAirD3,"hctsa, as shipped",4,0.5153846153846153,0.49433899433899425
+GestureMidAirD3,"hctsa, as shipped",5,0.5076923076923077,0.45772146405630565
+GestureMidAirD3,"hctsa, as shipped",6,0.5538461538461539,0.5290705021474251
+GestureMidAirD3,"hctsa, as shipped",7,0.5846153846153846,0.5439741882049575
+GestureMidAirD3,"hctsa, as shipped",8,0.5384615384615384,0.5244040147886302
+GestureMidAirD3,"hctsa, as shipped",9,0.5307692307692308,0.5232291213060444
+GestureMidAirD3,"eight, hctsa swapped in",0,0.5076923076923077,0.49437763091609244
+GestureMidAirD3,"eight, hctsa swapped in",1,0.5307692307692308,0.5082987525295217
+GestureMidAirD3,"eight, hctsa swapped in",2,0.5461538461538461,0.5213217338217337
+GestureMidAirD3,"eight, hctsa swapped in",3,0.5230769230769231,0.48913991990915073
+GestureMidAirD3,"eight, hctsa swapped in",4,0.5384615384615384,0.5193500943500943
+GestureMidAirD3,"eight, hctsa swapped in",5,0.5076923076923077,0.46535357553457096
+GestureMidAirD3,"eight, hctsa swapped in",6,0.5538461538461539,0.5280046876200722
+GestureMidAirD3,"eight, hctsa swapped in",7,0.5615384615384615,0.5280425770810386
+GestureMidAirD3,"eight, hctsa swapped in",8,0.5846153846153846,0.5571558783097245
+GestureMidAirD3,"eight, hctsa swapped in",9,0.6076923076923076,0.6012043512043512
+GesturePebbleZ1,move pairs,0,0.9244186046511628,0.9208035503604911
+GesturePebbleZ1,move pairs,1,0.9476744186046512,0.9460724000836995
+GesturePebbleZ1,move pairs,2,0.9534883720930233,0.9529840964778088
+GesturePebbleZ1,move pairs,3,0.9302325581395349,0.9275899500454111
+GesturePebbleZ1,move pairs,4,0.9476744186046512,0.9469311164299477
+GesturePebbleZ1,move pairs,5,0.936046511627907,0.9346996384273561
+GesturePebbleZ1,move pairs,6,0.9476744186046512,0.9453974776008675
+GesturePebbleZ1,move pairs,7,0.936046511627907,0.9379284921384429
+GesturePebbleZ1,move pairs,8,0.9476744186046512,0.9492785743848264
+GesturePebbleZ1,move pairs,9,0.9476744186046512,0.9467410525802474
+GesturePebbleZ1,"hctsa, same gaps",0,0.9069767441860465,0.9016654543008111
+GesturePebbleZ1,"hctsa, same gaps",1,0.9534883720930233,0.9524658626002869
+GesturePebbleZ1,"hctsa, same gaps",2,0.9418604651162791,0.9412273386232664
+GesturePebbleZ1,"hctsa, same gaps",3,0.9186046511627907,0.9168252799831746
+GesturePebbleZ1,"hctsa, same gaps",4,0.9302325581395349,0.9293331825111486
+GesturePebbleZ1,"hctsa, same gaps",5,0.936046511627907,0.9356121146793538
+GesturePebbleZ1,"hctsa, same gaps",6,0.9418604651162791,0.9395061728395063
+GesturePebbleZ1,"hctsa, same gaps",7,0.9244186046511628,0.9265222849968612
+GesturePebbleZ1,"hctsa, same gaps",8,0.9534883720930233,0.9547371859385207
+GesturePebbleZ1,"hctsa, same gaps",9,0.9651162790697675,0.9637705550130055
+GesturePebbleZ1,"hctsa, as shipped",0,0.9127906976744186,0.910060693316907
+GesturePebbleZ1,"hctsa, as shipped",1,0.9244186046511628,0.9232401118680111
+GesturePebbleZ1,"hctsa, as shipped",2,0.936046511627907,0.9357372554622909
+GesturePebbleZ1,"hctsa, as shipped",3,0.9302325581395349,0.9280495102556046
+GesturePebbleZ1,"hctsa, as shipped",4,0.9302325581395349,0.9297497576373234
+GesturePebbleZ1,"hctsa, as shipped",5,0.9418604651162791,0.9414492650264861
+GesturePebbleZ1,"hctsa, as shipped",6,0.9302325581395349,0.9267653308560507
+GesturePebbleZ1,"hctsa, as shipped",7,0.9418604651162791,0.9438052862969437
+GesturePebbleZ1,"hctsa, as shipped",8,0.9476744186046512,0.9492208055049586
+GesturePebbleZ1,"hctsa, as shipped",9,0.9476744186046512,0.947068878865137
+GesturePebbleZ1,"eight, hctsa swapped in",0,0.9186046511627907,0.9153650449013352
+GesturePebbleZ1,"eight, hctsa swapped in",1,0.9418604651162791,0.9403453732669308
+GesturePebbleZ1,"eight, hctsa swapped in",2,0.9651162790697675,0.964629022113923
+GesturePebbleZ1,"eight, hctsa swapped in",3,0.9302325581395349,0.9273025138801927
+GesturePebbleZ1,"eight, hctsa swapped in",4,0.936046511627907,0.9354095255175122
+GesturePebbleZ1,"eight, hctsa swapped in",5,0.9651162790697675,0.9647524672141299
+GesturePebbleZ1,"eight, hctsa swapped in",6,0.9651162790697675,0.9638586632447157
+GesturePebbleZ1,"eight, hctsa swapped in",7,0.9534883720930233,0.954679410593389
+GesturePebbleZ1,"eight, hctsa swapped in",8,0.9767441860465116,0.9773685929692605
+GesturePebbleZ1,"eight, hctsa swapped in",9,0.9534883720930233,0.9516273921799282
+GesturePebbleZ2,move pairs,0,0.8607594936708861,0.8618534464429987
+GesturePebbleZ2,move pairs,1,0.9367088607594937,0.9352928985907708
+GesturePebbleZ2,move pairs,2,0.879746835443038,0.8788759108436791
+GesturePebbleZ2,move pairs,3,0.9683544303797469,0.9674392321546824
+GesturePebbleZ2,move pairs,4,0.9177215189873418,0.9160783593025547
+GesturePebbleZ2,move pairs,5,0.9113924050632911,0.9111273124039082
+GesturePebbleZ2,move pairs,6,0.9683544303797469,0.9667392883079158
+GesturePebbleZ2,move pairs,7,0.8987341772151899,0.8979961518998606
+GesturePebbleZ2,move pairs,8,0.9493670886075949,0.9489818053935996
+GesturePebbleZ2,move pairs,9,0.9430379746835443,0.9435300272023435
+GesturePebbleZ2,"hctsa, same gaps",0,0.8860759493670886,0.8870522436005234
+GesturePebbleZ2,"hctsa, same gaps",1,0.9556962025316456,0.9551116043901837
+GesturePebbleZ2,"hctsa, same gaps",2,0.9240506329113924,0.9243942247332079
+GesturePebbleZ2,"hctsa, same gaps",3,0.9493670886075949,0.9483960758111561
+GesturePebbleZ2,"hctsa, same gaps",4,0.9367088607594937,0.9352595212365328
+GesturePebbleZ2,"hctsa, same gaps",5,0.9556962025316456,0.9549071795778991
+GesturePebbleZ2,"hctsa, same gaps",6,0.9746835443037974,0.9737412775093933
+GesturePebbleZ2,"hctsa, same gaps",7,0.8987341772151899,0.897791751090312
+GesturePebbleZ2,"hctsa, same gaps",8,0.9367088607594937,0.9354015703166505
+GesturePebbleZ2,"hctsa, same gaps",9,0.9620253164556962,0.9624109966861586
+GesturePebbleZ2,"hctsa, as shipped",0,0.8670886075949367,0.8666748651551083
+GesturePebbleZ2,"hctsa, as shipped",1,0.9367088607594937,0.9371014854684341
+GesturePebbleZ2,"hctsa, as shipped",2,0.9050632911392406,0.9052357209570383
+GesturePebbleZ2,"hctsa, as shipped",3,0.9746835443037974,0.9745344541621664
+GesturePebbleZ2,"hctsa, as shipped",4,0.9113924050632911,0.9104513798537982
+GesturePebbleZ2,"hctsa, as shipped",5,0.9240506329113924,0.9245883880617775
+GesturePebbleZ2,"hctsa, as shipped",6,0.9620253164556962,0.9618213115664389
+GesturePebbleZ2,"hctsa, as shipped",7,0.8987341772151899,0.8984235517568852
+GesturePebbleZ2,"hctsa, as shipped",8,0.9430379746835443,0.9425024998666749
+GesturePebbleZ2,"hctsa, as shipped",9,0.9556962025316456,0.9569525923576978
+GesturePebbleZ2,"eight, hctsa swapped in",0,0.8734177215189873,0.8733468861346099
+GesturePebbleZ2,"eight, hctsa swapped in",1,0.9430379746835443,0.9418251740233163
+GesturePebbleZ2,"eight, hctsa swapped in",2,0.9240506329113924,0.9233433588800821
+GesturePebbleZ2,"eight, hctsa swapped in",3,0.9683544303797469,0.9674392321546824
+GesturePebbleZ2,"eight, hctsa swapped in",4,0.9430379746835443,0.9414611645265972
+GesturePebbleZ2,"eight, hctsa swapped in",5,0.9556962025316456,0.9566298085624211
+GesturePebbleZ2,"eight, hctsa swapped in",6,0.9810126582278481,0.9801681557379734
+GesturePebbleZ2,"eight, hctsa swapped in",7,0.9177215189873418,0.9173350835748209
+GesturePebbleZ2,"eight, hctsa swapped in",8,0.9493670886075949,0.9484681861711391
+GesturePebbleZ2,"eight, hctsa swapped in",9,0.9620253164556962,0.9618950867455355
+KeplerLightCurves,move pairs,0,0.9724310776942355,0.9645111299448058
+KeplerLightCurves,move pairs,1,0.9649122807017544,0.9442536372152712
+KeplerLightCurves,move pairs,2,0.9674185463659147,0.948127003035507
+KeplerLightCurves,move pairs,3,0.974937343358396,0.9711197704888406
+KeplerLightCurves,move pairs,4,0.9598997493734336,0.9424543699856562
+KeplerLightCurves,move pairs,5,0.9573934837092731,0.9378062574611344
+KeplerLightCurves,move pairs,6,0.9598997493734336,0.9513700348063755
+KeplerLightCurves,move pairs,7,0.9649122807017544,0.9462260180313946
+KeplerLightCurves,move pairs,8,0.9824561403508771,0.9747521835965642
+KeplerLightCurves,move pairs,9,0.9724310776942355,0.9717414384096805
+KeplerLightCurves,"hctsa, same gaps",0,0.9699248120300752,0.9618937803491061
+KeplerLightCurves,"hctsa, same gaps",1,0.974937343358396,0.9554953586215679
+KeplerLightCurves,"hctsa, same gaps",2,0.9774436090225563,0.9576423992207185
+KeplerLightCurves,"hctsa, same gaps",3,0.974937343358396,0.9696031083641373
+KeplerLightCurves,"hctsa, same gaps",4,0.9674185463659147,0.9495307960932907
+KeplerLightCurves,"hctsa, same gaps",5,0.9649122807017544,0.944919728313553
+KeplerLightCurves,"hctsa, same gaps",6,0.9573934837092731,0.9490128982285985
+KeplerLightCurves,"hctsa, same gaps",7,0.9699248120300752,0.9501593899676883
+KeplerLightCurves,"hctsa, same gaps",8,0.9899749373433584,0.9819731414345164
+KeplerLightCurves,"hctsa, same gaps",9,0.9674185463659147,0.9667578614114526
+KeplerLightCurves,"hctsa, as shipped",0,0.974937343358396,0.9668043412138431
+KeplerLightCurves,"hctsa, as shipped",1,0.9724310776942355,0.9532818805204816
+KeplerLightCurves,"hctsa, as shipped",2,0.9699248120300752,0.9500145562293898
+KeplerLightCurves,"hctsa, as shipped",3,0.974937343358396,0.9707751709120093
+KeplerLightCurves,"hctsa, as shipped",4,0.9649122807017544,0.9471205893477622
+KeplerLightCurves,"hctsa, as shipped",5,0.9624060150375939,0.9413136655786484
+KeplerLightCurves,"hctsa, as shipped",6,0.9674185463659147,0.958953624815622
+KeplerLightCurves,"hctsa, as shipped",7,0.9724310776942355,0.9523138977334965
+KeplerLightCurves,"hctsa, as shipped",8,0.9924812030075187,0.9839335734293718
+KeplerLightCurves,"hctsa, as shipped",9,0.9799498746867168,0.9782722670807207
+KeplerLightCurves,"eight, hctsa swapped in",0,0.9724310776942355,0.9639328089153221
+KeplerLightCurves,"eight, hctsa swapped in",1,0.9724310776942355,0.9532818805204816
+KeplerLightCurves,"eight, hctsa swapped in",2,0.9699248120300752,0.950664530924782
+KeplerLightCurves,"eight, hctsa swapped in",3,0.9799498746867168,0.9759468880837263
+KeplerLightCurves,"eight, hctsa swapped in",4,0.9649122807017544,0.9472420677342412
+KeplerLightCurves,"eight, hctsa swapped in",5,0.974937343358396,0.9551568148918179
+KeplerLightCurves,"eight, hctsa swapped in",6,0.9649122807017544,0.9567346230379814
+KeplerLightCurves,"eight, hctsa swapped in",7,0.974937343358396,0.9548699310253876
+KeplerLightCurves,"eight, hctsa swapped in",8,0.9874686716791979,0.9787515006002402
+KeplerLightCurves,"eight, hctsa swapped in",9,0.9799498746867168,0.9792206651144401
+MelbournePedestrian,move pairs,0,0.9547218628719275,0.953066851661702
+MelbournePedestrian,move pairs,1,0.9521345407503234,0.9495726870828196
+MelbournePedestrian,move pairs,2,0.9491159982751186,0.9474580510298942
+MelbournePedestrian,move pairs,3,0.96248382923674,0.9604071665162929
+MelbournePedestrian,move pairs,4,0.9538594221647262,0.9510983868749134
+MelbournePedestrian,move pairs,5,0.9598965071151359,0.9580288272511999
+MelbournePedestrian,move pairs,6,0.9590340664079344,0.9572523653171784
+MelbournePedestrian,move pairs,7,0.9586028460543338,0.9559587759800152
+MelbournePedestrian,move pairs,8,0.956877964639931,0.9541300848943391
+MelbournePedestrian,move pairs,9,0.9573091849935317,0.955750005805395
+MelbournePedestrian,"hctsa, same gaps",0,0.9542906425183268,0.9524811371759977
+MelbournePedestrian,"hctsa, same gaps",1,0.9499784389823199,0.9472310754112906
+MelbournePedestrian,"hctsa, same gaps",2,0.951272100043122,0.949338354004716
+MelbournePedestrian,"hctsa, same gaps",3,0.96248382923674,0.9604393834715665
+MelbournePedestrian,"hctsa, same gaps",4,0.9534282018111255,0.9507647649421619
+MelbournePedestrian,"hctsa, same gaps",5,0.9564467442863304,0.9546010775454496
+MelbournePedestrian,"hctsa, same gaps",6,0.9594652867615352,0.9578305099792652
+MelbournePedestrian,"hctsa, same gaps",7,0.9573091849935317,0.9546627375320114
+MelbournePedestrian,"hctsa, same gaps",8,0.956877964639931,0.9541346322562179
+MelbournePedestrian,"hctsa, same gaps",9,0.9534282018111255,0.951844978732718
+MelbournePedestrian,"hctsa, as shipped",0,0.9573091849935317,0.9555287666432534
+MelbournePedestrian,"hctsa, as shipped",1,0.9491159982751186,0.9464852706430579
+MelbournePedestrian,"hctsa, as shipped",2,0.9482535575679172,0.9462677513280473
+MelbournePedestrian,"hctsa, as shipped",3,0.96248382923674,0.9605382785796797
+MelbournePedestrian,"hctsa, as shipped",4,0.9521345407503234,0.9494751727675419
+MelbournePedestrian,"hctsa, as shipped",5,0.9607589478223372,0.9590400643386674
+MelbournePedestrian,"hctsa, as shipped",6,0.9594652867615352,0.9579176808279858
+MelbournePedestrian,"hctsa, as shipped",7,0.9629150495903407,0.9605057250335657
+MelbournePedestrian,"hctsa, as shipped",8,0.9573091849935317,0.9547048258914621
+MelbournePedestrian,"hctsa, as shipped",9,0.956877964639931,0.9553326101331869
+MelbournePedestrian,"eight, hctsa swapped in",0,0.9573091849935317,0.9555912122862222
+MelbournePedestrian,"eight, hctsa swapped in",1,0.9465286761535144,0.9438957661527052
+MelbournePedestrian,"eight, hctsa swapped in",2,0.9473911168607159,0.945064785633701
+MelbournePedestrian,"eight, hctsa swapped in",3,0.9581716257007331,0.9559988460373073
+MelbournePedestrian,"eight, hctsa swapped in",4,0.9517033203967227,0.9489123561507034
+MelbournePedestrian,"eight, hctsa swapped in",5,0.9547218628719275,0.952736541058799
+MelbournePedestrian,"eight, hctsa swapped in",6,0.9529969814575248,0.9508366467373159
+MelbournePedestrian,"eight, hctsa swapped in",7,0.9538594221647262,0.9507941339976975
+MelbournePedestrian,"eight, hctsa swapped in",8,0.9525657611039241,0.9491909339401984
+MelbournePedestrian,"eight, hctsa swapped in",9,0.9538594221647262,0.9521003002713424
+PLAID,move pairs,0,0.8808193668528864,0.8273523060393099
+PLAID,move pairs,1,0.8994413407821229,0.8524921743571692
+PLAID,move pairs,2,0.8901303538175046,0.828131451163255
+PLAID,move pairs,3,0.8584729981378026,0.7950297631413948
+PLAID,move pairs,4,0.8566108007448789,0.7974522479875777
+PLAID,move pairs,5,0.8752327746741154,0.8099575522865389
+PLAID,move pairs,6,0.8808193668528864,0.8377629461325113
+PLAID,move pairs,7,0.8789571694599627,0.8148874873920761
+PLAID,move pairs,8,0.8845437616387337,0.8304402174398601
+PLAID,move pairs,9,0.8547486033519553,0.7840055659713819
+PLAID,"hctsa, same gaps",0,0.8659217877094972,0.8152774763816026
+PLAID,"hctsa, same gaps",1,0.888268156424581,0.8390591289912781
+PLAID,"hctsa, same gaps",2,0.8845437616387337,0.8243087273002924
+PLAID,"hctsa, same gaps",3,0.8286778398510242,0.743772677761362
+PLAID,"hctsa, same gaps",4,0.851024208566108,0.7762554885232934
+PLAID,"hctsa, same gaps",5,0.8640595903165735,0.7865537127796169
+PLAID,"hctsa, same gaps",6,0.8659217877094972,0.8063090815332757
+PLAID,"hctsa, same gaps",7,0.8621973929236499,0.7990593014775456
+PLAID,"hctsa, same gaps",8,0.8696461824953445,0.8015070751559578
+PLAID,"hctsa, same gaps",9,0.845437616387337,0.7840351620566686
+PLAID,"hctsa, as shipped",0,0.8733705772811918,0.8193566792408127
+PLAID,"hctsa, as shipped",1,0.88268156424581,0.8139003942245324
+PLAID,"hctsa, as shipped",2,0.8789571694599627,0.8159702332285282
+PLAID,"hctsa, as shipped",3,0.8342644320297952,0.7509848049757292
+PLAID,"hctsa, as shipped",4,0.8417132216014898,0.7620735095396447
+PLAID,"hctsa, as shipped",5,0.8677839851024208,0.7871946666436936
+PLAID,"hctsa, as shipped",6,0.8733705772811918,0.8306399091856614
+PLAID,"hctsa, as shipped",7,0.8659217877094972,0.8046167535865713
+PLAID,"hctsa, as shipped",8,0.8696461824953445,0.8084596148145813
+PLAID,"hctsa, as shipped",9,0.8435754189944135,0.7615288523227118
+PLAID,"eight, hctsa swapped in",0,0.8715083798882681,0.8131335486509159
+PLAID,"eight, hctsa swapped in",1,0.8901303538175046,0.8393717796966815
+PLAID,"eight, hctsa swapped in",2,0.8919925512104283,0.8491743341779032
+PLAID,"eight, hctsa swapped in",3,0.851024208566108,0.797533489345221
+PLAID,"eight, hctsa swapped in",4,0.8621973929236499,0.7992376231978042
+PLAID,"eight, hctsa swapped in",5,0.8621973929236499,0.7682438604830573
+PLAID,"eight, hctsa swapped in",6,0.8770949720670391,0.8397082281633582
+PLAID,"eight, hctsa swapped in",7,0.8752327746741154,0.8114184181551274
+PLAID,"eight, hctsa swapped in",8,0.8752327746741154,0.8164925169200777
+PLAID,"eight, hctsa swapped in",9,0.8528864059590316,0.7847533964121393
+PhoneHeartbeatSound,move pairs,0,0.6923076923076923,0.45301891091364777
+PhoneHeartbeatSound,move pairs,1,0.6483516483516484,0.3688275361002634
+PhoneHeartbeatSound,move pairs,2,0.6483516483516484,0.320380913591381
+PhoneHeartbeatSound,move pairs,3,0.6428571428571429,0.3782051282051282
+PhoneHeartbeatSound,move pairs,4,0.6923076923076923,0.43058154414295197
+PhoneHeartbeatSound,move pairs,5,0.6703296703296703,0.374288602067229
+PhoneHeartbeatSound,move pairs,6,0.6428571428571429,0.31866666666666665
+PhoneHeartbeatSound,move pairs,7,0.6648351648351648,0.3884942535366549
+PhoneHeartbeatSound,move pairs,8,0.7087912087912088,0.4363034979423869
+PhoneHeartbeatSound,move pairs,9,0.6318681318681318,0.3064943718616882
+PhoneHeartbeatSound,"hctsa, same gaps",0,0.6703296703296703,0.38146464646464645
+PhoneHeartbeatSound,"hctsa, same gaps",1,0.6483516483516484,0.3659428003690299
+PhoneHeartbeatSound,"hctsa, same gaps",2,0.6703296703296703,0.3202500817854676
+PhoneHeartbeatSound,"hctsa, same gaps",3,0.6373626373626373,0.345408293460925
+PhoneHeartbeatSound,"hctsa, same gaps",4,0.6813186813186813,0.4080261734804239
+PhoneHeartbeatSound,"hctsa, same gaps",5,0.7032967032967034,0.4029691715627868
+PhoneHeartbeatSound,"hctsa, same gaps",6,0.6593406593406593,0.33271807152541777
+PhoneHeartbeatSound,"hctsa, same gaps",7,0.6758241758241759,0.39451122221040313
+PhoneHeartbeatSound,"hctsa, same gaps",8,0.7032967032967034,0.435252555723144
+PhoneHeartbeatSound,"hctsa, same gaps",9,0.6483516483516484,0.3102996415770609
+PhoneHeartbeatSound,"hctsa, as shipped",0,0.6648351648351648,0.3940226452656464
+PhoneHeartbeatSound,"hctsa, as shipped",1,0.6593406593406593,0.37595593797113186
+PhoneHeartbeatSound,"hctsa, as shipped",2,0.6538461538461539,0.32488704278177966
+PhoneHeartbeatSound,"hctsa, as shipped",3,0.6373626373626373,0.351622435535479
+PhoneHeartbeatSound,"hctsa, as shipped",4,0.6868131868131868,0.4122573771835265
+PhoneHeartbeatSound,"hctsa, as shipped",5,0.6923076923076923,0.39713810909983155
+PhoneHeartbeatSound,"hctsa, as shipped",6,0.6538461538461539,0.3337599582081755
+PhoneHeartbeatSound,"hctsa, as shipped",7,0.6758241758241759,0.4057142857142857
+PhoneHeartbeatSound,"hctsa, as shipped",8,0.7197802197802198,0.454797612068259
+PhoneHeartbeatSound,"hctsa, as shipped",9,0.6538461538461539,0.328990008277497
+PhoneHeartbeatSound,"eight, hctsa swapped in",0,0.6813186813186813,0.4064406615257772
+PhoneHeartbeatSound,"eight, hctsa swapped in",1,0.6703296703296703,0.38662976367894397
+PhoneHeartbeatSound,"eight, hctsa swapped in",2,0.6538461538461539,0.3073281701301025
+PhoneHeartbeatSound,"eight, hctsa swapped in",3,0.6703296703296703,0.4002432350258438
+PhoneHeartbeatSound,"eight, hctsa swapped in",4,0.7087912087912088,0.44147654716824675
+PhoneHeartbeatSound,"eight, hctsa swapped in",5,0.6868131868131868,0.3897989212662994
+PhoneHeartbeatSound,"eight, hctsa swapped in",6,0.6758241758241759,0.3557310678967279
+PhoneHeartbeatSound,"eight, hctsa swapped in",7,0.6923076923076923,0.40510054768175924
+PhoneHeartbeatSound,"eight, hctsa swapped in",8,0.7142857142857143,0.43978593542680233
+PhoneHeartbeatSound,"eight, hctsa swapped in",9,0.6428571428571429,0.30206088992974245
+PickupGestureWiimoteZ,move pairs,0,0.82,0.8074536574536575
+PickupGestureWiimoteZ,move pairs,1,0.84,0.8348340548340548
+PickupGestureWiimoteZ,move pairs,2,0.84,0.8361655011655011
+PickupGestureWiimoteZ,move pairs,3,0.82,0.8092174492174491
+PickupGestureWiimoteZ,move pairs,4,0.74,0.734054834054834
+PickupGestureWiimoteZ,move pairs,5,0.74,0.720981240981241
+PickupGestureWiimoteZ,move pairs,6,0.8,0.7845349095349095
+PickupGestureWiimoteZ,move pairs,7,0.76,0.7516056166056166
+PickupGestureWiimoteZ,move pairs,8,0.82,0.8244588744588744
+PickupGestureWiimoteZ,move pairs,9,0.8,0.7961366411366411
+PickupGestureWiimoteZ,"hctsa, same gaps",0,0.8,0.7805305805305804
+PickupGestureWiimoteZ,"hctsa, same gaps",1,0.72,0.703051948051948
+PickupGestureWiimoteZ,"hctsa, same gaps",2,0.84,0.8337412587412587
+PickupGestureWiimoteZ,"hctsa, same gaps",3,0.8,0.7953030303030304
+PickupGestureWiimoteZ,"hctsa, same gaps",4,0.74,0.7298018648018648
+PickupGestureWiimoteZ,"hctsa, same gaps",5,0.78,0.76995670995671
+PickupGestureWiimoteZ,"hctsa, same gaps",6,0.8,0.7754079254079254
+PickupGestureWiimoteZ,"hctsa, same gaps",7,0.72,0.7075974025974026
+PickupGestureWiimoteZ,"hctsa, same gaps",8,0.84,0.8359090909090909
+PickupGestureWiimoteZ,"hctsa, same gaps",9,0.74,0.7194444444444444
+PickupGestureWiimoteZ,"hctsa, as shipped",0,0.8,0.7864219114219114
+PickupGestureWiimoteZ,"hctsa, as shipped",1,0.78,0.7626118326118326
+PickupGestureWiimoteZ,"hctsa, as shipped",2,0.84,0.8205594405594405
+PickupGestureWiimoteZ,"hctsa, as shipped",3,0.84,0.833001443001443
+PickupGestureWiimoteZ,"hctsa, as shipped",4,0.74,0.7332267732267732
+PickupGestureWiimoteZ,"hctsa, as shipped",5,0.72,0.6985569985569986
+PickupGestureWiimoteZ,"hctsa, as shipped",6,0.76,0.7401515151515151
+PickupGestureWiimoteZ,"hctsa, as shipped",7,0.72,0.7076734376734376
+PickupGestureWiimoteZ,"hctsa, as shipped",8,0.82,0.8114396714396716
+PickupGestureWiimoteZ,"hctsa, as shipped",9,0.78,0.747074592074592
+PickupGestureWiimoteZ,"eight, hctsa swapped in",0,0.82,0.8196608946608948
+PickupGestureWiimoteZ,"eight, hctsa swapped in",1,0.76,0.7396171802054154
+PickupGestureWiimoteZ,"eight, hctsa swapped in",2,0.84,0.8196969696969697
+PickupGestureWiimoteZ,"eight, hctsa swapped in",3,0.86,0.854191919191919
+PickupGestureWiimoteZ,"eight, hctsa swapped in",4,0.72,0.7048523698523698
+PickupGestureWiimoteZ,"eight, hctsa swapped in",5,0.74,0.7145165945165945
+PickupGestureWiimoteZ,"eight, hctsa swapped in",6,0.78,0.7585897435897435
+PickupGestureWiimoteZ,"eight, hctsa swapped in",7,0.74,0.7272405372405373
+PickupGestureWiimoteZ,"eight, hctsa swapped in",8,0.86,0.8564646464646465
+PickupGestureWiimoteZ,"eight, hctsa swapped in",9,0.8,0.7784598734598734
+ShakeGestureWiimoteZ,move pairs,0,0.92,0.9181313131313132
+ShakeGestureWiimoteZ,move pairs,1,0.88,0.873001443001443
+ShakeGestureWiimoteZ,move pairs,2,0.96,0.961111111111111
+ShakeGestureWiimoteZ,move pairs,3,0.9,0.8993939393939394
+ShakeGestureWiimoteZ,move pairs,4,0.96,0.9597979797979799
+ShakeGestureWiimoteZ,move pairs,5,0.98,0.9797979797979798
+ShakeGestureWiimoteZ,move pairs,6,0.92,0.9209090909090909
+ShakeGestureWiimoteZ,move pairs,7,0.86,0.8416161616161617
+ShakeGestureWiimoteZ,move pairs,8,0.96,0.9568181818181818
+ShakeGestureWiimoteZ,move pairs,9,0.82,0.8060461760461761
+ShakeGestureWiimoteZ,"hctsa, same gaps",0,0.92,0.9181313131313132
+ShakeGestureWiimoteZ,"hctsa, same gaps",1,0.86,0.8515367965367965
+ShakeGestureWiimoteZ,"hctsa, same gaps",2,0.96,0.961111111111111
+ShakeGestureWiimoteZ,"hctsa, same gaps",3,0.92,0.9195959595959595
+ShakeGestureWiimoteZ,"hctsa, same gaps",4,0.94,0.9395959595959595
+ShakeGestureWiimoteZ,"hctsa, same gaps",5,0.96,0.9595959595959596
+ShakeGestureWiimoteZ,"hctsa, same gaps",6,0.9,0.9006099456099456
+ShakeGestureWiimoteZ,"hctsa, same gaps",7,0.84,0.8244444444444443
+ShakeGestureWiimoteZ,"hctsa, same gaps",8,0.94,0.9373737373737374
+ShakeGestureWiimoteZ,"hctsa, same gaps",9,0.84,0.8214141414141413
+ShakeGestureWiimoteZ,"hctsa, as shipped",0,0.92,0.9179292929292929
+ShakeGestureWiimoteZ,"hctsa, as shipped",1,0.88,0.873001443001443
+ShakeGestureWiimoteZ,"hctsa, as shipped",2,0.96,0.961111111111111
+ShakeGestureWiimoteZ,"hctsa, as shipped",3,0.94,0.9393939393939394
+ShakeGestureWiimoteZ,"hctsa, as shipped",4,0.94,0.9395959595959595
+ShakeGestureWiimoteZ,"hctsa, as shipped",5,0.94,0.940909090909091
+ShakeGestureWiimoteZ,"hctsa, as shipped",6,0.88,0.8811655011655013
+ShakeGestureWiimoteZ,"hctsa, as shipped",7,0.84,0.8244444444444443
+ShakeGestureWiimoteZ,"hctsa, as shipped",8,0.92,0.9171717171717171
+ShakeGestureWiimoteZ,"hctsa, as shipped",9,0.84,0.8257431457431459
+ShakeGestureWiimoteZ,"eight, hctsa swapped in",0,0.92,0.9179292929292929
+ShakeGestureWiimoteZ,"eight, hctsa swapped in",1,0.88,0.873001443001443
+ShakeGestureWiimoteZ,"eight, hctsa swapped in",2,0.96,0.961111111111111
+ShakeGestureWiimoteZ,"eight, hctsa swapped in",3,0.92,0.9195959595959595
+ShakeGestureWiimoteZ,"eight, hctsa swapped in",4,0.94,0.9395959595959595
+ShakeGestureWiimoteZ,"eight, hctsa swapped in",5,0.96,0.9595959595959596
+ShakeGestureWiimoteZ,"eight, hctsa swapped in",6,0.9,0.900909090909091
+ShakeGestureWiimoteZ,"eight, hctsa swapped in",7,0.88,0.8782323232323233
+ShakeGestureWiimoteZ,"eight, hctsa swapped in",8,0.96,0.9597979797979799
+ShakeGestureWiimoteZ,"eight, hctsa swapped in",9,0.82,0.8090764790764791
+SharePriceIncrease,move pairs,0,0.6915113871635611,0.4801011378002528
+SharePriceIncrease,move pairs,1,0.6935817805383023,0.47174105823233814
+SharePriceIncrease,move pairs,2,0.6904761904761905,0.45495923054133464
+SharePriceIncrease,move pairs,3,0.6884057971014492,0.4565070701595342
+SharePriceIncrease,move pairs,4,0.6780538302277432,0.4656956115779645
+SharePriceIncrease,move pairs,5,0.6894409937888198,0.46460242388412654
+SharePriceIncrease,move pairs,6,0.6894409937888198,0.4670638861304204
+SharePriceIncrease,move pairs,7,0.6832298136645962,0.4731435008270119
+SharePriceIncrease,move pairs,8,0.6884057971014492,0.4979270665876978
+SharePriceIncrease,move pairs,9,0.6915113871635611,0.4656960643834498
+SharePriceIncrease,"hctsa, same gaps",0,0.6915113871635611,0.48240074798619104
+SharePriceIncrease,"hctsa, same gaps",1,0.6842650103519669,0.45441616808048485
+SharePriceIncrease,"hctsa, same gaps",2,0.6915113871635611,0.4656960643834498
+SharePriceIncrease,"hctsa, same gaps",3,0.6915113871635611,0.4730317497510398
+SharePriceIncrease,"hctsa, same gaps",4,0.6853002070393375,0.4788497440957458
+SharePriceIncrease,"hctsa, same gaps",5,0.6863354037267081,0.45289582145627527
+SharePriceIncrease,"hctsa, same gaps",6,0.6863354037267081,0.467816980154365
+SharePriceIncrease,"hctsa, same gaps",7,0.6821946169772257,0.4632041370796808
+SharePriceIncrease,"hctsa, same gaps",8,0.6821946169772257,0.4900112982302879
+SharePriceIncrease,"hctsa, same gaps",9,0.6884057971014492,0.459055096136852
+SharePriceIncrease,"hctsa, as shipped",0,0.6946169772256728,0.4931839402427638
+SharePriceIncrease,"hctsa, as shipped",1,0.6853002070393375,0.45995807127882604
+SharePriceIncrease,"hctsa, as shipped",2,0.6863354037267081,0.45289582145627527
+SharePriceIncrease,"hctsa, as shipped",3,0.6935817805383023,0.47893781571408783
+SharePriceIncrease,"hctsa, as shipped",4,0.6915113871635611,0.4998401534526854
+SharePriceIncrease,"hctsa, as shipped",5,0.6863354037267081,0.46049534496646277
+SharePriceIncrease,"hctsa, as shipped",6,0.6884057971014492,0.4783409013844959
+SharePriceIncrease,"hctsa, as shipped",7,0.6842650103519669,0.48049039816197664
+SharePriceIncrease,"hctsa, as shipped",8,0.6790890269151139,0.4902044902044902
+SharePriceIncrease,"hctsa, as shipped",9,0.6946169772256728,0.46734081626931095
+SharePriceIncrease,"eight, hctsa swapped in",0,0.6884057971014492,0.468935097668557
+SharePriceIncrease,"eight, hctsa swapped in",1,0.6863354037267081,0.4450033846113006
+SharePriceIncrease,"eight, hctsa swapped in",2,0.6904761904761905,0.4523300726032306
+SharePriceIncrease,"eight, hctsa swapped in",3,0.6873706004140787,0.45852419947584505
+SharePriceIncrease,"eight, hctsa swapped in",4,0.6915113871635611,0.484672724538678
+SharePriceIncrease,"eight, hctsa swapped in",5,0.6842650103519669,0.4492845727530164
+SharePriceIncrease,"eight, hctsa swapped in",6,0.6832298136645962,0.44877819548872183
+SharePriceIncrease,"eight, hctsa swapped in",7,0.6832298136645962,0.46133436354226653
+SharePriceIncrease,"eight, hctsa swapped in",8,0.6811594202898551,0.4808952536482214
+SharePriceIncrease,"eight, hctsa swapped in",9,0.6904761904761905,0.4496670382120095
+Tools,move pairs,0,0.8731343283582089,0.8740168169570601
+Tools,move pairs,1,0.8507462686567164,0.8133394383394383
+Tools,move pairs,2,0.8880597014925373,0.8727805248363734
+Tools,move pairs,3,0.8432835820895522,0.8306979458450046
+Tools,move pairs,4,0.8805970149253731,0.823315104787091
+Tools,move pairs,5,0.8731343283582089,0.8745555741897615
+Tools,move pairs,6,0.917910447761194,0.9124755278455469
+Tools,move pairs,7,0.9253731343283582,0.8822163905745996
+Tools,move pairs,8,0.8880597014925373,0.8556971175567002
+Tools,move pairs,9,0.9029850746268657,0.8757416379786648
+Tools,"hctsa, same gaps",0,0.8805970149253731,0.8779195324671253
+Tools,"hctsa, same gaps",1,0.8507462686567164,0.8315830574654104
+Tools,"hctsa, same gaps",2,0.917910447761194,0.9046051228973431
+Tools,"hctsa, same gaps",3,0.8582089552238806,0.8449952215805874
+Tools,"hctsa, same gaps",4,0.8805970149253731,0.8208888597923124
+Tools,"hctsa, same gaps",5,0.8955223880597015,0.8917348323406673
+Tools,"hctsa, same gaps",6,0.8955223880597015,0.8802745862749605
+Tools,"hctsa, same gaps",7,0.9253731343283582,0.8832127707603681
+Tools,"hctsa, same gaps",8,0.9104477611940298,0.8788300247635286
+Tools,"hctsa, same gaps",9,0.9104477611940298,0.8813325563325562
+Tools,"hctsa, as shipped",0,0.8582089552238806,0.8603113376498139
+Tools,"hctsa, as shipped",1,0.8731343283582089,0.8503037926492982
+Tools,"hctsa, as shipped",2,0.8955223880597015,0.8852225884048448
+Tools,"hctsa, as shipped",3,0.8432835820895522,0.8341293368467282
+Tools,"hctsa, as shipped",4,0.8582089552238806,0.8055204008145184
+Tools,"hctsa, as shipped",5,0.8656716417910447,0.8706799811139252
+Tools,"hctsa, as shipped",6,0.8955223880597015,0.8862701389918246
+Tools,"hctsa, as shipped",7,0.9328358208955224,0.8896045197740113
+Tools,"hctsa, as shipped",8,0.9029850746268657,0.8674026581179456
+Tools,"hctsa, as shipped",9,0.917910447761194,0.8864593698175789
+Tools,"eight, hctsa swapped in",0,0.8805970149253731,0.8796214166152938
+Tools,"eight, hctsa swapped in",1,0.8731343283582089,0.8316428722026445
+Tools,"eight, hctsa swapped in",2,0.9029850746268657,0.8881828355073138
+Tools,"eight, hctsa swapped in",3,0.8656716417910447,0.8543649939650656
+Tools,"eight, hctsa swapped in",4,0.8955223880597015,0.8349728824147429
+Tools,"eight, hctsa swapped in",5,0.8805970149253731,0.8830320006790595
+Tools,"eight, hctsa swapped in",6,0.9104477611940298,0.911379755615424
+Tools,"eight, hctsa swapped in",7,0.9402985074626866,0.8954806491885143
+Tools,"eight, hctsa swapped in",8,0.8955223880597015,0.8566833691498884
+Tools,"eight, hctsa swapped in",9,0.9328358208955224,0.9012273880523246
+AudioMNIST-DS,move pairs,0,0.892,0.8936525622402552
+AudioMNIST-DS,move pairs,1,0.883,0.8839220659483269
+AudioMNIST-DS,move pairs,2,0.8845,0.8851448068044974
+AudioMNIST-DS,move pairs,3,0.8715,0.8741452233031397
+AudioMNIST-DS,move pairs,4,0.8775,0.8786169062862494
+AudioMNIST-DS,move pairs,5,0.8775,0.8799933810526719
+AudioMNIST-DS,move pairs,6,0.8875,0.8892564956061856
+AudioMNIST-DS,move pairs,7,0.8745,0.8756807871973317
+AudioMNIST-DS,move pairs,8,0.873,0.874646395016571
+AudioMNIST-DS,move pairs,9,0.8865,0.8878516143657228
+AudioMNIST-DS,"hctsa, same gaps",0,0.8895,0.8910957504260582
+AudioMNIST-DS,"hctsa, same gaps",1,0.8765,0.8774887487937116
+AudioMNIST-DS,"hctsa, same gaps",2,0.88,0.8806359640145519
+AudioMNIST-DS,"hctsa, same gaps",3,0.8715,0.8738265764190493
+AudioMNIST-DS,"hctsa, same gaps",4,0.8755,0.8770539118523779
+AudioMNIST-DS,"hctsa, same gaps",5,0.874,0.876505968163308
+AudioMNIST-DS,"hctsa, same gaps",6,0.88,0.8813379247969577
+AudioMNIST-DS,"hctsa, same gaps",7,0.87,0.8716020454317788
+AudioMNIST-DS,"hctsa, same gaps",8,0.8665,0.868215672839761
+AudioMNIST-DS,"hctsa, same gaps",9,0.8795,0.8811126557180323
+AudioMNIST-DS,"hctsa, as shipped",0,0.8945,0.8956228259057809
+AudioMNIST-DS,"hctsa, as shipped",1,0.878,0.8789787360047328
+AudioMNIST-DS,"hctsa, as shipped",2,0.877,0.8773744932755516
+AudioMNIST-DS,"hctsa, as shipped",3,0.8695,0.8723984912168987
+AudioMNIST-DS,"hctsa, as shipped",4,0.872,0.873263984247042
+AudioMNIST-DS,"hctsa, as shipped",5,0.879,0.881112520594629
+AudioMNIST-DS,"hctsa, as shipped",6,0.88,0.8813394892554138
+AudioMNIST-DS,"hctsa, as shipped",7,0.8765,0.8781195075418504
+AudioMNIST-DS,"hctsa, as shipped",8,0.868,0.8699170200786597
+AudioMNIST-DS,"hctsa, as shipped",9,0.8785,0.8800484081441164
+AudioMNIST-DS,"eight, hctsa swapped in",0,0.898,0.8998528419447991
+AudioMNIST-DS,"eight, hctsa swapped in",1,0.893,0.8939398069418374
+AudioMNIST-DS,"eight, hctsa swapped in",2,0.8895,0.890610984580485
+AudioMNIST-DS,"eight, hctsa swapped in",3,0.8775,0.8800985140270903
+AudioMNIST-DS,"eight, hctsa swapped in",4,0.8875,0.8889722402171829
+AudioMNIST-DS,"eight, hctsa swapped in",5,0.8855,0.887318975733782
+AudioMNIST-DS,"eight, hctsa swapped in",6,0.888,0.8894643430458865
+AudioMNIST-DS,"eight, hctsa swapped in",7,0.8765,0.8787464808957477
+AudioMNIST-DS,"eight, hctsa swapped in",8,0.8855,0.8871915238432709
+AudioMNIST-DS,"eight, hctsa swapped in",9,0.8925,0.8944498442316767
+CornellWhaleChallenge,move pairs,0,0.8575,0.7588994648837071
+CornellWhaleChallenge,move pairs,1,0.8615,0.7710697448006179
+CornellWhaleChallenge,move pairs,2,0.8565,0.7613137887859895
+CornellWhaleChallenge,move pairs,3,0.8555,0.744274831112993
+CornellWhaleChallenge,move pairs,4,0.862,0.7697355796906782
+CornellWhaleChallenge,move pairs,5,0.858,0.7584360263747032
+CornellWhaleChallenge,move pairs,6,0.855,0.752248557915744
+CornellWhaleChallenge,move pairs,7,0.855,0.7575429232631713
+CornellWhaleChallenge,move pairs,8,0.853,0.7526214552926387
+CornellWhaleChallenge,move pairs,9,0.854,0.7589231460199202
+CornellWhaleChallenge,"hctsa, same gaps",0,0.8525,0.748253884677238
+CornellWhaleChallenge,"hctsa, same gaps",1,0.8645,0.7741454928066173
+CornellWhaleChallenge,"hctsa, same gaps",2,0.8525,0.7531007821683526
+CornellWhaleChallenge,"hctsa, same gaps",3,0.852,0.737159439439226
+CornellWhaleChallenge,"hctsa, same gaps",4,0.861,0.7609182116682234
+CornellWhaleChallenge,"hctsa, same gaps",5,0.854,0.747753537929402
+CornellWhaleChallenge,"hctsa, same gaps",6,0.853,0.7460258224357679
+CornellWhaleChallenge,"hctsa, same gaps",7,0.849,0.7469733149009259
+CornellWhaleChallenge,"hctsa, same gaps",8,0.849,0.742562880295149
+CornellWhaleChallenge,"hctsa, same gaps",9,0.85,0.7470301337704652
+CornellWhaleChallenge,"hctsa, as shipped",0,0.853,0.7515544746391202
+CornellWhaleChallenge,"hctsa, as shipped",1,0.8615,0.7651586090776795
+CornellWhaleChallenge,"hctsa, as shipped",2,0.856,0.7576699970213604
+CornellWhaleChallenge,"hctsa, as shipped",3,0.8595,0.7501856938192295
+CornellWhaleChallenge,"hctsa, as shipped",4,0.863,0.7704327426584558
+CornellWhaleChallenge,"hctsa, as shipped",5,0.858,0.7584360263747032
+CornellWhaleChallenge,"hctsa, as shipped",6,0.8505,0.7419957191998761
+CornellWhaleChallenge,"hctsa, as shipped",7,0.8505,0.7481442484864438
+CornellWhaleChallenge,"hctsa, as shipped",8,0.851,0.7465279431678222
+CornellWhaleChallenge,"hctsa, as shipped",9,0.857,0.7598672720922109
+CornellWhaleChallenge,"eight, hctsa swapped in",0,0.87,0.7853425272780111
+CornellWhaleChallenge,"eight, hctsa swapped in",1,0.8695,0.7860654860924123
+CornellWhaleChallenge,"eight, hctsa swapped in",2,0.8695,0.785626195329033
+CornellWhaleChallenge,"eight, hctsa swapped in",3,0.8575,0.7529686023093536
+CornellWhaleChallenge,"eight, hctsa swapped in",4,0.8695,0.7860654860924123
+CornellWhaleChallenge,"eight, hctsa swapped in",5,0.8625,0.7717727736537809
+CornellWhaleChallenge,"eight, hctsa swapped in",6,0.866,0.7754597628922123
+CornellWhaleChallenge,"eight, hctsa swapped in",7,0.864,0.775435259306227
+CornellWhaleChallenge,"eight, hctsa swapped in",8,0.8565,0.7587699114635144
+CornellWhaleChallenge,"eight, hctsa swapped in",9,0.8565,0.7647540019483614
+FruitFlies,move pairs,0,0.859,0.7907107491751141
+FruitFlies,move pairs,1,0.8785,0.8162287545076986
+FruitFlies,move pairs,2,0.8835,0.8224039164981036
+FruitFlies,move pairs,3,0.87,0.8091205086623043
+FruitFlies,move pairs,4,0.8755,0.8211911629222883
+FruitFlies,move pairs,5,0.8725,0.8065123266305213
+FruitFlies,move pairs,6,0.8805,0.8219033525519666
+FruitFlies,move pairs,7,0.882,0.8245328891240922
+FruitFlies,move pairs,8,0.8745,0.8095969907087447
+FruitFlies,move pairs,9,0.882,0.8284533096728476
+FruitFlies,"hctsa, same gaps",0,0.8665,0.7994713428231686
+FruitFlies,"hctsa, same gaps",1,0.88,0.8185795290948262
+FruitFlies,"hctsa, same gaps",2,0.886,0.8273070737778149
+FruitFlies,"hctsa, same gaps",3,0.874,0.811699640014302
+FruitFlies,"hctsa, same gaps",4,0.8785,0.8248004247821408
+FruitFlies,"hctsa, same gaps",5,0.872,0.8075587921663111
+FruitFlies,"hctsa, same gaps",6,0.878,0.8159479987504025
+FruitFlies,"hctsa, same gaps",7,0.8825,0.8217448673739961
+FruitFlies,"hctsa, same gaps",8,0.8785,0.8149806991617714
+FruitFlies,"hctsa, same gaps",9,0.876,0.8178321709028132
+FruitFlies,"hctsa, as shipped",0,0.8615,0.7929055760789264
+FruitFlies,"hctsa, as shipped",1,0.879,0.8183681344342725
+FruitFlies,"hctsa, as shipped",2,0.8785,0.8163379909519352
+FruitFlies,"hctsa, as shipped",3,0.872,0.8125899439268597
+FruitFlies,"hctsa, as shipped",4,0.872,0.8153134908334053
+FruitFlies,"hctsa, as shipped",5,0.869,0.8022823853959483
+FruitFlies,"hctsa, as shipped",6,0.8735,0.8110022277846674
+FruitFlies,"hctsa, as shipped",7,0.8715,0.8090074864736229
+FruitFlies,"hctsa, as shipped",8,0.8705,0.8033483051928582
+FruitFlies,"hctsa, as shipped",9,0.8795,0.8241711494745022
+FruitFlies,"eight, hctsa swapped in",0,0.872,0.8060904068957483
+FruitFlies,"eight, hctsa swapped in",1,0.891,0.8336332619960919
+FruitFlies,"eight, hctsa swapped in",2,0.8905,0.83123685221382
+FruitFlies,"eight, hctsa swapped in",3,0.8815,0.8219957820450158
+FruitFlies,"eight, hctsa swapped in",4,0.8885,0.8371818067358818
+FruitFlies,"eight, hctsa swapped in",5,0.8835,0.8236141973767436
+FruitFlies,"eight, hctsa swapped in",6,0.884,0.8251624812354162
+FruitFlies,"eight, hctsa swapped in",7,0.894,0.8403776376647688
+FruitFlies,"eight, hctsa swapped in",8,0.882,0.8178652461898362
+FruitFlies,"eight, hctsa swapped in",9,0.8885,0.8338923408119232
+InsectSound,move pairs,0,0.6975,0.6954463423122759
+InsectSound,move pairs,1,0.685,0.6820683357815721
+InsectSound,move pairs,2,0.6885,0.6859507154710635
+InsectSound,move pairs,3,0.688,0.6853638661116631
+InsectSound,move pairs,4,0.6915,0.6892910926889867
+InsectSound,move pairs,5,0.698,0.6939038014048969
+InsectSound,move pairs,6,0.7005,0.6985035156028705
+InsectSound,move pairs,7,0.685,0.6836058715733526
+InsectSound,move pairs,8,0.6925,0.6902932849968338
+InsectSound,move pairs,9,0.682,0.6791129979370879
+InsectSound,"hctsa, same gaps",0,0.7015,0.698654368857956
+InsectSound,"hctsa, same gaps",1,0.6885,0.6852398048741286
+InsectSound,"hctsa, same gaps",2,0.6885,0.6863412483062642
+InsectSound,"hctsa, same gaps",3,0.6955,0.6929728889195645
+InsectSound,"hctsa, same gaps",4,0.696,0.6937501743681216
+InsectSound,"hctsa, same gaps",5,0.7,0.6959279903638558
+InsectSound,"hctsa, same gaps",6,0.7085,0.706975211323463
+InsectSound,"hctsa, same gaps",7,0.684,0.6829613182725865
+InsectSound,"hctsa, same gaps",8,0.702,0.6992024651298364
+InsectSound,"hctsa, same gaps",9,0.6875,0.6844179063737094
+InsectSound,"hctsa, as shipped",0,0.692,0.688860640378117
+InsectSound,"hctsa, as shipped",1,0.6865,0.6841446449861064
+InsectSound,"hctsa, as shipped",2,0.6895,0.6863117295062574
+InsectSound,"hctsa, as shipped",3,0.6885,0.6856787933554113
+InsectSound,"hctsa, as shipped",4,0.6925,0.689870680491736
+InsectSound,"hctsa, as shipped",5,0.689,0.6841883861513287
+InsectSound,"hctsa, as shipped",6,0.703,0.7006835026422877
+InsectSound,"hctsa, as shipped",7,0.6745,0.6723828876935135
+InsectSound,"hctsa, as shipped",8,0.695,0.6923719104314625
+InsectSound,"hctsa, as shipped",9,0.676,0.6726559561288418
+InsectSound,"eight, hctsa swapped in",0,0.713,0.7102027945760521
+InsectSound,"eight, hctsa swapped in",1,0.7,0.6981268949851804
+InsectSound,"eight, hctsa swapped in",2,0.7005,0.6978777087641822
+InsectSound,"eight, hctsa swapped in",3,0.7075,0.7050581257186088
+InsectSound,"eight, hctsa swapped in",4,0.71,0.7082814260559276
+InsectSound,"eight, hctsa swapped in",5,0.716,0.7121892856821934
+InsectSound,"eight, hctsa swapped in",6,0.7025,0.7002242363249708
+InsectSound,"eight, hctsa swapped in",7,0.695,0.69327032576468
+InsectSound,"eight, hctsa swapped in",8,0.7095,0.706211075721643
+InsectSound,"eight, hctsa swapped in",9,0.701,0.6975514131776938
+LakeIce,move pairs,0,0.9805,0.9790055388397342
+LakeIce,move pairs,1,0.979,0.9768201586086313
+LakeIce,move pairs,2,0.9845,0.983594359673987
+LakeIce,move pairs,3,0.9785,0.9774879414394478
+LakeIce,move pairs,4,0.978,0.9762489965245532
+LakeIce,move pairs,5,0.9765,0.9745318223164291
+LakeIce,move pairs,6,0.9835,0.9826997104529517
+LakeIce,move pairs,7,0.983,0.9819941394956829
+LakeIce,move pairs,8,0.982,0.9809394004253374
+LakeIce,move pairs,9,0.98,0.9793062129942786
+LakeIce,"hctsa, same gaps",0,0.9815,0.9797264485935315
+LakeIce,"hctsa, same gaps",1,0.9785,0.9762296052534675
+LakeIce,"hctsa, same gaps",2,0.9885,0.9873777291047491
+LakeIce,"hctsa, same gaps",3,0.9825,0.9813125260346802
+LakeIce,"hctsa, same gaps",4,0.982,0.980439904711213
+LakeIce,"hctsa, same gaps",5,0.979,0.9767860783691386
+LakeIce,"hctsa, same gaps",6,0.986,0.985101321276483
+LakeIce,"hctsa, same gaps",7,0.984,0.9834818564985155
+LakeIce,"hctsa, same gaps",8,0.9865,0.9854480568233822
+LakeIce,"hctsa, same gaps",9,0.982,0.9814652174306732
+LakeIce,"hctsa, as shipped",0,0.9835,0.9819273134604903
+LakeIce,"hctsa, as shipped",1,0.981,0.9794148345169654
+LakeIce,"hctsa, as shipped",2,0.9865,0.9855089303672026
+LakeIce,"hctsa, as shipped",3,0.982,0.9808596421206209
+LakeIce,"hctsa, as shipped",4,0.98,0.9779395695521883
+LakeIce,"hctsa, as shipped",5,0.9785,0.9763315411738372
+LakeIce,"hctsa, as shipped",6,0.985,0.9842148649351374
+LakeIce,"hctsa, as shipped",7,0.9825,0.9812287027164553
+LakeIce,"hctsa, as shipped",8,0.9845,0.9835844026843045
+LakeIce,"hctsa, as shipped",9,0.9845,0.9840364385636251
+LakeIce,"eight, hctsa swapped in",0,0.979,0.9771299165970193
+LakeIce,"eight, hctsa swapped in",1,0.9745,0.9720322709347649
+LakeIce,"eight, hctsa swapped in",2,0.9855,0.9848567823893412
+LakeIce,"eight, hctsa swapped in",3,0.9785,0.9771681818114
+LakeIce,"eight, hctsa swapped in",4,0.977,0.9749751164023968
+LakeIce,"eight, hctsa swapped in",5,0.9755,0.9731372167479454
+LakeIce,"eight, hctsa swapped in",6,0.981,0.979504773883867
+LakeIce,"eight, hctsa swapped in",7,0.9815,0.9803707405991826
+LakeIce,"eight, hctsa swapped in",8,0.981,0.9799416660820981
+LakeIce,"eight, hctsa swapped in",9,0.981,0.9802129553862691
+Pedestrian,move pairs,0,0.573,0.44826314312473275
+Pedestrian,move pairs,1,0.558,0.43629611452876926
+Pedestrian,move pairs,2,0.5645,0.44114011553232385
+Pedestrian,move pairs,3,0.566,0.45141901036769194
+Pedestrian,move pairs,4,0.563,0.4460396880208952
+Pedestrian,move pairs,5,0.5595,0.4338166896357057
+Pedestrian,move pairs,6,0.563,0.45710839941337855
+Pedestrian,move pairs,7,0.57,0.4508131521575768
+Pedestrian,move pairs,8,0.5785,0.4552222019914998
+Pedestrian,move pairs,9,0.5575,0.4339120145151305
+Pedestrian,"hctsa, same gaps",0,0.559,0.4264863487006775
+Pedestrian,"hctsa, same gaps",1,0.56,0.4291511023626157
+Pedestrian,"hctsa, same gaps",2,0.5725,0.45955011194071876
+Pedestrian,"hctsa, same gaps",3,0.5745,0.4497280848435198
+Pedestrian,"hctsa, same gaps",4,0.5545,0.4322891258634242
+Pedestrian,"hctsa, same gaps",5,0.5485,0.42618491486771876
+Pedestrian,"hctsa, same gaps",6,0.5585,0.4353940296673647
+Pedestrian,"hctsa, same gaps",7,0.576,0.45348857889914923
+Pedestrian,"hctsa, same gaps",8,0.5825,0.4525582577517065
+Pedestrian,"hctsa, same gaps",9,0.5515,0.42740062749189733
+Pedestrian,"hctsa, as shipped",0,0.574,0.4519896033617053
+Pedestrian,"hctsa, as shipped",1,0.5575,0.4375283130168209
+Pedestrian,"hctsa, as shipped",2,0.5605,0.4355306695523627
+Pedestrian,"hctsa, as shipped",3,0.573,0.44635118761535125
+Pedestrian,"hctsa, as shipped",4,0.563,0.4448038571983645
+Pedestrian,"hctsa, as shipped",5,0.561,0.44377572933005327
+Pedestrian,"hctsa, as shipped",6,0.57,0.45179060283419525
+Pedestrian,"hctsa, as shipped",7,0.578,0.4534587433521058
+Pedestrian,"hctsa, as shipped",8,0.585,0.45042807965962744
+Pedestrian,"hctsa, as shipped",9,0.5595,0.4243912457925162
+Pedestrian,"eight, hctsa swapped in",0,0.566,0.4365831665574176
+Pedestrian,"eight, hctsa swapped in",1,0.56,0.4372269350722885
+Pedestrian,"eight, hctsa swapped in",2,0.5625,0.44569999522138853
+Pedestrian,"eight, hctsa swapped in",3,0.5725,0.4423068612635399
+Pedestrian,"eight, hctsa swapped in",4,0.5685,0.4438780527118622
+Pedestrian,"eight, hctsa swapped in",5,0.563,0.432799444132922
+Pedestrian,"eight, hctsa swapped in",6,0.564,0.44859734441820825
+Pedestrian,"eight, hctsa swapped in",7,0.5775,0.4495549387972589
+Pedestrian,"eight, hctsa swapped in",8,0.58,0.45234514642601426
+Pedestrian,"eight, hctsa swapped in",9,0.563,0.43531987643744097
+Traffic,move pairs,0,0.4705,0.45129961448473793
+Traffic,move pairs,1,0.477,0.4596503351157985
+Traffic,move pairs,2,0.493,0.4733413296299299
+Traffic,move pairs,3,0.4795,0.4632211002852013
+Traffic,move pairs,4,0.483,0.464855132378049
+Traffic,move pairs,5,0.48,0.46260336899206916
+Traffic,move pairs,6,0.4875,0.4691489877987333
+Traffic,move pairs,7,0.476,0.45622729239785065
+Traffic,move pairs,8,0.4885,0.47009161845210656
+Traffic,move pairs,9,0.4645,0.44739545989899304
+Traffic,"hctsa, same gaps",0,0.4765,0.4552088739404883
+Traffic,"hctsa, same gaps",1,0.4795,0.4615272363723867
+Traffic,"hctsa, same gaps",2,0.4935,0.4732993712475774
+Traffic,"hctsa, same gaps",3,0.4855,0.4693714039278415
+Traffic,"hctsa, same gaps",4,0.4815,0.4635038727106591
+Traffic,"hctsa, same gaps",5,0.473,0.45724396558295866
+Traffic,"hctsa, same gaps",6,0.483,0.4605439632348527
+Traffic,"hctsa, same gaps",7,0.4905,0.46976431390246487
+Traffic,"hctsa, same gaps",8,0.4925,0.47311349524486357
+Traffic,"hctsa, same gaps",9,0.487,0.4669823395270308
+Traffic,"hctsa, as shipped",0,0.4775,0.45765217683428017
+Traffic,"hctsa, as shipped",1,0.48,0.4611831578935755
+Traffic,"hctsa, as shipped",2,0.4945,0.4726693811958253
+Traffic,"hctsa, as shipped",3,0.4795,0.4635102425033145
+Traffic,"hctsa, as shipped",4,0.481,0.46082310859609776
+Traffic,"hctsa, as shipped",5,0.481,0.4637723421972685
+Traffic,"hctsa, as shipped",6,0.482,0.46290234112968515
+Traffic,"hctsa, as shipped",7,0.4785,0.4580704269788803
+Traffic,"hctsa, as shipped",8,0.4925,0.47312666397796344
+Traffic,"hctsa, as shipped",9,0.478,0.4596898544286186
+Traffic,"eight, hctsa swapped in",0,0.4875,0.466212519053878
+Traffic,"eight, hctsa swapped in",1,0.4835,0.4658742581528446
+Traffic,"eight, hctsa swapped in",2,0.482,0.45902453366894047
+Traffic,"eight, hctsa swapped in",3,0.482,0.4657711899975289
+Traffic,"eight, hctsa swapped in",4,0.481,0.4604663274868197
+Traffic,"eight, hctsa swapped in",5,0.484,0.4688850877976872
+Traffic,"eight, hctsa swapped in",6,0.486,0.46441626227715116
+Traffic,"eight, hctsa swapped in",7,0.486,0.4645138207507813
+Traffic,"eight, hctsa swapped in",8,0.4995,0.4808435317003819
+Traffic,"eight, hctsa swapped in",9,0.4875,0.47114204572121116
+WhaleSounds,move pairs,0,0.556,0.39252274688474154
+WhaleSounds,move pairs,1,0.553,0.3852812238663512
+WhaleSounds,move pairs,2,0.558,0.3737603611685385
+WhaleSounds,move pairs,3,0.5795,0.3939338482614885
+WhaleSounds,move pairs,4,0.563,0.3737282610349704
+WhaleSounds,move pairs,5,0.5675,0.39622720711236625
+WhaleSounds,move pairs,6,0.566,0.3902231344374086
+WhaleSounds,move pairs,7,0.5645,0.37729331745337513
+WhaleSounds,move pairs,8,0.5475,0.3749972623785159
+WhaleSounds,move pairs,9,0.573,0.40085977459501854
+WhaleSounds,"hctsa, same gaps",0,0.5645,0.3897950042056465
+WhaleSounds,"hctsa, same gaps",1,0.5675,0.3920220329788811
+WhaleSounds,"hctsa, same gaps",2,0.564,0.3898282470998527
+WhaleSounds,"hctsa, same gaps",3,0.57,0.38756871408878146
+WhaleSounds,"hctsa, same gaps",4,0.5605,0.3723643733896854
+WhaleSounds,"hctsa, same gaps",5,0.5645,0.3864739360423298
+WhaleSounds,"hctsa, same gaps",6,0.5615,0.37614120470928236
+WhaleSounds,"hctsa, same gaps",7,0.559,0.3666518450274572
+WhaleSounds,"hctsa, same gaps",8,0.547,0.3711307064067275
+WhaleSounds,"hctsa, same gaps",9,0.575,0.39455929912090926
+WhaleSounds,"hctsa, as shipped",0,0.5725,0.39801638523813354
+WhaleSounds,"hctsa, as shipped",1,0.56,0.38726180650880937
+WhaleSounds,"hctsa, as shipped",2,0.5515,0.36806211143370654
+WhaleSounds,"hctsa, as shipped",3,0.576,0.396186074564144
+WhaleSounds,"hctsa, as shipped",4,0.572,0.3754031376620087
+WhaleSounds,"hctsa, as shipped",5,0.555,0.37874138597155604
+WhaleSounds,"hctsa, as shipped",6,0.5705,0.3843391968000488
+WhaleSounds,"hctsa, as shipped",7,0.561,0.3762778569442742
+WhaleSounds,"hctsa, as shipped",8,0.5425,0.3754831544835987
+WhaleSounds,"hctsa, as shipped",9,0.573,0.39616707629593456
+WhaleSounds,"eight, hctsa swapped in",0,0.5735,0.4027481302375329
+WhaleSounds,"eight, hctsa swapped in",1,0.5655,0.3863643724088695
+WhaleSounds,"eight, hctsa swapped in",2,0.559,0.37281928975963047
+WhaleSounds,"eight, hctsa swapped in",3,0.577,0.39122905483302245
+WhaleSounds,"eight, hctsa swapped in",4,0.579,0.37822943227111466
+WhaleSounds,"eight, hctsa swapped in",5,0.577,0.3897190440286523
+WhaleSounds,"eight, hctsa swapped in",6,0.576,0.38619998928481236
+WhaleSounds,"eight, hctsa swapped in",7,0.573,0.39601724739888533
+WhaleSounds,"eight, hctsa swapped in",8,0.554,0.37981741619592835
+WhaleSounds,"eight, hctsa swapped in",9,0.5645,0.38008105197883446
