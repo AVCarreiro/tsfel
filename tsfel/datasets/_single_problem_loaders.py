@@ -52,7 +52,7 @@ def load_biopluxecg(use_cache=True) -> pd.Series:
 
     Notes
     -----
-    The signal is sampled at 1000 Hz and has a duration of 10 s.
+    The signal is sampled at 100 Hz and has a duration of 10 s.
 
     Examples
     --------
@@ -140,7 +140,7 @@ def load_ucihar(use_cache=True, data_modality=None) -> (list[pd.DataFrame], np.n
 
     Notes
     -----
-    The signal is sampled at 100 Hz, and it's divided in short fixed-size
+    The signal is sampled at 50 Hz, and it's divided in short fixed-size
     windows.
 
     .. versionadded:: 0.1.8
