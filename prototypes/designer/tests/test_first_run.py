@@ -9,6 +9,7 @@ import matplotlib
 import pytest
 from tsfel_designer import SandboxError, check_setup, demo
 from tsfel_designer import setup_check as module
+from tsfel_designer.__main__ import main
 
 NOTEBOOK = Path(__file__).parent.parent / "first_run.ipynb"
 
@@ -54,7 +55,37 @@ def test_key(monkeypatch):
     assert setup.ready and "my-secret-key" not in str(setup)
 
 
-@pytest.mark.parametrize("model", ["name", "unknown_provider:m"])
+@pytest.mark.parametrize(
+    ("model", "variables", "key"),
+    [
+        ("openai:m", {"OPENAI_API_KEY": "KEY-1", "OPENAI_BASE_URL": "/v1"}, "KEY-1"),
+        ("anthropic:m", {"ANTHROPIC_API_KEY": "KEY-2", "ANTHROPIC_BASE_URL": ""}, "KEY-2"),
+        ("local:m:8b", {"LOCAL_MODEL_KEY": "KEY-3", "LOCAL_MODEL_URL": "/v1"}, "KEY-3"),
+        # The key of OpenAI must not go to a local server
+        ("local:m:8b", {"OPENAI_API_KEY": "KEY-1", "LOCAL_MODEL_URL": "/v1"}, "none"),
+    ],
+)
+def test_call_with_each_provider(server, monkeypatch, capsys, model, variables, key):
+    pytest.importorskip("any_llm")
+    for name, text in variables.items():
+        monkeypatch.setenv(name, text if name.endswith("_KEY") else server.url + text)
+    monkeypatch.setattr(sys, "argv", ["tsfel_designer", model, "--call", "--sandbox", "process"])
+    with pytest.raises(SystemExit) as end:
+        main()
+    text = capsys.readouterr().out
+    assert end.value.code == 0 and "it answered" in text and "KEY-1" not in text
+    ((_, headers, body),) = server.received
+    # Anthropic takes the key in one of two headers, depending on the version of its package
+    assert headers.get("authorization") == f"Bearer {key}" or headers.get("x-api-key") == key
+    assert json.loads(body)["model"] == model.partition(":")[2]
+
+
+def test_local_model_without_address(server):
+    setup = check_setup("local:m", sandbox="process")
+    assert states(setup)["Model"] == "missing" and "LOCAL_MODEL_URL" in str(setup)
+
+
+@pytest.mark.parametrize("model", ["name", "openai:", "unknown_provider:m"])
 def test_wrong_model(model):
     assert states(check_setup(model, sandbox="process"))["Model"] == "missing"
 

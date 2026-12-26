@@ -8,6 +8,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from .models import find_model, make_model
 from .sandbox import CodeError, DockerSandbox, ProcessSandbox, SandboxError, _docker
 
 INSTALL = "pip install tsfel-designer[ai,plots], from the address in the README"
@@ -86,13 +87,15 @@ def _check_model(add, model, options, call):
         add(
             "Model",
             "optional",
-            "none was given. Try check_setup('anthropic:MODEL'), or start with the demo, which needs none",
+            "none was given. Try check_setup('openai:MODEL'), or start with the demo, which needs none",
         )
         return
     if not callable(model):
-        provider, separator, name = model.partition(":")
-        if not separator:
-            add("Model", "missing", f"it must look like 'provider:model', but it is {model!r}")
+        local = model.startswith("local:")
+        try:
+            provider, _, options = find_model(model, options)
+        except ValueError as error:
+            add("Model", "missing", str(error))
             return
         if not importlib.util.find_spec("any_llm"):
             add("Model", "missing", f"any-llm is not installed: {INSTALL}")
@@ -114,7 +117,11 @@ def _check_model(add, model, options, call):
         variable = about.ENV_API_KEY_NAME
         # Some providers accept several variables, separated by a slash
         names = [part.strip() for part in str(variable or "").split("/") if part.strip() not in ("", "None")]
-        if "api_key" in options or not names:
+        if local:
+            add("Address", "ready", options["api_base"])
+            key = "none is set. If your server needs one, set LOCAL_MODEL_KEY"
+            add("Key", "ready", key if options["api_key"] == "none" else "found for the local model")
+        elif "api_key" in options or not names:
             add("Key", "ready", "given in model_options" if "api_key" in options else f"{provider} needs none")
         elif any(os.environ.get(name) for name in names):
             add("Key", "ready", f"found in {next(name for name in names if os.environ.get(name))}")
@@ -128,8 +135,6 @@ def _check_model(add, model, options, call):
     if not call:
         add("Model", "optional", "not contacted. Use call=True, or --call, to send one short message")
         return
-    from .models import make_model
-
     try:
         make_model(model, options)([{"role": "user", "content": "Answer with the word ready."}])
         add("Model", "ready", "it answered")

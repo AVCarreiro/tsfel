@@ -12,11 +12,11 @@ pip install "tsfel-designer[ai,plots] @ git+https://github.com/avcarreiro/tsfel@
 key or Docker. Then check what your own run needs:
 
 ```
-python -m tsfel_designer anthropic:claude-opus-5-6
+python -m tsfel_designer openai:gpt-6.2-sol
 ```
 
 This tells whether the packages, the key and Docker are ready, and how to get what is missing. It sends nothing, unless you add `--call` to try the key with one short
-message. `--build` prepares the Docker image. In Python, use `check_setup("anthropic:claude-opus-5-6")`.
+message. `--build` prepares the Docker image. In Python, use `check_setup("openai:gpt-6.2-sol")`.
 
 ## Use it
 
@@ -32,7 +32,7 @@ task = Task(
 )
 designer = FeatureDesigner(
     task,
-    model="anthropic:claude-opus-5-6",  # the key comes from ANTHROPIC_API_KEY
+    model="openai:gpt-6.2-sol",  # the key comes from OPENAI_API_KEY, see "Choose a model"
     share="scores",  # or "signals", see below
     fs=100,
     target="classification",  # or "regression", for whole numbers such as ages
@@ -52,10 +52,23 @@ features = tsfel.FeatureSet.load("brugada_v1")
 transformer = tsfel.TSFELTransformer(["statistical", "temporal", "spectral", features], fs=100)
 ```
 
-**Other models.** `"provider:model"` goes through [any-llm](https://pypi.org/project/any-llm-sdk/). A local server that speaks the OpenAI protocol works
-with `model="openai:NAME", model_options={"api_base": "http://localhost:8000/v1", "api_key": "none"}`. Any function that takes a list of chat messages
-and returns text works too. Without a key, call `designer.start(X, y, groups)`, paste `designer.prompt()` into a chat, and give the answer to
-`designer.submit(answer)`.
+## Choose a model
+
+The same name works in `FeatureDesigner(model=...)`, in `check_setup` and after `python -m tsfel_designer`. The `ai` extra has the packages for all three.
+
+| | `model` | Environment variables |
+| --- | --- | --- |
+| OpenAI | `"openai:gpt-6.2-sol"` | `OPENAI_API_KEY` |
+| Anthropic | `"anthropic:claude-opus-5-6"` | `ANTHROPIC_API_KEY` |
+| Your own server (Ollama, LM Studio, vLLM and others that speak the protocol of OpenAI) | `"local:NAME"`, with the name that the server uses | `LOCAL_MODEL_URL`, such as `http://localhost:11434/v1` for Ollama, and `LOCAL_MODEL_KEY` if it needs one |
+
+- [OpenAI](https://developers.openai.com/api/docs/models) also has `gpt-6.3-astra`, which is stronger and costs four times as much.
+- A local model never gets the key of OpenAI or Anthropic. With `share="signals"`, use `pictures=False` if it only reads text. Give it room for at least 16,000 tokens
+  of context, because some servers cut longer prompts without an error. For [Ollama](https://docs.ollama.com/context-length), set `OLLAMA_CONTEXT_LENGTH`.
+- `model_options` goes to the provider, such as `{"reasoning_effort": "high"}`, or `{"timeout": 1800}` for a slow local model.
+- Other providers of [any-llm](https://pypi.org/project/any-llm-sdk/) work as `"provider:model"`, and so does any function that takes a list of chat messages and returns
+  text.
+- Without a key, call `designer.start(X, y, groups)`, paste `designer.prompt()` into a chat, and give the answer to `designer.submit(answer)`.
 
 ## What the model sees
 

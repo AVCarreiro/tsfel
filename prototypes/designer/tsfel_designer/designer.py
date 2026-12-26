@@ -57,10 +57,11 @@ class FeatureDesigner:
         What ``y`` is. ``"auto"`` means regression if ``y`` holds numbers with decimals, and classification otherwise. It raises an error
         for more than 10 different whole numbers, such as ages, because they can be either.
     model : str, callable or None, default=None
-        ``"provider:model"``, or a function that gets a list of chat messages and returns text. The key comes from the environment variable
-        of the provider. None means that you carry the text yourself, with :meth:`start`, :meth:`prompt` and :meth:`submit`.
+        ``"openai:MODEL"``, ``"anthropic:MODEL"``, ``"local:MODEL"`` for a server at the address in ``LOCAL_MODEL_URL``, or a function that
+        gets a list of chat messages and returns text. The key comes from the environment variable of the provider. None means that you
+        carry the text yourself, with :meth:`start`, :meth:`prompt` and :meth:`submit`.
     model_options : dict or None, default=None
-        More arguments for the provider, such as ``{"api_base": "http://localhost:8000/v1"}``.
+        More arguments for the provider, such as ``{"reasoning_effort": "high"}`` or ``{"timeout": 1800}``.
     rounds : int, default=3
         The number of rounds. 1 means no second look.
     feedback : bool, default=False

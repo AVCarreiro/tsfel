@@ -1,7 +1,5 @@
 import json
-import threading
 import warnings
-from http.server import BaseHTTPRequestHandler, HTTPServer
 
 import numpy as np
 import pytest
@@ -290,37 +288,17 @@ def test_own_template(tmp_path):
     assert task.hints == "OUR HINTS"
 
 
-def test_a_provider_by_name():
+@pytest.mark.parametrize("model", ["openai:some-model", "local:some-model"])
+def test_a_provider_by_name(server, model):
     """any-llm sends the text, the picture and the key to a server that speaks the protocol of OpenAI."""
     pytest.importorskip("any_llm")
-    received = []
-
-    class Handler(BaseHTTPRequestHandler):
-        def do_POST(self):
-            received.append(
-                (self.headers["Authorization"], self.rfile.read(int(self.headers["Content-Length"])).decode())
-            )
-            message = {"role": "assistant", "content": FIRST}
-            body = {"id": "1", "object": "chat.completion", "created": 0, "model": "m"}
-            body["choices"] = [{"index": 0, "finish_reason": "stop", "message": message}]
-            body = json.dumps(body).encode()
-            self.send_response(200)
-            self.send_header("Content-Type", "application/json")
-            self.send_header("Content-Length", str(len(body)))
-            self.end_headers()
-            self.wfile.write(body)
-
-        def log_message(self, *arguments):
-            pass
-
-    server = HTTPServer(("127.0.0.1", 0), Handler)
-    threading.Thread(target=server.serve_forever, daemon=True).start()
+    server.answer = FIRST
     d = designer(rounds=1, share="signals")
-    d.model = "openai:some-model"
-    d.model_options = {"api_base": f"http://127.0.0.1:{server.server_port}/v1", "api_key": "MY-KEY"}
+    d.model = model
+    d.model_options = {"api_base": f"{server.url}/v1", "api_key": "MY-KEY"}
     d.fit(*data(12))
-    server.shutdown()
-    key, body = received[0]
+    _, headers, body = server.received[0]
+    key = headers["authorization"]
     assert "MY-KEY" in key and "image_url" in body and "some-model" in body
     assert len(d.history_) == 1
     assert "MY-KEY" not in d.card() and "MY-KEY" not in json.dumps(d.messages_)
