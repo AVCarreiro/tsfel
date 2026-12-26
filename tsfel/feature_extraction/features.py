@@ -1441,7 +1441,7 @@ def mfcc(signal, fs, pre_emphasis=0.97, nfft=512, nfilt=40, num_ceps=12, cep_lif
     pre_emphasis : float
         Pre-emphasis coefficient for pre-emphasis filter application
     nfft : int
-        Number of points of fft
+        Number of points of fft. Longer signals use their own length
     nfilt : int
         Number of filters
     num_ceps: int
