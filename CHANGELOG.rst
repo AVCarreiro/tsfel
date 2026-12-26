@@ -46,6 +46,7 @@ Version 0.3.1 (unreleased)
     - ``entropy`` with ``prob="kde"`` or ``prob="gauss"`` is correct for signals with only negative values. An unknown ``prob`` raises a clear ``ValueError``
     - ``get_number_features`` counts personal features. ``add_feature_json`` did not save their number of values, so it raised a ``KeyError``
     - The complexity of a personal feature is measured for each signal length on its own. The times of shorter signals were included, which made features look faster than they are
+    - The dataset loaders raise the error of a failed download, and keep only complete datasets. They printed or ignored the error, and a partly downloaded dataset stayed in the cache
 
 - Documentation
     - Added pages on scikit-learn pipelines, the feature catalogue and moving from tsfresh

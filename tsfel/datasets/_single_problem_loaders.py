@@ -3,7 +3,10 @@
 Mainly for testing and supporting the documentation.
 """
 
+import io
 import os
+import shutil
+import tempfile
 import warnings
 import zipfile
 from pathlib import Path
@@ -14,29 +17,14 @@ import pandas as pd
 CACHE_ROOT_DIR = os.path.join(os.path.expanduser("~"), ".tsfel")
 
 
-def _download_dataset(url, cache_dir, filename):
+def _download_dataset(url):
     # Imported here, as only downloads need it and it is slow to import
     import requests
 
-    warnings.warn("Cache folder is empty. Downloading the dataset...", UserWarning)
-    Path(os.path.join(cache_dir)).mkdir(
-        parents=True,
-        exist_ok=True,
-    )
-
-    try:
-        response = requests.get(
-            url,
-            stream=True,
-            allow_redirects=False,
-        )
-
-        if response.status_code == 200:
-            with open(os.path.join(cache_dir, filename), "wb") as out_file:
-                out_file.write(response.content)
-
-    except Exception as e:
-        print(f"An error occurred: {e}")
+    warnings.warn("The dataset is not in the cache folder. Downloading it...", UserWarning)
+    response = requests.get(url)
+    response.raise_for_status()
+    return response.content
 
 
 def load_biopluxecg(use_cache=True) -> pd.Series:
@@ -67,10 +55,15 @@ def load_biopluxecg(use_cache=True) -> pd.Series:
     )
     cache_dir = os.path.join(CACHE_ROOT_DIR, "BioPluxECG")
 
-    if not os.path.exists(cache_dir) or not os.listdir(cache_dir) or not use_cache:
-        _download_dataset(REF_URL, cache_dir, "biopluxecg.txt")
+    file_path = os.path.join(cache_dir, "biopluxecg.txt")
 
-    X = np.loadtxt(os.path.join(cache_dir, "biopluxecg.txt"))[1]
+    if not os.path.exists(file_path) or not use_cache:
+        content = _download_dataset(REF_URL)
+        np.loadtxt(io.BytesIO(content))  # raises an error for a damaged file, before it is saved
+        os.makedirs(cache_dir, exist_ok=True)
+        Path(file_path).write_bytes(content)
+
+    X = np.loadtxt(file_path)[1]
     X = pd.Series(X, name="LeadII")
 
     return X
@@ -172,13 +165,17 @@ def load_ucihar(use_cache=True, data_modality=None) -> (list[pd.DataFrame], np.n
     ):
         raise ValueError("Elements of the list should be `body_acc`, `body_gyro`, or `total_acc`")
 
-    if not os.path.exists(cache_dir) or not os.listdir(cache_dir) or not use_cache:
-        _download_dataset(REF_URL, cache_dir, "ucihar.zip")
+    dataset_dir = os.path.join(cache_dir, "UCI HAR Dataset")
 
-        zip_file_path = os.path.join(cache_dir, "ucihar.zip")
-        with zipfile.ZipFile(zip_file_path, "r") as zip_ref:
-            zip_ref.extractall(cache_dir)
-            os.remove(zip_file_path)
+    if not os.path.exists(dataset_dir) or not use_cache:
+        content = _download_dataset(REF_URL)
+        os.makedirs(cache_dir, exist_ok=True)
+        # Moved when complete, so that an interrupted extraction does not count as cached
+        with tempfile.TemporaryDirectory(dir=cache_dir) as folder:
+            with zipfile.ZipFile(io.BytesIO(content)) as zip_ref:
+                zip_ref.extractall(folder)
+            shutil.rmtree(dataset_dir, ignore_errors=True)
+            os.replace(os.path.join(folder, "UCI HAR Dataset"), dataset_dir)
 
     (X_train, y_train), (X_test, y_test) = get_uci_splits(cache_dir, data_modality)
 
