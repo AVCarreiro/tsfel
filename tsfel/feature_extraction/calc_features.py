@@ -182,9 +182,11 @@ def dataset_features_extractor(main_directory, feat_dict, verbose=1, **kwargs):
             for char in invalid_char:
                 fl = fl.replace(char, "")
 
-            pathlib.Path(output_directory + fl).mkdir(parents=True, exist_ok=True)
+            # Without "..", which would lead out of the output folder
+            output_folder = pathlib.Path(output_directory, *(part for part in fl.split("/") if part not in ("", "..")))
+            output_folder.mkdir(parents=True, exist_ok=True)
             features.to_csv(
-                output_directory + fl + "/Features.csv",
+                output_folder / "Features.csv",
                 sep=",",
                 encoding="utf-8",
             )
