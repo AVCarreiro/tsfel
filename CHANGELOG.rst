@@ -9,9 +9,11 @@ Version 0.3.1 (unreleased)
 
 - Bugfixes
     - ``correlated_features`` no longer modifies the input DataFrame, and no longer raises a ``Pandas4Warning`` on pandas 3.1 or newer (`#208 <https://github.com/fraunhoferportugal/tsfel/pull/208>`_, by `Daniel Carradinha <https://github.com/Carradinha>`_)
+    - ``dataset_features_extractor`` accepts one file name as ``search_criteria``, as the documentation shows. It read the name letter by letter, found no files and saved nothing
 
 - Documentation
     - Added a two-page cheat sheet (``docs/cheatsheet``), linked from the README and the Get Started page
+    - Corrected ``time_unit`` in the ``dataset_features_extractor`` example, and the name and default of ``resample_rate`` in its docstring
 
 Version 0.3.0
 =============

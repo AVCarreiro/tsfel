@@ -3,6 +3,7 @@ import glob
 import io
 import os
 import sys
+import tempfile
 import types
 import unittest
 from pathlib import Path
@@ -241,6 +242,16 @@ class TestCalcFeatures(unittest.TestCase):
             pre_process=pre_process,
             output_directory=output_directory,
         )
+
+    def test_dataset_extractor_with_one_file_name(self):
+        with tempfile.TemporaryDirectory() as output:
+            for name, criteria in [("text", "Accelerometer.txt"), ("list", ["Accelerometer.txt"])]:
+                dataset_features_extractor(
+                    main_directory, settings3, search_criteria=criteria, output_directory=f"{output}/{name}/", verbose=0
+                )
+            text, expected = (sorted(Path(output, name).rglob("Features.csv")) for name in ("text", "list"))
+            self.assertGreater(len(expected), 0)
+            self.assertEqual([f.read_text() for f in text], [f.read_text() for f in expected])
 
     def test_in_notebook(self):
         self.assertFalse(_in_notebook())
