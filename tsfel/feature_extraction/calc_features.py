@@ -92,6 +92,19 @@ def _empty_result(func, parameters, n_samples):
     return None
 
 
+def _is_too_short(func, parameters, n_samples):
+    """Whether a feature that raised cannot be computed for any window of this length."""
+    if n_samples >= FEATURES_MIN_SIZE:
+        return False
+    try:
+        with _WARNING_FILTERS, warnings.catch_warnings(), np.errstate(all="ignore"):
+            warnings.simplefilter("ignore")
+            func(np.random.default_rng(0).standard_normal(n_samples), **parameters)
+    except _SHORT_WINDOW_ERRORS:
+        return True
+    return False
+
+
 def _is_builtin(func):
     return getattr(func, "__module__", "").startswith("tsfel.")
 
@@ -131,7 +144,7 @@ def _evaluate_feature(func, signal, parameters, feat, skipped):
         # None, for example when the autocorrelation never drops below 1/e, would turn the table into objects
         return np.nan if result is None else result
     except _SHORT_WINDOW_ERRORS:
-        if not _is_builtin(func) or len(signal) >= FEATURES_MIN_SIZE:
+        if not _is_builtin(func) or not _is_too_short(func, parameters, len(signal)):
             raise
         empty = _empty_result(func, parameters, len(signal))
         if empty is None:
