@@ -3,6 +3,7 @@ import glob
 import io
 import os
 import sys
+import tempfile
 import types
 import unittest
 from pathlib import Path
@@ -219,6 +220,19 @@ class TestCalcFeatures(unittest.TestCase):
             del tsfel_features.counting_feature
 
         np.testing.assert_array_equal(len(calls), 3)
+
+    def test_dataset_extractor_skips_other_files(self):
+        recording = pd.DataFrame({"time": np.arange(300) * 1e9 / 30, "x": np.sin(np.arange(300))})
+        with tempfile.TemporaryDirectory() as data, tempfile.TemporaryDirectory() as output:
+            recording.to_csv(Path(data, "x.csv"), header=False, index=False)
+            Path(data, "uneven.csv").write_text("1,2\n3,4,5\n")
+            Path(data, "empty.txt").touch()
+            Path(data, "notes.txt").write_text("Recorded on Monday\nLeft wrist\n")
+            with self.assertWarnsRegex(UserWarning, "not a table") as caught:
+                dataset_features_extractor(data, settings3, output_directory=output, n_jobs=None, verbose=0)
+            self.assertEqual(sum("not a table" in str(w.message) for w in caught.warnings), 2)
+            (file,) = Path(output).rglob("Features.csv")
+            self.assertEqual(pd.read_csv(file, index_col=0).shape, (2, 14))
 
     def test_get_number_features(self):
         feature_sets_size = [get_number_features(get_features_by_domain(domain)) for domain in domains]
