@@ -81,9 +81,9 @@ The following code block extracts features on data residing over ``main_director
   main_directory = '/my_root_dataset_directory/'        # The root directory of the dataset
   output_directory = '/my_output_feature_directory/'    # The resulted file from the feature extraction will be saved on this directory
 
-  data = tsfel.dataset_features_extractor(
+  tsfel.dataset_features_extractor(
                         main_directory, tsfel.get_features_by_domain(), search_criteria="Accelerometer.txt",
-                        time_unit=1e-9, resample_rate=100, window_size=250,
+                        time_unit=1e9, resample_rate=100, window_size=250,
                         output_directory=output_directory
          )
 

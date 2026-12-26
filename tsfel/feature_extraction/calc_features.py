@@ -190,17 +190,17 @@ def dataset_features_extractor(main_directory, feat_dict, verbose=1, **kwargs):
         (0 or 1 (Default))
     \**kwargs:
     See below:
-        * *search_criteria* (``list``) --
-            List of file names to compute features. (Example: 'Accelerometer.txt')
+        * *search_criteria* (``str`` or ``list``) --
+            File name, or list of file names, to compute features. (Example: 'Accelerometer.txt')
             (default: ``None``)
 
         * *time_unit* (``float``) --
-            Time unit
+            Number of timestamp units in one second, such as ``1e9`` for nanoseconds
             (default: ``1e9``)
 
-        * *resampling_rate* (``int``) --
-            Resampling rate
-            (default: ``100``)
+        * *resample_rate* (``int``) --
+            Resampling rate, in Hz
+            (default: ``30``)
 
         * *window_size* (``int``) --
             Window size in number of samples
@@ -236,6 +236,8 @@ def dataset_features_extractor(main_directory, feat_dict, verbose=1, **kwargs):
         csv file with the extracted features
     """
     search_criteria = kwargs.get("search_criteria", None)
+    if isinstance(search_criteria, str):
+        search_criteria = [search_criteria]
     time_unit = kwargs.get("time_unit", 1e9)
     resample_rate = kwargs.get("resample_rate", 30)
     window_size = kwargs.get("window_size", 100)

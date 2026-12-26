@@ -33,10 +33,12 @@ Version 0.3.1 (unreleased)
     - ``correlated_features`` no longer modifies the input DataFrame, and no longer raises a ``Pandas4Warning`` on pandas 3.1 or newer (`#208 <https://github.com/fraunhoferportugal/tsfel/pull/208>`_, by `Daniel Carradinha <https://github.com/Carradinha>`_)
     - On pandas 2, a signal whose index holds floats, such as time in seconds, is split into windows by position. It was split by index value, which gave windows of the wrong length
     - ``time_series_features_extractor`` accepts a Series whose index has no label 0, such as a slice of a longer signal. It raised a ``KeyError``
+    - ``dataset_features_extractor`` accepts one file name as ``search_criteria``, as the documentation shows. It read the name letter by letter, found no files and saved nothing
 
 - Documentation
     - Added pages on scikit-learn pipelines, the feature catalogue and moving from tsfresh
     - Added a two-page cheat sheet (``docs/cheatsheet``), linked from the README and the Get Started page
+    - Corrected ``time_unit`` in the ``dataset_features_extractor`` example, and the name and default of ``resample_rate`` in its docstring
 
 - Development
     - Added ``benchmarks/run.py``, which compares TSFEL with other feature sets on accuracy and speed
