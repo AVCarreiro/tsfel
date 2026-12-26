@@ -79,7 +79,9 @@ def signal_window_splitter(signal, window_size, overlap=0, step=None):
         raise SystemExit(
             "Invalid overlap. Choose a lower overlap value.",
         )
-    return [signal[i : i + window_size] for i in range(0, len(signal) - window_size + 1, step)]
+    # Plain slicing goes by label, not by position, when a pandas index holds floats such as seconds
+    rows = signal.iloc if isinstance(signal, (pd.DataFrame, pd.Series)) else signal
+    return [rows[i : i + window_size] for i in range(0, len(signal) - window_size + 1, step)]
 
 
 def merge_time_series(data, fs_resample, time_unit):

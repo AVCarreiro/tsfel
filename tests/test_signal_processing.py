@@ -43,6 +43,15 @@ class SignalProcessingTestCase(unittest.TestCase):
             self.assertIsInstance(features_name_to_drop, list)
             self.assertEqual(len(features_name_to_drop), expected_n_features)
 
+    def test_windows_of_a_signal_indexed_in_seconds(self):
+        values = np.arange(1000.0)
+        for overlap in (0, 0.5):
+            expected = tsfel.signal_window_splitter(values, 100, overlap)
+            for signal in (pd.Series(values, index=values / 100), pd.DataFrame({"x": values}, index=values / 100)):
+                with self.subTest(overlap=overlap, type=type(signal).__name__):
+                    windows = tsfel.signal_window_splitter(signal, 100, overlap)
+                    np.testing.assert_array_equal([np.ravel(w) for w in windows], expected)
+
     @staticmethod
     def generate_univariate_correlated_dataset(num_features: int = 10, num_redundant: int = 5) -> pd.DataFrame:
         """Generate a synthetic dataset with correlated features.
