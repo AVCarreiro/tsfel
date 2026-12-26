@@ -4,8 +4,8 @@ An AI model writes a few features for your task and takes a critical second look
 The interface may still change, and nothing here is part of the `tsfel` package.
 
 ```
-pip install "tsfel @ git+https://github.com/avcarreiro/tsfel@claude/ai-feature-designer"
-pip install "tsfel-designer[ai,plots] @ git+https://github.com/avcarreiro/tsfel@claude/ai-feature-designer#subdirectory=prototypes/designer"
+pip install "tsfel @ git+https://github.com/avcarreiro/tsfel@integration"
+pip install "tsfel-designer[ai,plots] @ git+https://github.com/avcarreiro/tsfel@integration#subdirectory=prototypes/designer"
 ```
 
 **Start with [first_run.ipynb](first_run.ipynb).** It goes from signals to a saved feature set in about a minute, with made-up data and prepared answers, so it needs no model,
