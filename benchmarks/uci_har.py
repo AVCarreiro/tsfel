@@ -9,7 +9,7 @@ from joblib import Parallel, delayed
 from sklearn.model_selection import GroupKFold
 from ucr import MODELS, score
 
-FEATURE_SETS = ["TSFEL", "TSFEL raw+diff", "catch22", "catch22 raw+diff", "tsfresh"]
+FEATURE_SETS = ["TSFEL", "TSFEL raw+diff", "TSFEL raw+diff+shape", "catch22", "catch22 raw+diff", "tsfresh"]
 
 
 def main():
