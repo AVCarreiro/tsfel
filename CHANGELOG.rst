@@ -9,6 +9,7 @@ Version 0.3.1 (unreleased)
 
 - Bugfixes
     - ``correlated_features`` no longer modifies the input DataFrame, and no longer raises a ``Pandas4Warning`` on pandas 3.1 or newer (`#208 <https://github.com/fraunhoferportugal/tsfel/pull/208>`_, by `Daniel Carradinha <https://github.com/Carradinha>`_)
+    - The dataset loaders raise the error of a failed download, and keep only complete datasets. They printed or ignored the error, and a partly downloaded dataset stayed in the cache
 
 - Documentation
     - Added a two-page cheat sheet (``docs/cheatsheet``), linked from the README and the Get Started page
