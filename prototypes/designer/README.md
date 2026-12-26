@@ -122,3 +122,5 @@ sandbox with `DockerSandbox().extract(features, X, fs)`. `review=True` shows the
 ```
 pytest prototypes/designer/tests
 ```
+
+They also run with the tests of TSFEL, with `pytest` alone.

@@ -234,7 +234,7 @@ class FeatureDesigner:
         self._classifies = classifies
         self._classes = np.unique(y) if self._classifies else None
         self._sandbox = make_sandbox(self.sandbox)
-        self._names = list(self.task.channels or range(X.shape[2]))
+        self._names = list(range(X.shape[2]) if self.task.channels is None else self.task.channels)
         if len(self._names) != X.shape[2]:
             raise ValueError(f"The task has {len(self._names)} channels, but the windows have {X.shape[2]}.")
         self._extractor = tsfel.TSFELTransformer(self.baseline, fs=self.fs, channel_names=self._names, n_jobs=-1)
@@ -560,6 +560,8 @@ class FeatureDesigner:
         groups = np.asarray(groups)
         if self._classifies and set(y) - set(self._classes):
             raise ValueError("The test data has classes that the training data does not have.")
+        if self._classifies and self.metric is None and (missing := set(self._classes) - set(y)):
+            raise ValueError(f"The test data has no windows of {sorted(map(str, missing))}, so there is no score.")
         key = hashlib.sha256(X.tobytes()).hexdigest()
         design = hashlib.sha256(self.feature_set_.code.encode()).hexdigest()
         if self._compared.setdefault(key, design) != design:

@@ -120,7 +120,8 @@ tsfel = ["feature_extraction/features.json", "feature_extraction/feature_propert
 [tool.pytest.ini_options]
 minversion = "8.0"
 addopts = ["-vv", "-ra", "--strict-config", "--strict-markers"]
-testpaths = ["tests"]
+testpaths = ["tests", "prototypes/designer/tests"]
+pythonpath = ["prototypes/designer"]
 xfail_strict = true
 log_level = "INFO"
 markers = ["network: tests that download data from the internet"]

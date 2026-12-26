@@ -125,6 +125,24 @@ def test_select_relevant_p_values(rng, ties):
     np.testing.assert_allclose(SelectRelevant().fit(X, target).pvalues_, spearman)
 
 
+def test_select_relevant_asks_what_whole_numbers_are(rng):
+    age = rng.permutation(60)
+    X = rng.standard_normal((60, 40))
+    X[:, 30] = age + rng.standard_normal(60)
+    with pytest.raises(ValueError, match="60 different whole numbers"):
+        SelectRelevant().fit(X, age)
+    assert SelectRelevant(task="regression").fit(X, age).support_[30]
+    SelectRelevant(task="classification").fit(X, age % 12)
+    SelectRelevant().fit(X, (age % 12).astype(str))  # text is always a class
+
+
+@pytest.mark.parametrize("names", [["x", "y"], np.array(["x", "y"]), pd.Index(["x", "y"])])
+def test_channel_names_of_any_type(rng, names):
+    windows = rng.standard_normal((4, 50, 2))
+    transformer = TSFELTransformer("temporal", fs=100, channel_names=names).fit(windows)
+    assert {name[:2] for name in transformer.get_feature_names_out()} == {"x_", "y_"}
+
+
 def test_select_relevant_limits_false_discoveries(rng):
     y = np.repeat([0, 1], 50)
     shares = []

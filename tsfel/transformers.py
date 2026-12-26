@@ -203,7 +203,7 @@ class TSFELTransformer(_AllowsMissingValues, TransformerMixin, BaseEstimator):
             windows, names = list(X), None
 
         n_channels = 1 if windows[0].ndim == 1 else windows[0].shape[1]
-        names = list(self.channel_names or names or range(n_channels))
+        names = list(names or range(n_channels)) if self.channel_names is None else list(self.channel_names)
         if len(names) != n_channels:
             raise ValueError(f"channel_names has {len(names)} names, but the windows have {n_channels} channels.")
         if reset:
@@ -301,7 +301,8 @@ class SelectRelevant(_AllowsMissingValues, SelectorMixin, BaseEstimator):
         The expected share of irrelevant features among the ones that are kept.
     task : {"auto", "classification", "regression"}, default="auto"
         What ``y`` is. ``"auto"`` means regression if ``y`` holds numbers with decimals, and
-        classification otherwise.
+        classification otherwise. It raises an error for more than 10 different whole numbers, which
+        may be classes or a quantity such as an age.
     min_features : int, default=10
         The number of features with the lowest p-values that are kept in any case. With little
         training data, no feature may pass the test, and the next step of a pipeline would fail.
@@ -342,6 +343,11 @@ class SelectRelevant(_AllowsMissingValues, SelectorMixin, BaseEstimator):
         task = self.task
         if task == "auto":
             task = "regression" if type_of_target(y).startswith("continuous") else "classification"
+            if task == "classification" and np.issubdtype(y.dtype, np.number) and len(np.unique(y)) > 10:
+                raise ValueError(
+                    f"y has {len(np.unique(y))} different whole numbers. Pass task='regression' if they are a quantity, "
+                    "or task='classification' if each one is a class."
+                )
         if task == "classification":
             y = np.unique(y, return_inverse=True)[1]
             test = _kruskal

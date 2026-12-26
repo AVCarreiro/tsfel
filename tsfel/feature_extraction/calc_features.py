@@ -898,7 +898,8 @@ def _stack_windows(signal, n_windows, window_size, overlap, step=None):
     """The windows signal_window_splitter makes from a NumPy or pandas signal, as one array.
 
     Slicing the array directly is much faster than converting each window
-    (often a DataFrame) separately. Returns None for other inputs.
+    (often a DataFrame) separately. The array is a read-only view of one copy of the signal, so
+    overlapping windows take no extra memory. Returns None for other inputs.
     """
     if not isinstance(signal, (np.ndarray, pd.DataFrame, pd.Series)):
         return None
@@ -907,10 +908,10 @@ def _stack_windows(signal, n_windows, window_size, overlap, step=None):
     except (TypeError, ValueError):
         return None
     step = window_step(window_size, overlap, step)
-    starts = np.arange(n_windows) * step
-    if array.ndim not in (1, 2) or n_windows == 0 or starts[-1] + window_size > len(array):
+    if array.ndim not in (1, 2) or n_windows == 0 or (n_windows - 1) * step + window_size > len(array):
         return None
-    return np.stack([array[i : i + window_size] for i in starts])
+    windows = np.lib.stride_tricks.sliding_window_view(array, window_size, axis=0)[::step][:n_windows]
+    return np.moveaxis(windows, -1, 1)
 
 
 def _extract_windows_batched(
@@ -1039,7 +1040,11 @@ def _extract_windows_batched(
     offsets = np.cumsum([0] + [len(feature_names) for _, feature_names in layout])
     n_windows = len(data)
     table = np.empty((n_windows, len(names)))
-    incomplete = ~np.isfinite(data).all(axis=1).reshape(n_windows, n_axes)
+    # Blocks that fit in the processor's cache are faster than all windows at once, and keep the
+    # memory use independent of the number of windows
+    block = max(1, _BLOCK_SAMPLES // shape[0])
+    blocks = [slice(i, min(i + block, n_windows)) for i in range(0, n_windows, block)]
+    incomplete = np.concatenate([~np.isfinite(data[rows]).all(axis=1) for rows in blocks]).reshape(n_windows, n_axes)
 
     def extract(rows):
         """Fill the rows of the table for some of the windows."""
@@ -1086,10 +1091,6 @@ def _extract_windows_batched(
             values[empty] = np.nan
             table[rows, columns] = values
 
-    # Blocks that fit in the processor's cache are faster than all windows at once, and keep the
-    # memory use independent of the number of windows
-    block = max(1, _BLOCK_SAMPLES // shape[0])
-    blocks = [slice(i, min(i + block, n_windows)) for i in range(0, n_windows, block)]
     with tqdm(total=n_windows, desc="Extracting features", unit="window", disable=verbose != 1) as progress:
         if n_threads == 1 or len(blocks) == 1:
             for rows in blocks:

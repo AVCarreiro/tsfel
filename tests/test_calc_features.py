@@ -5,6 +5,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import tracemalloc
 import types
 import unittest
 import warnings
@@ -569,6 +570,17 @@ if __name__ == "__main__":
             signal_window_splitter(x, 100, 0.5, step=10)
         with self.assertRaisesRegex(ValueError, "needs a window_size"):
             time_series_features_extractor(config, x, step=10, **kwargs)
+
+    def test_overlapping_windows_are_not_copied(self):
+        x = np.random.default_rng(0).standard_normal(20000)
+        config = {"statistical": {"Min": get_features_by_domain("statistical")["statistical"]["Min"]}}
+        tracemalloc.start()
+        try:
+            time_series_features_extractor(config, x, fs=100, window_size=1000, step=1, verbose=0, n_jobs=None)
+            peak = tracemalloc.get_traced_memory()[1]
+        finally:
+            tracemalloc.stop()
+        self.assertLess(peak, 50e6)  # all windows together are 152 MB
 
     def test_representations(self):
         signal = pd.DataFrame(np.random.default_rng(0).standard_normal((600, 2)).cumsum(axis=0), columns=["a", "b"])

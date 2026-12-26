@@ -255,6 +255,16 @@ def test_test_data_is_protected():
         d.compare(*test, draws=20)
 
 
+def test_test_data_needs_every_class():
+    d = designer(FIRST, rounds=1).fit(*data(12))
+    X, y, groups = data(12, seed=1)
+    some = y == "step"
+    with pytest.raises(ValueError, match=r"no windows of \['flat'\]"):
+        d.compare(X[some], y[some], groups[some])
+    d.metric = lambda y, values: values.mean()  # a metric of the user may not need them all
+    d.compare(X[some], y[some], groups[some], draws=20)
+
+
 def test_windows_with_their_own_class():
     X, y, _ = data(12)
     groups = np.tile(np.arange(12), 3)
