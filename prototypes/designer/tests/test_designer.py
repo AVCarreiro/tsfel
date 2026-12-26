@@ -211,6 +211,26 @@ def test_regression():
     assert report.scores["final"] > report.scores["TSFEL"]
 
 
+def test_whole_number_targets():
+    X, size, groups = data(24, numbers=True)
+    ages = np.repeat(np.arange(40, 64), 3)
+    with pytest.raises(ValueError, match="24 different whole numbers"):
+        designer().start(X, ages, groups)
+    d = designer(target="regression", estimator=small_forest(numbers=True)).start(X, ages, groups)
+    assert "The target is a number." in d.prompt()
+    d = designer(target="classification").start(X, ages % 12, np.arange(len(X)))
+    assert "Class 11:" in d.prompt()
+
+
+def test_missing_values_stop_before_the_model_is_asked():
+    d = designer(FIRST)
+    X, y, groups = data(12)
+    X[4, 7, 1] = np.nan
+    with pytest.raises(ValueError, match=r"missing or infinite values, such as \[4\]"):
+        d.fit(X, y, groups)
+    assert not d.model.asked
+
+
 def test_own_estimator_and_metric():
     def accuracy(y, values):
         return accuracy_score(y, np.array(["flat", "step"])[values.argmax(axis=1)])

@@ -72,7 +72,8 @@ def get_features_by_domain(domain=None, json_path=None):
         return dict_features
     else:
         if domain == "all":
-            domain = ["statistical", "temporal", "spectral", "fractal", "shape"]
+            # Files saved with an older version do not have the newer domains
+            domain = [d for d in valid_domains if d in dict_features]
 
         if isinstance(domain, str):
             domain = [domain]

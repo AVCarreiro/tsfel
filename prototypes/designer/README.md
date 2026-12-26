@@ -35,6 +35,7 @@ designer = FeatureDesigner(
     model="anthropic:claude-opus-5-6",  # the key comes from ANTHROPIC_API_KEY
     share="scores",  # or "signals", see below
     fs=100,
+    target="classification",  # or "regression", for whole numbers such as ages
     rounds=3,  # the first round and two critical second looks
 )
 designer.fit(X_train, y_train, groups=person_train)  # windows of shape (windows, samples, channels)
@@ -113,7 +114,7 @@ sandbox with `DockerSandbox().extract(features, X, fs)`. `review=True` shows the
 
 - The loop has not been tried with a real key. It ran from start to end on 18 datasets with Claude helpers in place of the model, and with a local server that imitates
   a provider.
-- Windows must have the same length.
+- Windows must have the same length, and training windows may not have missing values.
 - The model may see signals or scores of the training people, so the cross-validated scores can be too good. Only `compare` is fair, and only once.
 
 ## Tests
