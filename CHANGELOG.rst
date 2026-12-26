@@ -52,6 +52,7 @@ Version 0.3.1 (unreleased)
 
 - Development
     - Added ``benchmarks/run.py``, which compares TSFEL with other feature sets on accuracy and speed
+    - Corrected the sampling frequencies in the docstrings of ``load_biopluxecg`` (100 Hz) and ``load_ucihar`` (50 Hz)
 
 Version 0.3.0
 =============
