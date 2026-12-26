@@ -103,7 +103,7 @@ def get_features_by_tag(tag=None, json_path=None):
         json_path = tsfel.__path__[0] + "/feature_extraction/features.json"
 
         if tag not in ["audio", "inertial", "ecg", "eeg", "emg", None]:
-            raise SystemExit(
+            raise ValueError(
                 "No valid tag. Choose: audio, inertial, ecg, eeg, emg or None.",
             )
     features_tag = {}
