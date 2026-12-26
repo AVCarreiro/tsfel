@@ -140,13 +140,14 @@ def dataset_features_extractor(main_directory, feat_dict, verbose=1, **kwargs):
                     key = c.split(os.sep)[-1].split(".")[0]
                     try:
                         data_file = pd.read_csv(c, header=None)
-                    except pd.io.common.CParserError:
+                    except (pd.errors.ParserError, pd.errors.EmptyDataError) as error:
+                        warnings.warn(f"Skipped {c}, which is not a table: {error}", stacklevel=2)
                         continue
 
-                    if np.dtype("O") in np.array(data_file.dtypes):
+                    if not all(pd.api.types.is_numeric_dtype(dtype) for dtype in data_file.dtypes):
                         continue
 
-                    sensor_data[key] = pd.read_csv(c, header=None)
+                    sensor_data[key] = data_file
 
             if not sensor_data:
                 continue
