@@ -25,6 +25,7 @@ Version 0.3.1 (unreleased)
 
     - Windows with missing or infinite values, and windows too short for a feature, no longer stop the extraction. The features that cannot be computed are NaN, and one warning lists them. Personal features still receive the signal as it is
     - Passing a 2D array with more channels than samples gives a warning, because it is often a set of windows
+    - ``merge_time_series`` and ``dataset_features_extractor`` resample to exactly the requested sampling frequency. It was slightly lower, by one part in the number of samples, so the features of resampled data change slightly
 
 - Bugfixes
     - A script that extracts features in parallel without ``if __name__ == "__main__":`` no longer runs forever. It raises an error that explains the fix
