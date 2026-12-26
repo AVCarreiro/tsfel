@@ -1,3 +1,5 @@
+import json
+
 import tsfel
 
 FEATURES_JSON = tsfel.__path__[0] + "/feature_extraction/features.json"
@@ -25,3 +27,12 @@ settings9 = tsfel.get_features_by_tag("eeg")
 settings10 = tsfel.get_features_by_tag("emg")
 
 settings11 = tsfel.get_features_by_tag(None)
+
+
+def test_all_domains_of_an_older_file(tmp_path):
+    older = {domain: features for domain, features in settings0.items() if domain != "shape"}
+    path = tmp_path / "features.json"
+    path.write_text(json.dumps(older))
+    config = tsfel.get_features_by_domain("all", json_path=path)
+    assert list(config) == ["statistical", "temporal", "spectral", "fractal"]
+    assert "shape" in tsfel.get_features_by_domain("all")
