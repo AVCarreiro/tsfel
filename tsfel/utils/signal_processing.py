@@ -43,7 +43,7 @@ def merge_time_series(data, fs_resample, time_unit):
     fs_resample :
         resample sampling frequency
     time_unit :
-        time unit in seconds
+        number of timestamp units in one second, such as 1e9 for nanoseconds
 
     Returns
     -------
