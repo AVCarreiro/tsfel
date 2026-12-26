@@ -440,7 +440,7 @@ def entropy(signal, prob="standard"):
     signal : nd-array
         Input from which entropy is computed
     prob : string
-        Probability function (kde or gaussian functions are available)
+        Probability function: ``"standard"``, ``"kde"`` or ``"gauss"``
 
     Returns
     -------
@@ -460,6 +460,8 @@ def entropy(signal, prob="standard"):
         p = kde(signal)
     elif prob == "gauss":
         p = gaussian(signal)
+    else:
+        raise ValueError(f"prob must be 'standard', 'kde' or 'gauss'. Got {prob!r}.")
 
     if np.sum(p) == 0:
         return 0.0

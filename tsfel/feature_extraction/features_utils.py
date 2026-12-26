@@ -283,21 +283,11 @@ def create_xx(features):
         range of features amplitude
     """
 
-    features_ = np.copy(features)
+    min_f, max_f = np.min(features), np.max(features)
+    if min_f == max_f:
+        max_f = min_f + 10
 
-    if max(features_) < 0:
-        max_f = -max(features_)
-        min_f = min(features_)
-    else:
-        min_f = min(features_)
-        max_f = max(features_)
-
-    if min(features_) == max(features_):
-        xx = np.linspace(min_f, min_f + 10, len(features_))
-    else:
-        xx = np.linspace(min_f, max_f, len(features_))
-
-    return xx
+    return np.linspace(min_f, max_f, len(features))
 
 
 def kde(features):
