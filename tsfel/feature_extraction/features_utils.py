@@ -100,7 +100,7 @@ def filterbank(signal, fs, pre_emphasis=0.97, nfft=512, nfilt=40):
     pre_emphasis : float
         Pre-emphasis coefficient for pre-emphasis filter application
     nfft : int
-        Number of points of fft
+        Number of points of fft. Longer signals use their own length
     nfilt : int
         Number of filters
 
@@ -114,6 +114,9 @@ def filterbank(signal, fs, pre_emphasis=0.97, nfft=512, nfilt=40):
     # According to the references it is needed the application of a window function such as
     # hann window. However if the signal windows don't have overlap, we will lose information,
     # as the application of a hann window will overshadow the windows signal edges.
+
+    # A shorter FFT would leave out the end of the signal
+    nfft = max(nfft, len(signal))
 
     # pre-emphasis filter to amplify the high frequencies
 
