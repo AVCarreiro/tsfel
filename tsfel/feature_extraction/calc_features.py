@@ -819,6 +819,9 @@ def _extract_table(config, timeseries, fs, *, n_jobs, verbose, features_path, na
             cpu_count = mp.cpu_count() if n_jobs == -1 else n_jobs
             # Starting a process is expensive, so never start more than there are windows
             cpu_count = max(1, min(cpu_count, len(timeseries)))
+            if sys.platform == "win32":
+                # ProcessPoolExecutor does not accept more on Windows
+                cpu_count = min(cpu_count, 61)
             # Sending windows in batches cuts the per-window inter-process overhead,
             # while about four batches per process keep the progress bar and the load balanced
             chunksize = max(1, len(timeseries) // (4 * cpu_count))

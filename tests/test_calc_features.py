@@ -260,6 +260,11 @@ class TestCalcFeatures(unittest.TestCase):
             output_directory=output_directory,
         )
 
+    def test_errors_in_worker_processes_are_raised(self):
+        config = {"statistical": {"Mean": {"function": "tsfel.calc_mean", "parameters": {"wrong": 1}, "use": "yes"}}}
+        with self.assertRaisesRegex(TypeError, "wrong"):
+            time_series_features_extractor(config, windows, fs=resample_rate, verbose=0, n_jobs=2)
+
     def test_in_notebook(self):
         self.assertFalse(_in_notebook())
 
@@ -440,7 +445,25 @@ tsfel.time_series_features_extractor(
             }
         # The first set runs without workers, the second needs them
         self.assertEqual(runs["statistical"].returncode, 0, runs["statistical"].stderr)
+        self.assertEqual(runs["fractal"].returncode, 1)
         self.assertIn("if __name__ == '__main__':", runs["fractal"].stderr)
+
+    def test_script_with_main_guard(self):
+        script = """
+import numpy as np
+import tsfel
+
+if __name__ == "__main__":
+    config = tsfel.get_features_by_domain("fractal")
+    features = tsfel.time_series_features_extractor(config, list(np.random.rand(4, 200)), fs=100, verbose=0, n_jobs=2)
+    print(len(features))
+"""
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "script.py"
+            path.write_text(script)
+            run = subprocess.run([sys.executable, path], capture_output=True, text=True, timeout=100)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertEqual(run.stdout.strip(), "4")
 
     def test_warns_when_windows_look_like_channels(self):
         config = {"statistical": {"Mean": get_features_by_domain("statistical")["statistical"]["Mean"]}}
