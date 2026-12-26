@@ -260,7 +260,7 @@ def time_series_features_extractor(
     n_jobs : int, optional
         The number of jobs to run in parallel.
             - ``None`` means 1 unless in a :obj:`joblib.parallel_backend` context.
-            - ``-1`` means using all available processors.
+            - ``-1`` means using all available processors, ``-2`` all but one, and so on.
             - default: ``None`` on Windows, ``-1`` for other systems
     verbose : int, default=1
         The verbosity mode. 0 means silent, and 1 means showing a progress bar.
@@ -315,7 +315,7 @@ def time_series_features_extractor(
         timeseries = signal_window_splitter(timeseries, window_size, overlap)
 
     if len(timeseries) == 0:
-        raise SystemExit(
+        raise ValueError(
             "Empty signal windows. Please check window size input parameter.",
         )
 
@@ -329,9 +329,9 @@ def time_series_features_extractor(
 
     # more than one window
     if isinstance(timeseries, list):
-        if isinstance(n_jobs, int):
+        if isinstance(n_jobs, numbers.Integral):
             # Determine number of processes
-            cpu_count = mp.cpu_count() if n_jobs == -1 else n_jobs
+            cpu_count = n_jobs if n_jobs >= 0 else max(1, mp.cpu_count() + 1 + n_jobs)
 
             ctx = mp.get_context("spawn")
             pool = ctx.Pool(cpu_count)
@@ -371,7 +371,7 @@ def time_series_features_extractor(
                     axis=0,
                 )
         else:
-            raise SystemExit(
+            raise ValueError(
                 "n_jobs value is not valid. Choose an integer value or None for no multiprocessing.",
             )
     # single window

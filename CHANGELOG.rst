@@ -6,6 +6,7 @@ Version 0.3.1 (unreleased)
 ==========================
 - Changes
     - Feature extraction is about twice as fast for single-axis input, which computed every feature twice. Thanks to Madson Dias (`#189 <https://github.com/fraunhoferportugal/tsfel/pull/189>`_)
+    - Invalid arguments raise a ``ValueError`` instead of ``SystemExit``, which closed programs that handle errors. ``window_size`` and ``n_jobs`` accept NumPy integers, and ``n_jobs`` accepts ``-2`` and lower, as in scikit-learn
 
 - Bugfixes
     - ``correlated_features`` no longer modifies the input DataFrame, and no longer raises a ``Pandas4Warning`` on pandas 3.1 or newer (`#208 <https://github.com/fraunhoferportugal/tsfel/pull/208>`_, by `Daniel Carradinha <https://github.com/Carradinha>`_)
