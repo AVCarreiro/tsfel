@@ -242,6 +242,13 @@ class TestCalcFeatures(unittest.TestCase):
             output_directory=output_directory,
         )
 
+    def test_input_series_with_its_own_index(self):
+        # A slice of a longer signal has no label 0
+        signal = data_new.iloc[:, 0]
+        expected = time_series_features_extractor(settings3, signal[100:].values, fs=resample_rate, verbose=0)
+        features = time_series_features_extractor(settings3, signal[100:], fs=resample_rate, verbose=0)
+        pd.testing.assert_frame_equal(features, expected)
+
     def test_in_notebook(self):
         self.assertFalse(_in_notebook())
 
