@@ -38,6 +38,7 @@ Version 0.3.1 (unreleased)
     - ``dataset_features_extractor`` keeps the folder names in the output. It removed spaces and some other characters, so the features of ``a b`` and ``ab`` overwrote each other
     - ``dataset_features_extractor`` skips a recording whose sensors have no time in common, with the same warning. It raised a ``ValueError``
     - ``time_series_features_extractor`` raises an error for a list of signals with ``window_size``. It split the list instead of each signal, which gave a wrong table
+    - ``ecdf_percentile``, ``ecdf_percentile_count`` and ``ecdf_slope`` treat only constant signals as constant. They also did so for signals whose first and last values are equal
 
 - Documentation
     - Added pages on scikit-learn pipelines, the feature catalogue and moving from tsfresh
