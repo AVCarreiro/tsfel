@@ -98,12 +98,12 @@ test = [
     "colorednoise>=2.2",
     "polars>=1.0",  # tables that the extractors accept, but do not need
     "pyarrow>=17",
+    "matplotlib>=3.10",  # pictures in the tests of the designer
 ]
 dev = [
     { include-group = "test" },
     "ipython>=9.0",
     "ipykernel>=7.0",  # run the notebooks in VS Code, PyCharm or JupyterLab
-    "matplotlib>=3.10",
     "seaborn>=0.13",
     "statsmodels>=0.14",  # ACF scripts in tests/ compare against statsmodels
     "pre-commit>=4.0",
