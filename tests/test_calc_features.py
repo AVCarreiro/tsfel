@@ -282,6 +282,16 @@ class TestCalcFeatures(unittest.TestCase):
             self.assertGreater(len(expected), 0)
             self.assertEqual([f.read_text() for f in text], [f.read_text() for f in expected])
 
+    def test_dataset_extractor_skips_short_recordings(self):
+        recording = pd.DataFrame({"time": np.arange(300) * 1e9 / 30, "x": np.sin(np.arange(300))})
+        with tempfile.TemporaryDirectory() as data, tempfile.TemporaryDirectory() as output:
+            for folder, n_samples in [("a", 300), ("b", 50), ("c", 300)]:
+                Path(data, folder).mkdir()
+                recording[:n_samples].to_csv(Path(data, folder, "x.csv"), header=False, index=False)
+            with self.assertWarnsRegex(UserWarning, "fewer than one window of 100"):
+                dataset_features_extractor(data, settings3, output_directory=output, n_jobs=None, verbose=0)
+            self.assertEqual(sorted(f.parent.name for f in Path(output).rglob("Features.csv")), ["a", "c"])
+
     def test_in_notebook(self):
         self.assertFalse(_in_notebook())
 
