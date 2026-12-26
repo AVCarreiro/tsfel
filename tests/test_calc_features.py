@@ -184,6 +184,16 @@ class TestCalcFeatures(unittest.TestCase):
             (1, 6),
         )
 
+    def test_list_of_recordings_with_window_size(self):
+        # The list was split instead of each recording, which gave a wrong table
+        recording = data_new.values[:, 0]
+        kwargs = {"fs": resample_rate, "window_size": window_size, "n_jobs": None, "verbose": 0}
+        for signal in (recording, data_new):
+            with self.subTest(type=type(signal)), self.assertRaisesRegex(ValueError, "a list of signals"):
+                time_series_features_extractor(settings3, [signal] * window_size, **kwargs)
+        expected = time_series_features_extractor(settings3, recording, **kwargs)
+        pd.testing.assert_frame_equal(time_series_features_extractor(settings3, recording.tolist(), **kwargs), expected)
+
     def test_low_sampling_frequency(self):
         # At low sampling frequency, rounding to 2 decimals gave duplicate frequency names and pandas raised
         features = time_series_features_extractor(settings4, data_new.values[:, 0], fs=1, n_jobs=n_jobs)

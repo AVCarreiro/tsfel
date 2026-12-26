@@ -502,6 +502,11 @@ def time_series_features_extractor(
 
     unsplit = None
     if window_size is not None:
+        if isinstance(timeseries, list) and np.ndim(timeseries[0]) > 0:
+            raise ValueError(
+                "window_size splits one signal, but this is a list of signals. Extract each signal on its own, "
+                "or pass one signal with several channels as an array or a DataFrame.",
+            )
         unsplit = timeseries
         timeseries = signal_window_splitter(timeseries, window_size, overlap, step)
 
