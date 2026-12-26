@@ -43,6 +43,15 @@ class SignalProcessingTestCase(unittest.TestCase):
             self.assertIsInstance(features_name_to_drop, list)
             self.assertEqual(len(features_name_to_drop), expected_n_features)
 
+    def test_resampling_keeps_the_sampling_frequency(self):
+        time = np.arange(301) / 100
+        data = {"x": pd.DataFrame({"time": time * 1e9, "seconds": time})}
+        for fs in (100, 50, 200):
+            with self.subTest(fs=fs):
+                seconds = tsfel.merge_time_series(data, fs, 1e9)["x1"]
+                self.assertEqual(len(seconds), 3 * fs)
+                np.testing.assert_allclose(np.diff(seconds), 1 / fs)
+
     @staticmethod
     def generate_univariate_correlated_dataset(num_features: int = 10, num_redundant: int = 5) -> pd.DataFrame:
         """Generate a synthetic dataset with correlated features.

@@ -55,7 +55,8 @@ def merge_time_series(data, fs_resample, time_unit):
     sensors_time = np.array([[dn.iloc[0, 0], dn.iloc[-1, 0]] for k, dn in data.items()])
     t0 = np.max(sensors_time[:, 0])
     tn = np.min(sensors_time[:, 1])
-    x_new = np.linspace(t0, tn, int((tn - t0) / ((1 / fs_resample) * time_unit)))
+    step = (1 / fs_resample) * time_unit
+    x_new = t0 + np.arange(int((tn - t0) / step)) * step
 
     # interpolation
     data_new = np.copy(x_new.reshape(len(x_new), 1))

@@ -6,6 +6,7 @@ Version 0.3.1 (unreleased)
 ==========================
 - Changes
     - Feature extraction is about twice as fast for single-axis input, which computed every feature twice. Thanks to Madson Dias (`#189 <https://github.com/fraunhoferportugal/tsfel/pull/189>`_)
+    - ``merge_time_series`` and ``dataset_features_extractor`` resample to exactly the requested sampling frequency. It was slightly lower, by one part in the number of samples, so the features of resampled data change slightly
 
 - Bugfixes
     - ``correlated_features`` no longer modifies the input DataFrame, and no longer raises a ``Pandas4Warning`` on pandas 3.1 or newer (`#208 <https://github.com/fraunhoferportugal/tsfel/pull/208>`_, by `Daniel Carradinha <https://github.com/Carradinha>`_)
