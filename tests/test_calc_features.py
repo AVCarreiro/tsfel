@@ -3,6 +3,7 @@ import glob
 import io
 import os
 import sys
+import tempfile
 import types
 import unittest
 from pathlib import Path
@@ -20,6 +21,7 @@ from tsfel.feature_extraction.calc_features import (
 )
 from tsfel.feature_extraction.features_settings import get_features_by_domain, get_number_features, load_json
 from tsfel.utils.add_personal_features import add_feature_json
+from tsfel.utils.calculate_complexity import compute_complexity
 from tsfel.utils.signal_processing import merge_time_series, signal_window_splitter
 
 
@@ -251,6 +253,24 @@ class TestCalcFeatures(unittest.TestCase):
                 fake_ipython = types.SimpleNamespace(get_ipython=type(shell, (), {}))
                 with mock.patch.dict(sys.modules, {"IPython": fake_ipython}):
                     self.assertEqual(_in_notebook(), expected)
+
+    def test_complexity_times_each_length_on_its_own(self):
+        clock = [0.0]
+
+        def extract(config, signal, fs, **kwargs):
+            clock[0] += len(signal)
+
+        with (
+            tempfile.TemporaryDirectory() as folder,
+            mock.patch("tsfel.feature_extraction.calc_features.calc_window_features", extract),
+            mock.patch("tsfel.utils.calculate_complexity.time.time", lambda: clock[0]),
+            mock.patch("tsfel.utils.calculate_complexity.find_best_curve", return_value="linear") as find_best_curve,
+        ):
+            path = os.path.join(folder, "features.json")
+            Path(path).write_text('{"statistical": {"feature": {}}}')
+            compute_complexity("feature", "statistical", path)
+        lengths, times = find_best_curve.call_args.args
+        np.testing.assert_array_equal(times, lengths.astype(int))
 
     def test_progress_bar(self):
         # tqdm writes the bar to stderr and verbose=0 silences it. One window shows a bar over the

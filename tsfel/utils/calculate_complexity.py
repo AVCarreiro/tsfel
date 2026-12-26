@@ -118,13 +118,14 @@ def compute_complexity(feature, domain, json_path, **kwargs):
     one_feat_dict = {domain: {feature: dictionary[domain][feature]}}
 
     t = np.logspace(3.0, 5.0, 6)
-    signal, s = [], []
+    signal = []
     f = 0.05
     x = np.arange(0, t[-1] + 1, 1)
     fs = 100
     wave = np.sin(2 * np.pi * f * x / fs)
 
     for ti in t:
+        s = []
         for _ in range(20):
             start = time.time()
             calc_window_features(
