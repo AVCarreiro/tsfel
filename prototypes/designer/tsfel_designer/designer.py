@@ -53,6 +53,9 @@ class FeatureDesigner:
         sent.
     fs : float
         Sampling frequency of the signals.
+    target : {"auto", "classification", "regression"}, default="auto"
+        What ``y`` is. ``"auto"`` means regression if ``y`` holds numbers with decimals, and classification otherwise. It raises an error
+        for more than 10 different whole numbers, such as ages, because they can be either.
     model : str, callable or None, default=None
         ``"provider:model"``, or a function that gets a list of chat messages and returns text. The key comes from the environment variable
         of the provider. None means that you carry the text yourself, with :meth:`start`, :meth:`prompt` and :meth:`submit`.
@@ -105,6 +108,7 @@ class FeatureDesigner:
         *,
         share,
         fs,
+        target="auto",
         model=None,
         model_options=None,
         rounds=3,
@@ -123,9 +127,12 @@ class FeatureDesigner:
     ):
         if share not in ("scores", "signals"):
             raise ValueError(f"share must be 'scores' or 'signals'. Got {share!r}.")
+        if target not in ("auto", "classification", "regression"):
+            raise ValueError(f"target must be 'auto', 'classification' or 'regression'. Got {target!r}.")
         self.task = Task(task) if isinstance(task, str) else task
         self.share = share
         self.fs = fs
+        self.target = target
         self.model = model
         self.model_options = model_options
         self.rounds = rounds
@@ -210,8 +217,21 @@ class FeatureDesigner:
         groups = np.asarray(groups)
         if not len(X) == len(y) == len(groups):
             raise ValueError("X, y and groups need the same length.")
+        bad = np.flatnonzero(~np.isfinite(X).all(axis=(1, 2)))
+        if len(bad):
+            raise ValueError(
+                f"{len(bad)} windows have missing or infinite values, such as {bad[:10].tolist()}. Interpolate or drop them first."
+            )
+        classifies = self.target == "classification"
+        if self.target == "auto":
+            classifies = not type_of_target(y).startswith("continuous")
+            if classifies and np.issubdtype(y.dtype, np.number) and len(np.unique(y)) > 10:
+                raise ValueError(
+                    f"y has {len(np.unique(y))} different whole numbers. Pass target='regression' to predict the number, "
+                    "or target='classification' if each one is a class."
+                )
         self._X, self._y, self._groups = X, y, groups
-        self._classifies = not type_of_target(y).startswith("continuous")
+        self._classifies = classifies
         self._classes = np.unique(y) if self._classifies else None
         self._sandbox = make_sandbox(self.sandbox)
         self._names = list(self.task.channels or range(X.shape[2]))
