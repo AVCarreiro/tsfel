@@ -157,6 +157,14 @@ def dataset_features_extractor(main_directory, feat_dict, verbose=1, **kwargs):
 
             windows = signal_window_splitter(data_new, window_size, overlap)
 
+            if not windows:
+                warnings.warn(
+                    f"Skipped {fl}: its recording has {len(data_new)} samples after resampling, "
+                    f"fewer than one window of {window_size}.",
+                    stacklevel=2,
+                )
+                continue
+
             if features_path:
                 features = time_series_features_extractor(
                     feat_dict,
