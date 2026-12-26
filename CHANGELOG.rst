@@ -12,6 +12,7 @@ Version 0.3.1 (unreleased)
 
 - Documentation
     - Added a two-page cheat sheet (``docs/cheatsheet``), linked from the README and the Get Started page
+    - Corrected the sampling frequencies in the docstrings of ``load_biopluxecg`` (100 Hz) and ``load_ucihar`` (50 Hz)
 
 Version 0.3.0
 =============
