@@ -2,7 +2,9 @@ import contextlib
 import glob
 import io
 import os
+import shutil
 import sys
+import tempfile
 import types
 import unittest
 from pathlib import Path
@@ -188,7 +190,8 @@ class TestCalcFeatures(unittest.TestCase):
     def test_personal_features(self):
         # personal features
         settings1 = load_json(personal_path_json)
-        add_feature_json(personal_features_path, personal_path_json)
+        with tempfile.TemporaryDirectory() as folder:  # a copy, because the function changes the file
+            add_feature_json(personal_features_path, shutil.copy(personal_path_json, folder))
         features7 = time_series_features_extractor(
             settings1,
             data_new.values[:, 0],
