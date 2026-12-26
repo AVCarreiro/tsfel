@@ -9,6 +9,7 @@ Version 0.3.1 (unreleased)
 
 - Bugfixes
     - ``correlated_features`` no longer modifies the input DataFrame, and no longer raises a ``Pandas4Warning`` on pandas 3.1 or newer (`#208 <https://github.com/fraunhoferportugal/tsfel/pull/208>`_, by `Daniel Carradinha <https://github.com/Carradinha>`_)
+    - ``dataset_features_extractor`` saves the features inside ``output_directory`` when ``main_directory`` is a relative path. Without a slash at the end of ``output_directory``, or with ``..`` in ``main_directory``, they were saved beside it
 
 - Documentation
     - Added a two-page cheat sheet (``docs/cheatsheet``), linked from the README and the Get Started page
