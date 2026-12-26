@@ -303,6 +303,17 @@ class TestCalcFeatures(unittest.TestCase):
             dataset_features_extractor(data, settings3, output_directory=output, n_jobs=None, verbose=0)
             self.assertEqual({f.parent.name for f in Path(output).rglob("Features.csv")}, set(folders))
 
+    def test_dataset_extractor_skips_sensors_without_common_time(self):
+        with tempfile.TemporaryDirectory() as data, tempfile.TemporaryDirectory() as output:
+            for folder, delay in [("a", 0), ("b", 60), ("c", 0)]:
+                Path(data, folder).mkdir()
+                for name, start in [("x", 0), ("y", delay)]:
+                    recording = pd.DataFrame({"time": (start + np.arange(300) / 30) * 1e9, "x": np.sin(np.arange(300))})
+                    recording.to_csv(Path(data, folder, f"{name}.csv"), header=False, index=False)
+            with self.assertWarnsRegex(UserWarning, "0 samples after resampling"):
+                dataset_features_extractor(data, settings3, output_directory=output, n_jobs=None, verbose=0)
+            self.assertEqual(sorted(f.parent.name for f in Path(output).rglob("Features.csv")), ["a", "c"])
+
     def test_in_notebook(self):
         self.assertFalse(_in_notebook())
 
