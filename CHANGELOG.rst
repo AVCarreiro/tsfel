@@ -9,6 +9,7 @@ Version 0.3.1 (unreleased)
 
 - Bugfixes
     - ``correlated_features`` no longer modifies the input DataFrame, and no longer raises a ``Pandas4Warning`` on pandas 3.1 or newer (`#208 <https://github.com/fraunhoferportugal/tsfel/pull/208>`_, by `Daniel Carradinha <https://github.com/Carradinha>`_)
+    - ``time_series_features_extractor`` raises an error for a list of signals with ``window_size``. It split the list instead of each signal, which gave a wrong table
 
 - Documentation
     - Added a two-page cheat sheet (``docs/cheatsheet``), linked from the README and the Get Started page
