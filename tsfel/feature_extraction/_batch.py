@@ -16,11 +16,15 @@ single-window function instead (for cases that are rare and awkward to
 vectorize, such as ties at a threshold).
 """
 
+from functools import lru_cache
+
 import numpy as np
 import pywt
 import scipy
 
+from tsfel.constants import FEATURES_MIN_SIZE
 from tsfel.feature_extraction.features_utils import (
+    _SAMPLE_ENTROPY_BRUTE_FORCE_MAX_SIZE,
     _energy_position,
     _fourier_shape,
     _mel_filters,
@@ -29,6 +33,7 @@ from tsfel.feature_extraction.features_utils import (
     _segment_mean,
     _standardise,
     safe_eval_string,
+    sample_entropy,
 )
 
 
@@ -91,7 +96,7 @@ class _BatchContext:
             widths = np.arange(1, int(max_width))
             w = _continuous_wavelet(wavelet) if isinstance(wavelet, str) else wavelet
             if isinstance(w, pywt.ContinuousWavelet) and not w.complex_cwt:
-                coeffs = _batched_cwt(self.X, widths, w)
+                coeffs = _batched_cwt(self.X, widths, w, wavelet_name=wavelet if isinstance(wavelet, str) else None)
                 if coeffs is not None:
                     return coeffs
             coeffs, _ = pywt.cwt(self.X, widths, w, sampling_period=1 / fs, axis=-1)
@@ -99,19 +104,43 @@ class _BatchContext:
 
         return self.get(("cwt", fs, wavelet, int(max_width)), compute)
 
+    def cwt_moments(self, fs, wavelet, max_width):
+        """Mean and variance of the wavelet coefficients, the same values as ``np.mean`` and ``np.var`` give."""
 
-def _batched_cwt(X, scales, wavelet, precision=12):
-    """``pywt.cwt`` (method "conv") of every row of ``X``, with FFT convolutions.
+        def compute():
+            coeffs = self.cwt(fs, wavelet, max_width)
+            mean = np.mean(coeffs, axis=2)
+            deviation = coeffs - mean[..., None]
+            np.multiply(deviation, deviation, out=deviation)
+            return mean, np.sum(deviation, axis=2) / coeffs.shape[2]
 
-    pywt convolves each row with each scaled wavelet separately. Here the FFT of
-    all rows is taken once and multiplied by the FFT of each scaled wavelet,
-    which gives the same coefficients up to rounding. Returns None when a scale
-    is too small for pywt, so that pywt reports it.
-    """
+        return self.get(("cwt moments", fs, wavelet, int(max_width)), compute)
+
+    def higuchi_lengths(self):
+        """Batched ``calc_lengths_higuchi``."""
+
+        def compute():
+            nw, n = self.X.shape
+            k_values = np.arange(1, n // 10)
+            lk = np.empty((nw, len(k_values)))
+            for idx, k in enumerate(k_values):
+                n_rows = -(-(n - k) // k)
+                padded = np.zeros((nw, n_rows * k))
+                padded[:, : n - k] = np.abs(self.X[:, k:] - self.X[:, :-k])
+                sum_length = padded.reshape(nw, n_rows, k).sum(axis=1)
+                m = np.arange(1, k + 1)
+                lmk = sum_length * (n - 1) / (((n - m) // k) * k**2)
+                lk[:, idx] = np.sum(lmk, axis=1) / k
+            return k_values, lk
+
+        return self.get(("higuchi",), compute)
+
+
+def _cwt_kernels(wavelet, scales, precision):
+    """The scaled wavelets that ``pywt.cwt`` convolves with, reversed as in pywt."""
     int_psi, x = pywt.integrate_wavelet(wavelet, precision=precision)
     int_psi = np.asarray(int_psi, dtype=float)
     x = np.asarray(x, dtype=float)
-    n = X.shape[1]
     kernels = []
     for scale in scales:
         step = x[1] - x[0]
@@ -120,6 +149,59 @@ def _batched_cwt(X, scales, wavelet, precision=12):
         if j[-1] >= int_psi.size:
             j = np.extract(j < int_psi.size, j)
         kernels.append(int_psi[j][::-1])
+    return kernels
+
+
+# Up to this many samples per window, a matrix product is faster than FFT convolutions
+_CWT_MATRIX_MAX_SIZE = 512
+
+
+@lru_cache(maxsize=8)
+def _cwt_matrices(wavelet_name, scales, n, precision):
+    """Matrices ``M`` such that ``X @ M[i]`` gives the coefficients of scale ``scales[i]``, or None.
+
+    pywt convolves with the scaled wavelet, takes the difference of consecutive
+    values, multiplies by ``-sqrt(scale)`` and keeps the central ``n`` values.
+    All of these steps are linear, so they are one ``n`` x ``n`` matrix per
+    scale. Its column ``t`` holds the differences of the kernel, shifted by ``t``.
+    """
+    from tsfel.feature_extraction.features_utils import _continuous_wavelet
+
+    kernels = _cwt_kernels(_continuous_wavelet(wavelet_name), scales, precision)
+    matrices = np.empty((len(scales), n, n))
+    for i, (scale, kernel) in enumerate(zip(scales, kernels, strict=True)):
+        length = len(kernel)
+        excess = (length - 2) / 2.0  # the full convolution, after the difference, has n + length - 2 values
+        if excess < 0:
+            return None
+        start = int(np.floor(excess)) + 1
+        # Coefficient t is sum_j X[j] * h[t - j + start], with h the differences of the zero-padded kernel
+        h = -np.sqrt(scale) * np.diff(np.concatenate(([0.0], kernel, [0.0])))
+        # diagonal[u + n - 1] = h[u + start], for the offsets u = t - j from -(n - 1) to n - 1
+        diagonal = np.zeros(2 * n - 1)
+        u = np.arange(max(-start, -(n - 1)), min(length - start, n - 1) + 1)
+        diagonal[u + n - 1] = h[u + start]
+        matrices[i] = np.lib.stride_tricks.sliding_window_view(diagonal, n)[::-1]
+    matrices.flags.writeable = False
+    return matrices
+
+
+def _batched_cwt(X, scales, wavelet, precision=12, wavelet_name=None):
+    """``pywt.cwt`` (method "conv") of every row of ``X``, with FFT convolutions or a matrix product.
+
+    pywt convolves each row with each scaled wavelet separately. For short
+    windows, all the steps for one scale form a matrix that multiplies all rows
+    at once (see ``_cwt_matrices``). Otherwise the FFT of all rows is taken once
+    and multiplied by the FFT of each scaled wavelet. Both give the same
+    coefficients up to rounding. Returns None when a scale is too small for
+    pywt, so that pywt reports it.
+    """
+    n = X.shape[1]
+    if wavelet_name is not None and n <= _CWT_MATRIX_MAX_SIZE:
+        matrices = _cwt_matrices(wavelet_name, tuple(int(s) for s in scales), n, precision)
+        return None if matrices is None else X @ matrices
+
+    kernels = _cwt_kernels(wavelet, scales, precision)
     nfft = scipy.fft.next_fast_len(n + max(len(k) for k in kernels) - 1, real=True)
     X_f = np.fft.rfft(X, nfft, axis=1)
     out = np.empty((len(scales), X.shape[0], n))
@@ -465,16 +547,11 @@ def _lpcc(X, ctx, n_coeff=12):
         raise _NotBatched
     order = n_coeff - 1
     nx = min(order + 1, n)
+    # The first autocorrelation lags, as sums of products. scipy.signal.correlate computes them with a different
+    # rounding, which almost never shows after the conversion to float32 below
     r = np.zeros((n_windows, order + 1), "float32")
-    # The autocorrelation lags exactly as scipy.signal.correlate computes them, which
-    # chooses its method from the shapes alone; for "direct" it is np.convolve
-    direct = scipy.signal.choose_conv_method(X[0], X[0], mode="full") == "direct"
-    for i in range(n_windows):
-        if direct:
-            acf = np.convolve(X[i], X[i][::-1], "full")
-        else:
-            acf = scipy.signal.correlate(X[i], X[i], "full")
-        r[i, :nx] = acf[n - 1 : n + order]
+    for k in range(nx):
+        r[:, k] = np.einsum("ij,ij->i", X[:, k:], X[:, : n - k])
     # create_symmetric_matrix for every window: entry (i, j) is r[|i - j|]
     lags = np.abs(np.subtract.outer(np.arange(order), np.arange(order)))
     smatrices = r[:, :-1][:, lags].astype(float)
@@ -682,15 +759,15 @@ def _wavelet_entropy(X, ctx, fs, wavelet="mexh", max_width=10):
 
 
 def _wavelet_abs_mean(X, ctx, fs, wavelet="mexh", max_width=10):
-    return np.abs(np.mean(ctx.cwt(fs, wavelet, max_width), axis=2)).T, None
+    return np.abs(ctx.cwt_moments(fs, wavelet, max_width)[0]).T, None
 
 
 def _wavelet_std(X, ctx, fs, wavelet="mexh", max_width=10):
-    return np.std(ctx.cwt(fs, wavelet, max_width), axis=2).T, None
+    return np.sqrt(ctx.cwt_moments(fs, wavelet, max_width)[1]).T, None
 
 
 def _wavelet_var(X, ctx, fs, wavelet="mexh", max_width=10):
-    return np.var(ctx.cwt(fs, wavelet, max_width), axis=2).T, None
+    return ctx.cwt_moments(fs, wavelet, max_width)[1].T, None
 
 
 def _wavelet_energy(X, ctx, fs, wavelet="mexh", max_width=10):
@@ -729,6 +806,160 @@ def _batched_energy_position(X, ctx, percentile=(0.1, 0.25, 0.5, 0.75, 0.9)):
     if isinstance(percentile, str):
         percentile = safe_eval_string(percentile)
     return _energy_position(ctx.standardised(), percentile), None
+
+
+# ############################################ FRACTAL ############################################################ #
+
+
+def _fractal_sizes(n):
+    """The window sizes of ``dfa`` and ``hurst_exponent``, in the same (set) order."""
+    return np.array(list(set(np.linspace(4, n // 10, n // 2, dtype=int))))
+
+
+def _check_fractal_size(X):
+    # The single-window functions give a warning and NaN for short windows
+    if X.shape[1] < FEATURES_MIN_SIZE:
+        raise _NotBatched
+
+
+def _line_fit(x, Y, mask=None):
+    """Slope and intercept of the least-squares line through ``(x, Y[i])`` for each row, as ``np.polyfit(x, y, 1)``,
+    using only the points where ``mask`` is True."""
+    mask = np.ones(Y.shape, dtype=bool) if mask is None else mask
+    count = np.sum(mask, axis=1)
+    x_mean = np.sum(np.where(mask, x, 0), axis=1) / count
+    y_mean = np.sum(np.where(mask, Y, 0), axis=1) / count
+    dx = np.where(mask, x - x_mean[:, None], 0)
+    slope = np.sum(dx * np.where(mask, Y - y_mean[:, None], 0), axis=1) / np.sum(dx**2, axis=1)
+    return slope, y_mean - slope * x_mean
+
+
+def _constant_rows(X):
+    return np.ptp(X, axis=1) == 0
+
+
+def _dfa(X, ctx):
+    _check_fractal_size(X)
+    nw, n = X.shape
+    accumulated = np.cumsum(X - np.mean(X, axis=1, keepdims=True), axis=1)
+    sizes = _fractal_sizes(n)
+    fluct = np.empty((nw, len(sizes)))
+    for idx, w in enumerate(sizes):
+        # calc_rms of every window at once
+        windowed = accumulated[:, : (n // w) * w].reshape(nw, n // w, w)
+        t = np.arange(w) - (w - 1) / 2
+        centered = windowed - np.mean(windowed, axis=2, keepdims=True)
+        detrended = centered - (centered @ t / np.dot(t, t))[..., None] * t
+        rms = np.sqrt(np.mean(detrended**2, axis=2))
+        fluct[:, idx] = np.sqrt(np.mean(rms**2, axis=1))
+    y = np.log(fluct)
+
+    # find_plateau of every window at once
+    n_starts = len(sizes) - 5
+    i_plateau = np.full(nw, len(sizes))
+    if n_starts > 0:
+        windows_y = np.lib.stride_tricks.sliding_window_view(y, 5, axis=1)[:, :n_starts]
+        flat = np.lib.stride_tricks.sliding_window_view(np.abs(np.diff(y, axis=1)) < 0.1, 5, axis=1).all(axis=2)
+        found = flat & (np.mean(windows_y, axis=2) > np.mean(y, axis=1, keepdims=True))
+        i_plateau = np.where(found.any(axis=1), np.argmax(found, axis=1), i_plateau)
+
+    slope, _ = _line_fit(np.log(sizes), y, np.arange(len(sizes)) < i_plateau[:, None])
+    fallback = _constant_rows(X) | (i_plateau < 2) | ~np.isfinite(y).all(axis=1)
+    return slope, fallback
+
+
+def _hurst_exponent(X, ctx):
+    _check_fractal_size(X)
+    nw, n = X.shape
+    lags = _fractal_sizes(n)
+    rs = np.empty((nw, len(lags)))
+    for idx, lag in enumerate(lags):
+        # compute_rs of every window at once
+        windowed = X[:, : n - n % lag].reshape(nw, -1, lag)
+        accumulated = np.cumsum(windowed - np.mean(windowed, axis=2, keepdims=True), axis=2)
+        r = np.max(accumulated, axis=2) - np.min(accumulated, axis=2)
+        rs[:, idx] = np.mean(np.divide(r, np.std(windowed, axis=2)), axis=1)
+    finite = np.isfinite(rs)
+    log_rs = np.log10(np.where(finite, rs, 1))
+    slope, _ = _line_fit(np.log10(lags), log_rs, finite)
+    slope[np.sum(finite, axis=1) < 2] = np.nan
+    fallback = _constant_rows(X) | ~np.isfinite(log_rs).all(axis=1)
+    return slope, fallback
+
+
+def _higuchi_fit(X, ctx, log):
+    _check_fractal_size(X)
+    k_values, lk = ctx.higuchi_lengths()
+    log_lk = log(lk)
+    slope, intercept = _line_fit(log(1 / k_values), log_lk)
+    return slope, intercept, ~np.isfinite(log_lk).all(axis=1)
+
+
+def _higuchi_fractal_dimension(X, ctx):
+    slope, _, fallback = _higuchi_fit(X, ctx, np.log)
+    return slope, fallback
+
+
+def _maximum_fractal_length(X, ctx):
+    _, intercept, fallback = _higuchi_fit(X, ctx, np.log10)
+    return intercept, fallback
+
+
+def _petrosian_fractal_dimension(X, ctx):
+    n = X.shape[1]
+    num_sign_changes = np.sum(np.diff(np.sign(ctx.diff()), axis=1) != 0, axis=1)
+    return np.log10(n) / (np.log10(n) + np.log10(n / (n + 0.4 * num_sign_changes))), None
+
+
+def _batched_sample_entropy(C, m, tolerance):
+    """``_sample_entropy_brute_force`` of every row of ``C``, with a tolerance per row."""
+    nw, length = C.shape
+    n_templates = length - m
+    values = np.full(nw, np.nan)
+    if n_templates < 2:
+        return values
+    rows = max(1, 2**22 // length**2)
+    for start in range(0, nw, rows):
+        part = slice(start, start + rows)
+        close = np.abs(C[part, :, None] - C[part, None, :]) <= tolerance[part, None, None]
+        matches_b = close[:, :n_templates, :n_templates].copy()
+        for k in range(1, m):
+            matches_b &= close[:, k : n_templates + k, k : n_templates + k]
+        matches_a = matches_b & close[:, m : n_templates + m, m : n_templates + m]
+        count_b = np.count_nonzero(matches_b, axis=(1, 2)) - n_templates
+        count_a = np.count_nonzero(matches_a, axis=(1, 2)) - n_templates
+        found = (count_b > 0) & (count_a > 0)
+        values[part][found] = -np.log(count_a[found] / count_b[found])
+    return values
+
+
+def _mse(X, ctx, m=3, maxscale=None, tolerance=None):
+    _check_fractal_size(X)
+    nw, n = X.shape
+    try:
+        tolerance = 0.2 * ctx.std() if tolerance is None else np.full(nw, float(tolerance))
+        maxscale = n // (10 + 3) if maxscale is None else int(maxscale)
+        if m != int(m) or m < 1:
+            raise ValueError
+        m = int(m)
+    except (TypeError, ValueError) as error:
+        raise _NotBatched from error
+
+    mse_values = np.empty((nw, maxscale))
+    for scale in range(1, maxscale + 1):
+        # coarse_graining of every window at once
+        length = n // scale
+        coarse = np.nanmean(X[:, : length * scale].reshape(nw, length, scale), axis=2)
+        if length <= _SAMPLE_ENTROPY_BRUTE_FORCE_MAX_SIZE:
+            mse_values[:, scale - 1] = _batched_sample_entropy(coarse, m, tolerance)
+        else:
+            mse_values[:, scale - 1] = [sample_entropy(c, m, t) for c, t in zip(coarse, tolerance, strict=True)]
+
+    areas = np.empty(nw)
+    for i, values in enumerate(mse_values):
+        finite = values[np.isfinite(values)]
+        areas[i] = scipy.integrate.trapezoid(finite) / len(finite)
+    return areas, _constant_rows(X)
 
 
 BATCHED_FEATURES = {
@@ -799,4 +1030,10 @@ BATCHED_FEATURES = {
     "position_min": _position_min,
     "position_steepest": _position_steepest,
     "energy_position": _batched_energy_position,
+    "dfa": _dfa,
+    "hurst_exponent": _hurst_exponent,
+    "higuchi_fractal_dimension": _higuchi_fractal_dimension,
+    "maximum_fractal_length": _maximum_fractal_length,
+    "petrosian_fractal_dimension": _petrosian_fractal_dimension,
+    "mse": _mse,
 }

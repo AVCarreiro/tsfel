@@ -473,6 +473,26 @@ def three(signal, fs):
                         batched.to_numpy(dtype=float), per_window.to_numpy(dtype=float), rtol=1e-9, atol=1e-12
                     )
 
+    def test_batched_fractal_features_match_per_window(self):
+        # The fractal features need windows of at least 160 samples
+        from tsfel.feature_extraction import calc_features
+
+        rng = np.random.default_rng(1)
+        n = 8 * 400
+        signals = {
+            "random walk": np.cumsum(rng.standard_normal(n)),
+            "noise": rng.standard_normal(n),
+            "flat parts": np.where(np.arange(n) % 800 < 400, 1.0, rng.standard_normal(n)),
+        }
+        config = get_features_by_domain("fractal")
+        for name, signal in signals.items():
+            with self.subTest(signal=name):
+                kwargs = {"fs": 100, "window_size": 400, "verbose": 0, "n_jobs": None}
+                batched = time_series_features_extractor(config, signal, **kwargs)
+                with mock.patch.object(calc_features, "_extract_windows_batched", return_value=None):
+                    per_window = time_series_features_extractor(config, signal, **kwargs)
+                pd.testing.assert_frame_equal(batched, per_window, rtol=1e-9)
+
     def test_batched_features_match_on_unusual_signals(self):
         rng = np.random.default_rng(0)
         config = get_features_by_domain("all")
@@ -626,21 +646,22 @@ def three(signal, fs):
 import sys
 import numpy as np
 import tsfel
-tsfel.time_series_features_extractor(
-    tsfel.get_features_by_domain(sys.argv[1]), list(np.random.rand(4, 200)), fs=100, verbose=0, n_jobs=2
-)
+config = tsfel.get_features_by_domain(sys.argv[1])
+if sys.argv[1] == "temporal":
+    config["temporal"]["Lempel-Ziv complexity"]["use"] = "yes"
+tsfel.time_series_features_extractor(config, list(np.random.rand(4, 200)), fs=100, verbose=0, n_jobs=2)
 """
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "script.py"
             path.write_text(script)
             runs = {
                 domain: subprocess.run([sys.executable, path, domain], capture_output=True, text=True, timeout=100)
-                for domain in ("statistical", "fractal")
+                for domain in ("statistical", "temporal")
             }
-        # The first set runs without workers, the second needs them
+        # The first set runs without workers. The second needs them, as Lempel-Ziv complexity has no batched version
         self.assertEqual(runs["statistical"].returncode, 0, runs["statistical"].stderr)
-        self.assertEqual(runs["fractal"].returncode, 1)
-        self.assertIn("if __name__ == '__main__':", runs["fractal"].stderr)
+        self.assertEqual(runs["temporal"].returncode, 1)
+        self.assertIn("if __name__ == '__main__':", runs["temporal"].stderr)
 
     def test_script_with_main_guard(self):
         script = """
@@ -648,7 +669,8 @@ import numpy as np
 import tsfel
 
 if __name__ == "__main__":
-    config = tsfel.get_features_by_domain("fractal")
+    config = tsfel.get_features_by_domain("temporal")
+    config["temporal"]["Lempel-Ziv complexity"]["use"] = "yes"  # it has no batched version, so workers compute it
     features = tsfel.time_series_features_extractor(config, list(np.random.rand(4, 200)), fs=100, verbose=0, n_jobs=2)
     print(len(features))
 """

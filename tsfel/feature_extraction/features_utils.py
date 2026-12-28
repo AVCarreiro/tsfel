@@ -626,7 +626,7 @@ def get_templates(signal, m=3):
 
 
 # Below this many samples, comparing all pairs of templates directly is faster than building KD-trees
-_SAMPLE_ENTROPY_BRUTE_FORCE_MAX_SIZE = 600
+_SAMPLE_ENTROPY_BRUTE_FORCE_MAX_SIZE = 300
 
 
 def _sample_entropy_brute_force(signal, m, tolerance):
@@ -657,6 +657,53 @@ def _sample_entropy_brute_force(signal, m, tolerance):
     return np.nan
 
 
+# Up to this many samples, sorting the templates by their first value beats building KD-trees
+_SAMPLE_ENTROPY_SORTED_MAX_SIZE = 1200
+
+
+def _sample_entropy_sorted(signal, m, tolerance, chunk=2**20):
+    """Sample entropy computed by sorting the templates by their first value.
+
+    Only pairs of templates whose first values are within ``tolerance`` can
+    match, and after sorting these are the pairs up to a searchsorted bound.
+    Each candidate pair is then checked exactly, so the counts are the same
+    as those of the other versions. Candidates are processed ``chunk`` pairs
+    at a time to bound the memory use.
+    """
+    x = np.asarray(signal, dtype=float)
+    n_templates = len(x) - m
+    if n_templates < 2:
+        return np.nan
+
+    order = np.argsort(x[:n_templates], kind="stable")
+    sorted_first = x[:n_templates][order]
+    # The bound has slack for rounding; the exact test below removes the extra candidates
+    upper = np.searchsorted(sorted_first, sorted_first + tolerance * (1 + 1e-9) + 1e-300, side="right")
+    counts = np.maximum(upper - np.arange(n_templates) - 1, 0)
+    ends = np.cumsum(counts)
+
+    count_b = count_a = 0
+    start = 0
+    while start < n_templates:
+        base = ends[start - 1] if start else 0
+        stop = max(int(np.searchsorted(ends, base + chunk, side="right")), start + 1)
+        c = counts[start:stop]
+        p = np.repeat(np.arange(start, stop), c)
+        q = p + 1 + np.arange(p.size) - np.repeat(np.cumsum(c) - c, c)
+        i, j = order[p], order[q]
+        ok = np.abs(x[i] - x[j]) <= tolerance
+        for k in range(1, m):
+            ok &= np.abs(x[i + k] - x[j + k]) <= tolerance
+        count_b += np.count_nonzero(ok)
+        count_a += np.count_nonzero(ok & (np.abs(x[i + m] - x[j + m]) <= tolerance))
+        start = stop
+
+    # Each pair is counted once here and twice in the other versions, which does not change the ratio
+    if count_b > 0 and count_a > 0:
+        return -np.log(count_a / count_b)
+    return np.nan
+
+
 def sample_entropy(signal, m, tolerance):
     """Computes the sample entropy of a signal.
 
@@ -676,6 +723,8 @@ def sample_entropy(signal, m, tolerance):
     """
     if len(signal) <= _SAMPLE_ENTROPY_BRUTE_FORCE_MAX_SIZE:
         return _sample_entropy_brute_force(signal, m, tolerance)
+    if len(signal) <= _SAMPLE_ENTROPY_SORTED_MAX_SIZE:
+        return _sample_entropy_sorted(signal, m, tolerance)
 
     # Imported here, as scikit-learn takes about 0.5 s to import and is only needed for this
     from sklearn.neighbors import KDTree

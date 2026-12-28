@@ -1856,5 +1856,35 @@ class TestFeatures(unittest.TestCase):
         np.testing.assert_almost_equal(mse(noiseWave), 0.11937683012271358)
 
 
+class TestFastPaths(unittest.TestCase):
+    def test_sample_entropy_versions_agree(self):
+        from tsfel.feature_extraction.features_utils import _sample_entropy_brute_force, _sample_entropy_sorted
+
+        rng = np.random.default_rng(0)
+        for signal in (
+            np.cumsum(rng.standard_normal(400)),
+            rng.standard_normal(400),
+            np.round(rng.standard_normal(400)),
+        ):
+            tolerance = 0.2 * np.std(signal)
+            expected = _sample_entropy_brute_force(signal, 3, tolerance)
+            # A small chunk makes the sorted version go through several chunks
+            self.assertEqual(_sample_entropy_sorted(signal, 3, tolerance, chunk=1000), expected)
+
+    def test_cwt_as_matrix_product_matches_pywt(self):
+        import pywt
+
+        from tsfel.feature_extraction._batch import _batched_cwt
+        from tsfel.feature_extraction.features_utils import _continuous_wavelet
+
+        X = np.random.default_rng(0).standard_normal((4, 50))
+        for name in ("mexh", "morl", "gaus2"):
+            wavelet = _continuous_wavelet(name)
+            expected, _ = pywt.cwt(X, np.arange(1, 10), wavelet, axis=-1)
+            np.testing.assert_allclose(
+                _batched_cwt(X, np.arange(1, 10), wavelet, wavelet_name=name), expected, atol=1e-12
+            )
+
+
 if __name__ == "__main__":
     unittest.main()
