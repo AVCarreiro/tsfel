@@ -65,6 +65,8 @@ The same name works in `FeatureDesigner(model=...)`, in `check_setup` and after 
 - [OpenAI](https://developers.openai.com/api/docs/models) also has `gpt-6.3-astra`, which is stronger and costs four times as much.
 - A local model never gets the key of OpenAI or Anthropic. With `share="signals"`, use `pictures=False` if it only reads text. Give it room for at least 16,000 tokens
   of context, because some servers cut longer prompts without an error. For [Ollama](https://docs.ollama.com/context-length), set `OLLAMA_CONTEXT_LENGTH`.
+- After `fit` and `refine`, the designer prints the tokens used since the start of `fit`, as the provider reports them. Hidden reasoning is part of the output, and is
+  billed. OpenAI also reports it separately. Calls that fail, and functions of your own, are not counted.
 - `model_options` goes to the provider, such as `{"reasoning_effort": "high"}`, or `{"timeout": 1800}` for a slow local model.
 - Other providers of [any-llm](https://pypi.org/project/any-llm-sdk/) work as `"provider:model"`, and so does any function that takes a list of chat messages and returns
   text.

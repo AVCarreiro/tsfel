@@ -21,7 +21,7 @@ import tsfel
 
 from . import comparison, signals
 from .check import problems
-from .models import make_model
+from .models import count_tokens, make_model
 from .prompt import RULES, SECOND_LOOK, Task, read_code
 from .sandbox import CodeError, make_sandbox
 
@@ -173,8 +173,11 @@ class FeatureDesigner:
         if self._ask is None:
             raise ValueError("fit needs a model. Without one, use start, prompt and submit.")
         self.start(X, y, groups)
-        for _ in range(self.rounds):
-            self._round()
+        try:
+            for _ in range(self.rounds):
+                self._round()
+        finally:  # a run that stops early costs tokens too
+            self._say_tokens()
         return self
 
     def refine(self, hint=""):
@@ -192,7 +195,10 @@ class FeatureDesigner:
         """
         if getattr(self, "_ask", None) is None:
             raise ValueError("refine needs fit with a model. Without one, use prompt(hint) and submit.")
-        self._round(hint)
+        try:
+            self._round(hint)
+        finally:
+            self._say_tokens()
         return self
 
     def start(self, X, y, groups=None):
@@ -326,6 +332,11 @@ class FeatureDesigner:
             except CodeError as error:
                 self._say(f"The code needs a repair: {str(error).splitlines()[0]}")
                 self._send(f"The code did not work. Send all of it again, corrected.\n\n{error}")
+
+    def _say_tokens(self):
+        """Print the tokens since the start of fit. A model that is a function of the user reports none."""
+        if not callable(self.model) and self._ask.usage:
+            self._say(count_tokens(self._ask.usage))
 
     def _send(self, text, image=None):
         if self._calls >= self.max_calls:

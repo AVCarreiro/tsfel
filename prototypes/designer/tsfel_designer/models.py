@@ -39,6 +39,27 @@ def make_model(model, options):
     def ask(messages):
         # The key comes from the environment variable of the provider, or from model_options
         answer = completion(model=name, provider=provider, messages=messages, **options)
+        ask.usage.append(answer.usage)
         return answer.choices[0].message.content or ""
 
+    ask.usage = []
     return ask
+
+
+def count_tokens(usage):
+    """The tokens of all calls as text, as the provider reported them. A call without a report is None."""
+    known = [entry for entry in usage if entry]
+    if not known:
+        return "Tokens used: the server did not report them"
+
+    def total(name, part=None):
+        entries = [getattr(entry, part, None) for entry in known] if part else known
+        return sum(getattr(entry, name, None) or 0 for entry in entries)
+
+    cached = total("cached_tokens", "prompt_tokens_details")
+    hidden = total("reasoning_tokens", "completion_tokens_details")
+    text = f"Tokens used in {len(usage)} call{'s' * (len(usage) > 1)}: {total('prompt_tokens'):,} in"
+    text += f" ({cached:,} of them cached)" if cached else ""
+    text += f", {total('completion_tokens'):,} out"
+    text += f" ({hidden:,} of them hidden reasoning)" if hidden else ""
+    return text + (f". Calls without a report: {len(usage) - len(known)}" if len(known) < len(usage) else "")

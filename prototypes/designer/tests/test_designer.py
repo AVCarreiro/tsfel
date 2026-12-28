@@ -288,6 +288,38 @@ def test_own_template(tmp_path):
     assert task.hints == "OUR HINTS"
 
 
+def test_tokens(server, capsys):
+    """The tokens that the provider reports are printed after each run, also after one that stops early."""
+    pytest.importorskip("any_llm")
+    server.answer = FIRST
+    server.usage = {"prompt_tokens": 1000, "completion_tokens": 300, "total_tokens": 1300}
+    d = designer(rounds=1)
+    d.model, d.model_options = "openai:m", {"api_base": f"{server.url}/v1", "api_key": "MY-KEY"}
+    d.fit(*data(12))
+    assert "Tokens used in 1 call: 1,000 in, 300 out\n" in capsys.readouterr().out
+
+    server.usage["prompt_tokens_details"] = {"cached_tokens": 400}
+    server.usage["completion_tokens_details"] = {"reasoning_tokens": 250}
+    d.max_calls = 2
+    with pytest.raises(RuntimeError, match="limit"):  # the same answer again needs repairs until the limit
+        d.refine()
+    expected = "Tokens used in 2 calls: 2,000 in (400 of them cached), 600 out (250 of them hidden reasoning)"
+    assert expected in capsys.readouterr().out
+
+    server.usage = None
+    d.max_calls = 3
+    with pytest.raises(RuntimeError, match="limit"):
+        d.refine()
+    assert "Tokens used in 3 calls" in (text := capsys.readouterr().out) and "Calls without a report: 1" in text
+    d.max_calls = 10
+    d.fit(*data(12))
+    assert "did not report" in capsys.readouterr().out
+
+    d.model, d.model_options = "anthropic:m", {"api_base": server.url, "api_key": "MY-KEY"}
+    d.fit(*data(12))
+    assert "Tokens used in 1 call: 1,000 in, 200 out" in capsys.readouterr().out
+
+
 @pytest.mark.parametrize("model", ["openai:some-model", "local:some-model"])
 def test_a_provider_by_name(server, model):
     """any-llm sends the text, the picture and the key to a server that speaks the protocol of OpenAI."""
