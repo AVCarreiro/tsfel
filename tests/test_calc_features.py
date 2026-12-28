@@ -495,6 +495,32 @@ def three(signal, fs):
                     per_window = time_series_features_extractor(config, signal, **kwargs)
                 pd.testing.assert_frame_equal(batched, per_window, rtol=1e-9)
 
+    def test_batched_wavelet_features_match_for_complex_wavelets(self):
+        X = list(np.random.default_rng(0).standard_normal((3, 200)))
+        config = get_features_by_domain("spectral")
+        # Not the wavelet energy, which is a complex number for these wavelets
+        names = ("Wavelet absolute mean", "Wavelet entropy", "Wavelet standard deviation", "Wavelet variance")
+        config["spectral"] = {name: config["spectral"][name] for name in names}
+        for wavelet in ("cmor1.5-1.0", "cgau2"):
+            with self.subTest(wavelet=wavelet):
+                for settings in config["spectral"].values():
+                    settings["parameters"]["wavelet"] = wavelet
+                batched = time_series_features_extractor(config, X, fs=100, verbose=0, n_jobs=None)
+                with self._per_window():
+                    per_window = time_series_features_extractor(config, X, fs=100, verbose=0, n_jobs=None)
+                pd.testing.assert_frame_equal(batched, per_window, rtol=1e-9)
+
+    def test_multiscale_entropy_of_long_windows_uses_processes(self):
+        from tsfel.feature_extraction import calc_features
+
+        config = {"fractal": {"Multiscale entropy": get_features_by_domain("fractal")["fractal"]["Multiscale entropy"]}}
+        for length, uses_processes in ((1200, False), (1201, True)):
+            X = list(np.random.default_rng(0).standard_normal((2, length)))
+            with self.subTest(length=length), mock.patch.object(calc_features, "ProcessPoolExecutor") as pool:
+                pool.side_effect = ZeroDivisionError
+                with self.assertRaises(ZeroDivisionError) if uses_processes else contextlib.nullcontext():
+                    time_series_features_extractor(config, X, fs=100, verbose=0, n_jobs=2)
+
     def test_batched_features_match_on_unusual_signals(self):
         rng = np.random.default_rng(0)
         config = get_features_by_domain("all")

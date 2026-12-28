@@ -21,6 +21,7 @@ from tqdm.auto import tqdm
 
 from tsfel.constants import FEATURES_MIN_SIZE
 from tsfel.feature_extraction import features as tsfel_features
+from tsfel.feature_extraction.features_utils import _SAMPLE_ENTROPY_SORTED_MAX_SIZE
 from tsfel.utils.signal_processing import _as_pandas, merge_time_series, signal_window_splitter, window_step
 
 
@@ -945,7 +946,7 @@ def _extract_windows_batched(
     and concatenating the results, for the built-in features that have a batched
     implementation in ``_batch.py``. Returns None when this path does not apply
     (windows of different shapes or shorter than 8 samples, a feature without a batched
-    implementation, or results that the per-window path would store as integers),
+    implementation or that worker processes compute faster, or results that the per-window path would store as integers),
     so that the caller uses the per-window path.
 
     Parameters
@@ -1014,6 +1015,8 @@ def _extract_windows_batched(
             batched = BATCHED_FEATURES.get(func_name)
             if func is None or (batched is None and not allow_unbatched):
                 return None
+            if func_name == "mse" and n_threads > 1 and shape[0] > _SAMPLE_ENTROPY_SORTED_MAX_SIZE:
+                return None  # its KD-trees keep the interpreter lock, so worker processes are faster than threads
             batched = batched or unbatched
             parameters = {}
             if settings["parameters"] != "":

@@ -110,7 +110,7 @@ class _BatchContext:
         def compute():
             coeffs = self.cwt(fs, wavelet, max_width)
             mean = np.mean(coeffs, axis=2)
-            deviation = coeffs - mean[..., None]
+            deviation = np.abs(coeffs - mean[..., None])  # the coefficients of some wavelets are complex
             np.multiply(deviation, deviation, out=deviation)
             return mean, np.sum(deviation, axis=2) / coeffs.shape[2]
 

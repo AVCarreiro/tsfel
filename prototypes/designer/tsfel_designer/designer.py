@@ -149,6 +149,7 @@ class FeatureDesigner:
         self.examples = examples
         self.pictures = pictures
         self.random_state = random_state
+        self._compared = {}  # kept by a new fit, which may use the same test data
 
     # The loop
 
@@ -249,7 +250,8 @@ class FeatureDesigner:
         self._splits = self._split()
         self.baseline_score_, self._predicted = self._cross_validate()
         self.history_, self.messages_, self.feature_set_ = [], [], None
-        self._calls, self._compared = 0, {}
+        self._calls = 0
+        vars(self).pop("report_", None)
         self._say("TSFEL alone", self.baseline_score_)
         return self
 
@@ -313,8 +315,13 @@ class FeatureDesigner:
             raise CodeError(f"These features exist already: {sorted(set(names) & set(taken))}. Use other names.")
 
         self._tables.append(table)
-        score, self._predicted = self._cross_validate()
+        try:
+            score, self._predicted = self._cross_validate()
+        except BaseException:  # also when the user stops it
+            self._tables.pop()
+            raise
         self.feature_set_ = features
+        vars(self).pop("report_", None)  # it tested the features without this round
         self.history_.append(Round(new, names, score, seconds))
         self._say(f"Round {number}", score)
         return self.history_[-1]
@@ -331,7 +338,10 @@ class FeatureDesigner:
                 return self.submit(self.messages_[-1]["content"])
             except CodeError as error:
                 self._say(f"The code needs a repair: {str(error).splitlines()[0]}")
-                self._send(f"The code did not work. Send all of it again, corrected.\n\n{error}")
+                text = str(error)
+                if self.share == "scores":  # the code writes its own messages, which could hold values of the signal
+                    text = re.sub(r"([Ll]ine \d+)|\d", lambda found: found[1] or "#", text)
+                self._send(f"The code did not work. Send all of it again, corrected.\n\n{text}")
 
     def _say_tokens(self):
         """Print the tokens since the start of fit. A model that is a function of the user reports none."""

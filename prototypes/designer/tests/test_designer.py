@@ -253,6 +253,51 @@ def test_test_data_is_protected():
         d.compare(*test, draws=20)
 
 
+def test_new_features_need_a_new_test():
+    d = designer(FIRST, SECOND, FIRST, rounds=1).fit(*data(12))
+    test = data(12, seed=1)
+    d.compare(*test, draws=20)
+    assert "Test on 12 people" in d.card()
+    d.refine()
+    assert "have not been tested" in d.card()
+    with pytest.warns(UserWarning, match="already used"):
+        d.compare(*test, draws=20)
+    d.fit(*data(12))
+    assert "have not been tested" in d.card()
+    d.model.answers.append(SECOND)
+    d.refine("Something else")
+    d.feature_set_.code += "\n_OTHER = 1\n"
+    with pytest.warns(UserWarning, match="already used"):  # a new fit does not forget the test data
+        d.compare(*test, draws=20)
+
+
+def test_stopping_during_the_scores(monkeypatch):
+    d = designer(FIRST, SECOND, SECOND, rounds=1).fit(*data(12))
+
+    def stop():
+        raise KeyboardInterrupt
+
+    with monkeypatch.context() as patch:
+        patch.setattr(d, "_cross_validate", stop)
+        with pytest.raises(KeyboardInterrupt):
+            d.refine()
+    assert len(d.history_) == 1
+    d.refine()
+    assert len(d.history_) == 2
+    d.compare(*data(12, seed=1), draws=20)
+
+
+@pytest.mark.parametrize("share", ["scores", "signals"])
+def test_errors_with_values_of_the_signal(share):
+    broken = FIRST.replace("    return {", "    raise ValueError(f'got {signal.max()}')\n    return {")
+    X, y, groups = data(12)
+    X[0, 0, 0] = 98765.0
+    d = designer(broken, FIRST, rounds=1, share=share, pictures=False).fit(X, y, groups)
+    repair = json.loads(d.model.asked[1])[-1]["content"]
+    assert "ValueError in line " in repair and "raise ValueError" in repair
+    assert ("got #####.#" if share == "scores" else "got 98765.0") in repair
+
+
 def test_test_data_needs_every_class():
     d = designer(FIRST, rounds=1).fit(*data(12))
     X, y, groups = data(12, seed=1)

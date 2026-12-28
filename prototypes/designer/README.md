@@ -79,13 +79,14 @@ The same name works in `FeatureDesigner(model=...)`, in `check_setup` and after 
 | | `share="scores"` | `share="signals"` |
 | --- | --- | --- |
 | The task, class names and number of windows | yes | yes |
-| Error messages of code that fails | yes | yes |
+| Error messages of code that fails | yes, with `#` for digits | yes |
 | With `feedback=True`: scores, confused classes and most used features | yes | yes |
 | Before each round, a few training windows of each class, as pictures and numbers | no | yes |
 | With `feedback=True`: the training windows that are hardest to predict | no | yes |
 | Anything from the test people | no | no |
 
-Error messages can contain single values of a signal. `designer.messages_` keeps everything that was sent.
+The code of the model writes its own error messages, so they can contain values of a signal. With `share="scores"`, `#` replaces the digits in them. Hostile
+code could still hide values in letters, so use `review=True` if that matters. `designer.messages_` keeps everything that was sent.
 
 **We advise `share="scores"` unless your signals are unusual.** On 18 public tasks, features written with signals were not better than those without
 ([results](../../benchmarks/taskfeatures/README.md#fourth-test-does-it-help-to-show-the-signals)). Signals may still help with data that the model cannot know. That is
