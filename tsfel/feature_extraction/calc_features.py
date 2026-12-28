@@ -10,6 +10,7 @@ import threading
 import warnings
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from concurrent.futures.process import BrokenProcessPool
+from contextlib import contextmanager
 from functools import partial
 from pathlib import Path
 from typing import NamedTuple
@@ -155,6 +156,9 @@ def _evaluate_feature(func, signal, parameters, feat, skipped):
 
 # Number of samples per channel that the batched path processes at once
 _BLOCK_SAMPLES = 2**17
+# threadpoolctl changes the number of BLAS threads of the whole process and restores it on exit. Two extractions
+# that overlap could restore each other's limit, so only one at a time sets it.
+_BLAS_LIMIT = threading.Lock()
 
 # Key that marks windows with missing or infinite values among the skipped features
 _NON_FINITE = "non-finite values"
@@ -1106,7 +1110,7 @@ def _extract_windows_batched(
                 progress.update(extract(rows))
         else:
             # NumPy releases the interpreter lock in most array operations, so threads work in parallel
-            with ThreadPoolExecutor(min(n_threads, len(blocks))) as pool:
+            with _one_blas_thread(), ThreadPoolExecutor(min(n_threads, len(blocks))) as pool:
                 for done in pool.map(extract, blocks):
                     progress.update(done)
 
@@ -1115,6 +1119,28 @@ def _extract_windows_batched(
     if incomplete.any():
         skipped[_NON_FINITE] = None
     return pd.DataFrame(table, columns=names)
+
+
+@contextmanager
+def _one_blas_thread():
+    """One BLAS thread per extraction thread, as more of them compete for the same cores.
+
+    Does nothing when threadpoolctl (a dependency of scikit-learn) is missing, or when another extraction holds
+    the limit.
+    """
+    try:
+        from threadpoolctl import threadpool_limits
+    except ImportError:
+        yield
+        return
+    if not _BLAS_LIMIT.acquire(blocking=False):
+        yield
+        return
+    try:
+        with threadpool_limits(limits=1, user_api="blas"):
+            yield
+    finally:
+        _BLAS_LIMIT.release()
 
 
 def calc_window_features(

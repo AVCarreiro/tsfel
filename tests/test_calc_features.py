@@ -6,10 +6,12 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import tracemalloc
 import types
 import unittest
 import warnings
+from functools import partial
 from pathlib import Path
 from unittest import mock
 
@@ -536,6 +538,29 @@ def three(signal, fs):
                 for jobs in (None, 3):
                     features = time_series_features_extractor(settings6, list(X), fs=100, verbose=0, n_jobs=jobs)
                     pd.testing.assert_frame_equal(features, expected, rtol=1e-9)
+
+    def test_threaded_extraction_restores_blas_threads(self):
+        try:
+            import threadpoolctl
+        except ImportError:
+            self.skipTest("threadpoolctl is not installed")
+
+        def blas_threads():
+            return [info["num_threads"] for info in threadpoolctl.threadpool_info() if info["user_api"] == "blas"]
+
+        before = blas_threads()
+        X = list(np.random.default_rng(0).standard_normal((3000, 100)))
+        config = get_features_by_domain("statistical")
+        extract = partial(time_series_features_extractor, config, X, fs=100, verbose=0, n_jobs=3)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            # Extractions that overlap must not restore each other's limit
+            threads = [threading.Thread(target=extract) for _ in range(4)]
+            for thread in threads:
+                thread.start()
+            for thread in threads:
+                thread.join()
+        self.assertEqual(blas_threads(), before)
 
     def test_representations_do_not_affect_each_other(self):
         # LPCC needs 12 samples: the signal has them, its differences do not
