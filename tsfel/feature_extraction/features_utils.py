@@ -681,6 +681,9 @@ def _sample_entropy_sorted(signal, m, tolerance, chunk=2**20):
     upper = np.searchsorted(sorted_first, sorted_first + tolerance * (1 + 1e-9) + 1e-300, side="right")
     counts = np.maximum(upper - np.arange(n_templates) - 1, 0)
     ends = np.cumsum(counts)
+    # With many ties (such as a mostly constant signal), most pairs are candidates and comparing all is faster
+    if ends[-1] > n_templates**2 / 10 and len(x) <= _SAMPLE_ENTROPY_SORTED_MAX_SIZE:
+        return _sample_entropy_brute_force(x, m, tolerance)
 
     count_b = count_a = 0
     start = 0

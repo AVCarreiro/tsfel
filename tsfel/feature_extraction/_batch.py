@@ -156,7 +156,8 @@ def _cwt_kernels(wavelet, scales, precision):
 _CWT_MATRIX_MAX_SIZE = 512
 
 
-@lru_cache(maxsize=8)
+# Each matrix takes up to 9 * 512 * 512 * 8 bytes (19 MB); usually one window length is used at a time
+@lru_cache(maxsize=2)
 def _cwt_matrices(wavelet_name, scales, n, precision):
     """Matrices ``M`` such that ``X @ M[i]`` gives the coefficients of scale ``scales[i]``, or None.
 
