@@ -11,6 +11,7 @@ import tracemalloc
 import types
 import unittest
 import warnings
+from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 from pathlib import Path
 from unittest import mock
@@ -18,6 +19,7 @@ from unittest import mock
 import numpy as np
 import pandas as pd
 
+from tsfel.feature_extraction import calc_features
 from tsfel.feature_extraction import features as tsfel_features
 from tsfel.feature_extraction.calc_features import (
     _in_notebook,
@@ -690,6 +692,34 @@ def three(signal, fs):
         config["spectral"]["LPCC"]["parameters"]["n_coeff"] = 500
         with self.assertRaises(ValueError):
             time_series_features_extractor(config, np.random.default_rng(0).standard_normal(300), fs=100, verbose=0)
+
+    def test_more_workers_only_for_long_jobs(self):
+        started = []
+
+        def pool(n_workers, **kwargs):
+            started.append(n_workers)
+            return ProcessPoolExecutor(n_workers, **kwargs)
+
+        windows = [np.full(3, i) for i in range(50)]
+        for long, expected in [(False, [4]), (True, [4, 2])]:
+            started.clear()
+            with (
+                self.subTest(long=long),
+                mock.patch.object(calc_features, "ProcessPoolExecutor", pool),
+                mock.patch.object(calc_features, "_needs_more_workers", return_value=long),
+                mock.patch.object(calc_features, "_FIRST_LOOK", 0 if long else 60),
+            ):
+                bar = mock.Mock()
+                results = calc_features._map_in_processes(np.sum, windows, 6, start_small=True, bar=bar)
+                self.assertEqual(results, [3 * i for i in range(50)])
+                self.assertEqual(started, expected)
+                self.assertEqual(sum(call.args[0] for call in bar.update.call_args_list), 50)
+
+        # Four workers that needed 1 s to start: 5 more seconds of work are worth it, and less is not
+        done = [(None, 1.0, 2.0)] * 4
+        self.assertTrue(calc_features._needs_more_workers(done, 0.0, 4 + 24, 4))
+        self.assertFalse(calc_features._needs_more_workers(done, 0.0, 4 + 16, 4))
+        self.assertTrue(calc_features._needs_more_workers([], 0.0, 28, 4))
 
     def test_script_without_main_guard(self):
         # Worker processes import the script again. This used to restart them forever.

@@ -7,8 +7,9 @@ import os
 import pathlib
 import sys
 import threading
+import time
 import warnings
-from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor, wait
 from concurrent.futures.process import BrokenProcessPool
 from contextlib import contextmanager
 from functools import partial
@@ -420,7 +421,8 @@ def time_series_features_extractor(
         personal features, use worker processes.
 
         - ``None`` means 1.
-        - ``-1`` means using all available processors, ``-2`` all but one, and so on.
+        - ``-1`` means using all available processors, ``-2`` all but one, and so on. Worker processes take
+          time to start, so the first four start alone, and the others only when enough work remains.
         - default: ``None`` on Windows, ``-1`` for other systems
     verbose : int, default=1
         The verbosity mode. 0 means silent, and 1 means showing a progress bar.
@@ -791,6 +793,94 @@ def _direction_free(window):
     return np.stack([magnitude, vertical, horizontal], axis=2).reshape(len(window), -1), share
 
 
+# With all cores, start with this many worker processes, and look at their progress after at most this many seconds
+_FIRST_WORKERS = 4
+_FIRST_LOOK = 5
+
+# Start the other workers if the first ones still need this many times as long as they took to start. On a laptop
+# with 20 logical cores, 20 workers took about 5 times as long to start as 4
+_WORTH_MORE_WORKERS = 5
+
+
+def _extract_chunk(extract, windows):
+    """Results for some windows, with the times when the first one started and the last one ended."""
+    start = time.time()
+    return [extract(window) for window in windows], start, time.time()
+
+
+def _map_in_processes(extract, windows, n_workers, *, start_small, bar):
+    """Apply a function to each window in worker processes.
+
+    Starting a worker takes a second or more on Windows, and the time grows with their number. For short jobs, all
+    cores are then slower than a few.
+
+    Parameters
+    ----------
+    extract : callable
+        Function of one window.
+    windows : list
+        The windows.
+    n_workers : int
+        The most worker processes to use.
+    start_small : bool
+        Whether to start with a few workers, and add the others only if enough work remains.
+    bar : tqdm
+        Progress bar, updated with the number of windows.
+
+    Returns
+    -------
+    list
+        The results, in the order of the windows.
+    """
+    # Sending windows in batches cuts the per-window inter-process overhead,
+    # while about four batches per process keep the progress bar and the load balanced
+    size = max(1, len(windows) // (4 * n_workers))
+    chunks = [windows[i : i + size] for i in range(0, len(windows), size)]
+    context = mp.get_context("spawn")
+    n_first = min(n_workers, _FIRST_WORKERS) if start_small else n_workers
+    pools = []
+
+    def submit(pool, chunk):
+        future = pool.submit(_extract_chunk, extract, chunk)
+        future.add_done_callback(lambda f: None if f.cancelled() else bar.update(len(chunk)))
+        return future
+
+    # Unlike multiprocessing.Pool, which restarts dead workers forever, the executor
+    # raises when a worker cannot start
+    try:
+        begin = time.time()
+        pools.append(ProcessPoolExecutor(n_first, mp_context=context))
+        futures = [submit(pools[0], chunk) for chunk in chunks]
+        if n_first < n_workers:
+            # The first chunk of each worker includes imports, so two each give a better estimate
+            wait(futures[: 2 * n_first], timeout=_FIRST_LOOK)
+            done = [future.result() for future in futures if future.done()]
+            if _needs_more_workers(done, begin, len(chunks), n_first):
+                # The first workers keep their share of the chunks that still wait, and the new ones take the others
+                waiting = [i for i in range(len(chunks)) if not futures[i].done() and not futures[i].running()]
+                moved = [i for i in waiting[len(waiting) * n_first // n_workers :] if futures[i].cancel()]
+                if moved:
+                    pools.append(ProcessPoolExecutor(min(n_workers - n_first, len(moved)), mp_context=context))
+                for i in moved:
+                    futures[i] = submit(pools[1], chunks[i])
+        return [result for future in futures for result in future.result()[0]]
+    finally:
+        for pool in pools:  # after an error, do not compute the remaining windows
+            pool.shutdown(cancel_futures=True)
+
+
+def _needs_more_workers(done, begin, n_chunks, n_workers):
+    """Whether the chunks that are not done take much longer than starting the workers did.
+
+    ``done`` has the results of :func:`_extract_chunk`. Without any, the chunks are slow and more workers help.
+    """
+    if not done:
+        return True
+    start_up = min(start for _, start, _ in done) - begin
+    seconds = min(end - start for _, start, end in done)
+    return (n_chunks - len(done)) * seconds / n_workers > _WORTH_MORE_WORKERS * start_up
+
+
 def _extract_table(config, timeseries, fs, *, n_jobs, verbose, features_path, names, stacked, skipped, naming):
     """Extract the features of one window, or of a list of windows, with the fastest path that applies.
 
@@ -822,6 +912,7 @@ def _extract_table(config, timeseries, fs, *, n_jobs, verbose, features_path, na
     pd.DataFrame
         The features, one row per window.
     """
+    all_cores = isinstance(n_jobs, numbers.Integral) and n_jobs < 0
     if isinstance(n_jobs, numbers.Integral):
         n_jobs = int(n_jobs) if n_jobs >= 0 else max(1, mp.cpu_count() + 1 + int(n_jobs))
 
@@ -860,20 +951,14 @@ def _extract_table(config, timeseries, fs, *, n_jobs, verbose, features_path, na
             if sys.platform == "win32":
                 # ProcessPoolExecutor does not accept more on Windows
                 cpu_count = min(cpu_count, 61)
-            # Sending windows in batches cuts the per-window inter-process overhead,
-            # while about four batches per process keep the progress bar and the load balanced
-            chunksize = max(1, len(timeseries) // (4 * cpu_count))
-
-            # Unlike multiprocessing.Pool, which restarts dead workers forever, the executor
-            # raises when a worker cannot start
-            try:
-                with ProcessPoolExecutor(cpu_count, mp_context=mp.get_context("spawn")) as pool:
-                    results = list(progress(pool.map(extract, timeseries, chunksize=chunksize)))
-            except BrokenProcessPool as error:
-                raise RuntimeError(
-                    "The worker processes stopped unexpectedly. In a script, call TSFEL inside "
-                    "`if __name__ == '__main__':`, or pass n_jobs=None to extract without worker processes.",
-                ) from error
+            with progress(None) as bar:
+                try:
+                    results = _map_in_processes(extract, timeseries, cpu_count, start_small=all_cores, bar=bar)
+                except BrokenProcessPool as error:
+                    raise RuntimeError(
+                        "The worker processes stopped unexpectedly. In a script, call TSFEL inside "
+                        "`if __name__ == '__main__':`, or pass n_jobs=None to extract without worker processes.",
+                    ) from error
         else:
             raise ValueError(
                 "n_jobs value is not valid. Choose an integer value or None for no multiprocessing.",
